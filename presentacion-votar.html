@@ -2245,65 +2245,73 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px;">
             <div>
               <h2 class="slide-title reveal d1">Diagramas Trabajados &amp; Workflows del PUD</h2>
-              <p class="slide-lead reveal d2">Trazabilidad de artefactos modelados del Sprint 0 al Sprint 9 (Tomos I y II)</p>
             </div>
-            <span class="tag-pill solid reveal d2">Tomo I §7.1.2 · Tomo II §3.5–3.9</span>
           </div>
 
           <div class="reveal d3" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:18px; flex:1; align-items:stretch; margin-top:4px;">
-            <div class="card piel" style="padding:24px 22px; display:flex; flex-direction:column; gap:14px; border-top:10px solid var(--primary-light);">
-              <div class="geo-square-badge">01</div>
-              <div>
-                <div class="mono" style="font-size:17px; color:var(--primary); font-weight:700;">TOMO I §7.1.2.1</div>
-                <h3 style="font-size:31px; color:var(--primary-dark); margin-top:4px;">Workflow de Requisitos</h3>
+            <div class="card piel" style="padding:24px 22px; display:flex; flex-direction:column; gap:16px; border-top:10px solid var(--primary-light);">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="geo-square-badge" style="flex:none;">01</div>
+                <h3 style="font-size:31px; color:var(--primary-dark); margin:0; line-height:1.15;">Workflow de Requisitos</h3>
               </div>
-              <p style="font-size:24px; color:var(--ink-soft); line-height:1.4; margin:0;">Historias de Usuario en Jira, Product &amp; Sprint Backlog, User Story Mapping, Reglas de Negocio y Wireframes.</p>
-              <span class="tag-pill" style="width:fit-content; margin-top:auto; font-size:16px; padding:7px 14px;">Tomo II §3.4</span>
+              <p style="font-size:24px; color:var(--ink-soft); line-height:1.35; margin:0;">Definimos qué debe y qué no debe hacer el sistema.</p>
+              <div style="margin-top:auto; text-align:center;">
+                <div style="font-size:88px; font-weight:800; line-height:0.95; color:var(--primary); letter-spacing:-2px;">77</div>
+                <div class="mono" style="font-size:18px; font-weight:700; color:var(--primary-dark); line-height:1.3; margin-top:6px;">Historias de Usuario</div>
+              </div>
             </div>
 
-            <div class="card blue" style="padding:24px 22px; display:flex; flex-direction:column; gap:14px;">
-              <div class="geo-square-badge" style="background:#ffffff; color:var(--primary-dark);">02</div>
-              <div>
-                <div class="mono" style="font-size:17px; color:#cde6fa; font-weight:700;">TOMO I §7.1.2.2</div>
-                <h3 style="font-size:31px; margin-top:4px;">Workflow de Análisis</h3>
+            <div class="card blue" style="padding:24px 22px; display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="geo-square-badge" style="flex:none; background:#ffffff; color:var(--primary-dark);">02</div>
+                <h3 style="font-size:31px; margin:0; line-height:1.15;">Workflow de Análisis</h3>
               </div>
-              <p style="font-size:24px; opacity:0.94; line-height:1.4; margin:0;"><strong>Diagrama de Clases</strong> (72 clases/enums S0→S9) y <strong>DER</strong> (34 entidades PostgreSQL 16 sin FK identidad↔voto).</p>
-              <span class="tag-pill piel" style="width:fit-content; margin-top:auto; font-size:16px; padding:7px 14px;">Tomo II §3.5 · §4.X.6.2</span>
+              <p style="font-size:24px; opacity:0.94; line-height:1.35; margin:0;">Modelamos las entidades del sistema y cómo se relacionan.</p>
+              <div style="margin-top:auto; text-align:center;">
+                <div style="font-size:88px; font-weight:800; line-height:0.95; color:#ffffff; letter-spacing:-2px;">72</div>
+                <div class="mono" style="font-size:18px; font-weight:700; color:#cde6fa; line-height:1.3; margin-top:6px;">clases y tipos modelados</div>
+              </div>
             </div>
 
-            <div class="card navy" style="padding:24px 22px; display:flex; flex-direction:column; gap:14px;">
-              <div class="geo-square-badge" style="background:var(--teal); color:#ffffff;">03</div>
-              <div>
-                <div class="mono" style="font-size:17px; color:#7dd3fc; font-weight:700;">TOMO I §7.1.2.3</div>
-                <h3 style="font-size:31px; margin-top:4px;">Workflow de Diseño</h3>
+            <div class="card navy" style="padding:24px 22px; display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="geo-square-badge" style="flex:none; background:var(--teal); color:#ffffff;">03</div>
+                <h3 style="font-size:31px; margin:0; line-height:1.15;">Workflow de Diseño</h3>
               </div>
-              <p style="font-size:24px; opacity:0.92; line-height:1.4; margin:0;"><strong>Modelo C4</strong> (Niveles 1–3 en LikeC4), <strong>Diagramas de Secuencia</strong> críticos, persistencia DER y <strong>Threagile</strong> (flujo y activos).</p>
-              <span class="tag-pill piel" style="width:fit-content; margin-top:auto; font-size:16px; padding:7px 14px;">Tomo II §3.6 · §3.9</span>
+              <p style="font-size:24px; opacity:0.92; line-height:1.35; margin:0;">Definimos la arquitectura y el flujo de las operaciones críticas: voto, recibo y escrutinio.</p>
+              <div style="margin-top:auto; text-align:center;">
+                <div style="font-size:88px; font-weight:800; line-height:0.95; color:#7dd3fc; letter-spacing:-2px;">3</div>
+                <div class="mono" style="font-size:18px; font-weight:700; color:#cde6fa; line-height:1.3; margin-top:6px;">niveles de arquitectura</div>
+              </div>
             </div>
 
-            <div class="card" style="padding:24px 22px; display:flex; flex-direction:column; gap:14px; border-top:10px solid var(--primary);">
-              <div class="geo-square-badge" style="background:var(--primary-dark);">04</div>
-              <div>
-                <div class="mono" style="font-size:17px; color:var(--primary); font-weight:700;">TOMO I §7.1.2.4</div>
-                <h3 style="font-size:31px; color:var(--primary-dark); margin-top:4px;">Implementación</h3>
+            <div class="card" style="padding:24px 22px; display:flex; flex-direction:column; gap:16px; border-top:10px solid var(--primary);">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="geo-square-badge" style="flex:none; background:var(--primary-dark);">04</div>
+                <h3 style="font-size:31px; color:var(--primary-dark); margin:0; line-height:1.15;">Implementación</h3>
               </div>
-              <p style="font-size:24px; color:var(--muted); line-height:1.4; margin:0;">4 repositorios GitHub (<span class="mono" style="font-size:19px;">front</span>, <span class="mono" style="font-size:19px;">back</span>, <span class="mono" style="font-size:19px;">contracts</span>, <span class="mono" style="font-size:19px;">c4</span>), CI/CD, Vercel Edge, VPS y Sepolia/Hardhat.</p>
-              <span class="tag-pill" style="width:fit-content; margin-top:auto; font-size:16px; padding:7px 14px;">Tomo II §3.8</span>
+              <p style="font-size:24px; color:var(--muted); line-height:1.35; margin:0;">El producto se construyó e integró de forma incremental.</p>
+              <div style="margin-top:auto; text-align:center;">
+                <div style="font-size:88px; font-weight:800; line-height:0.95; color:var(--primary); letter-spacing:-2px;">3</div>
+                <div class="mono" style="font-size:18px; font-weight:700; color:var(--primary-dark); line-height:1.3; margin-top:6px;">versiones planificadas</div>
+              </div>
             </div>
 
-            <div class="card piel" style="padding:24px 22px; display:flex; flex-direction:column; gap:14px; border-top:10px solid var(--teal);">
-              <div class="geo-square-badge" style="background:var(--teal);">05</div>
-              <div>
-                <div class="mono" style="font-size:17px; color:var(--teal); font-weight:700;">TOMO I §7.1.2.5</div>
-                <h3 style="font-size:31px; color:var(--primary-dark); margin-top:4px;">Workflow de Prueba</h3>
+            <div class="card piel" style="padding:24px 22px; display:flex; flex-direction:column; gap:16px; border-top:10px solid var(--teal);">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="geo-square-badge" style="flex:none; background:var(--teal);">05</div>
+                <h3 style="font-size:31px; color:var(--primary-dark); margin:0; line-height:1.15;">Workflow de Prueba</h3>
               </div>
-              <p style="font-size:24px; color:var(--ink-soft); line-height:1.4; margin:0;">Plan de Testing, 240 tests Solidity, Slither, WCAG 2.1 AA, test Zero PII y stress test de 1.000 votantes.</p>
-              <span class="tag-pill" style="width:fit-content; margin-top:auto; font-size:16px; padding:7px 14px;">Tomo II §3.7</span>
+              <p style="font-size:24px; color:var(--ink-soft); line-height:1.35; margin:0;">Validamos la capacidad del sistema ante carga con una prueba de estrés.</p>
+              <div style="margin-top:auto; text-align:center;">
+                <div style="font-size:88px; font-weight:800; line-height:0.95; color:var(--teal); letter-spacing:-2px;">1.000</div>
+                <div class="mono" style="font-size:18px; font-weight:700; color:var(--primary-dark); line-height:1.3; margin-top:6px;">votantes simultáneos</div>
+              </div>
             </div>
           </div>
 
           <div class="card soft reveal d4" style="padding:18px 28px; display:flex; justify-content:space-between; align-items:center; gap:20px;">
-            <span class="tag-pill solid" style="font-size:16px; padding:8px 16px; white-space:nowrap; flex:none;">Gestión PMBOK + Scrum (Tomo I §8)</span>
+            <span class="tag-pill solid" style="font-size:16px; padding:8px 16px; white-space:nowrap; flex:none;">Gestión PMBOK + Scrum</span>
             <span style="font-size:23px; font-weight:700; color:var(--primary-dark);">Diagramas complementarios: EDT (WBS) · Gantt Cuatrimestrales · Diagrama de Comunicación · Velocity · Burndown · Risk Burndown</span>
           </div>
         </div>
