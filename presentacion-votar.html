@@ -3161,45 +3161,40 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:24px;" class="reveal d1">
-            <div class="icon-circle lg">
-              <svg class="hero-icon lg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6.375c0 2.692-4.03 4.875-9 4.875S3 9.067 3 6.375 7.03 1.5 12 1.5s9 2.183 9 4.875Z"/><path d="M12 12.75c2.685 0 5.19-.586 7.078-1.609a8.238 8.238 0 0 0 1.897-1.384c.016.121.025.244.025.368C21 12.817 16.97 15 12 15s-9-2.183-9-4.875c0-.124.009-.247.025-.368a8.237 8.237 0 0 0 1.897 1.384C6.809 12.164 9.315 12.75 12 12.75Z"/><path d="M12 16.5c2.685 0 5.19-.586 7.078-1.609a8.238 8.238 0 0 0 1.897-1.384c.016.121.025.244.025.368 0 2.692-4.03 4.875-9 4.875s-9-2.183-9-4.875c0-.124.009-.247.025-.368a8.237 8.237 0 0 0 1.897 1.384C6.809 15.914 9.315 16.5 12 16.5Z"/><path d="M12 20.25c2.685 0 5.19-.586 7.078-1.609a8.238 8.238 0 0 0 1.897-1.384c.016.121.025.244.025.368 0 2.692-4.03 4.875-9 4.875s-9-2.183-9-4.875c0-.124.009-.247.025-.368a8.237 8.237 0 0 0 1.897 1.384C6.809 19.664 9.315 20.25 12 20.25Z"/></svg>
-            </div>
-            <div>
-              <h2 class="slide-title"><span class="mono" style="color:var(--primary);">MerkleRootStore.sol</span> - Padrón y Ventana</h2>
-              <p class="slide-lead">Máquina de estados del comicio y registro de raíz Merkle por elección</p>
-            </div>
-          </div>
+          <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--primary);">MerkleRootStore.sol</span> - Padrón y Ventana</h2>
 
-          <div class="reveal d2" style="display:flex; align-items:center; justify-content:center; gap:26px; margin:24px 0;">
+          <div class="reveal d2" style="display:flex; align-items:center; justify-content:center; gap:26px; margin:auto 0 24px;">
             <div class="card piel" style="padding:26px 46px; text-align:center; border:3px solid var(--muted);">
-              <div class="mono" style="font-size:17px; color:var(--muted);">ESTADO 0</div>
-              <div style="font-size:34px; font-weight:800; margin-top:4px;">CREATED</div>
+              <div class="mono" style="font-size:17px; color:var(--muted);">CREATED</div>
+              <div style="font-size:34px; font-weight:800; margin-top:4px;">Creada</div>
             </div>
             <div style="font-size:44px; font-weight:800; color:var(--primary);">→</div>
             <div class="card blue" style="padding:26px 54px; text-align:center;">
-              <div class="mono" style="font-size:17px; color:#cde6fa;">ESTADO 1</div>
-              <div style="font-size:34px; font-weight:800; margin-top:4px;">OPEN</div>
+              <div class="mono" style="font-size:17px; color:#cde6fa;">OPEN</div>
+              <div style="font-size:34px; font-weight:800; margin-top:4px;">Abierta</div>
             </div>
             <div style="font-size:44px; font-weight:800; color:var(--primary);">→</div>
             <div class="card navy" style="padding:26px 46px; text-align:center;">
-              <div class="mono" style="font-size:17px; color:#7cc0ef;">ESTADO 2</div>
-              <div style="font-size:34px; font-weight:800; margin-top:4px;">CLOSED</div>
+              <div class="mono" style="font-size:17px; color:#7cc0ef;">CLOSED</div>
+              <div style="font-size:34px; font-weight:800; margin-top:4px;">Cerrada</div>
             </div>
           </div>
 
-          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-top:8px; align-items:stretch;">
+          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-top:8px; margin-bottom:auto; align-items:stretch;">
             <div class="card" style="padding:30px;">
-              <h3 style="font-size:27px;"><span class="mono" style="color:var(--primary);">publishRoot()</span></h3>
-              <p style="font-size:21px; color:var(--muted); margin:10px 0 0;">Registra raíz Merkle por <span class="mono">electionId</span> y emite <span class="mono">RootPublished</span>.</p>
+              <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">publishRoot()</div>
+              <h3 style="font-size:34px; margin-top:10px;">Publicar padrón</h3>
+              <p style="font-size:24px; color:var(--muted); margin:10px 0 0;">Guarda la raíz del padrón de cada elección.</p>
             </div>
             <div class="card piel" style="padding:30px;">
-              <h3 style="font-size:27px;"><span class="mono" style="color:var(--primary-dark);">setElectionWindow()</span></h3>
-              <p style="font-size:21px; color:var(--ink-soft); margin:10px 0 0;">Fija <span class="mono">startTime</span> y <span class="mono">endTime</span> on-chain para habilitar votos.</p>
+              <div class="mono" style="font-size:19px; color:var(--primary-dark); font-weight:700;">setElectionWindow()</div>
+              <h3 style="font-size:34px; margin-top:10px;">Horario de votación</h3>
+              <p style="font-size:24px; color:var(--ink-soft); margin:10px 0 0;">Define cuándo abre y cuándo cierra la votación.</p>
             </div>
             <div class="card" style="padding:30px;">
-              <h3 style="font-size:27px;"><span class="mono" style="color:var(--primary);">lockConfig()</span></h3>
-              <p style="font-size:21px; color:var(--muted); margin:10px 0 0;">Congela cambios tras apertura (<span class="mono">RootLocked</span>).</p>
+              <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">lockConfig()</div>
+              <h3 style="font-size:34px; margin-top:10px;">Sellado</h3>
+              <p style="font-size:24px; color:var(--muted); margin:10px 0 0;">Una vez abierta, ya no se puede cambiar.</p>
             </div>
           </div>
 
