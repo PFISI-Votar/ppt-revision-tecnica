@@ -3414,39 +3414,38 @@
           </div>
 
           <h2 class="slide-title reveal d1">Pipeline de Despliegue &amp; Resiliencia</h2>
-          <p class="slide-lead reveal d2">Automatización reproducible en Sepolia (Chain ID 11155111) y tolerancia a fallos RPC</p>
 
-          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; margin-top:24px;">
-            <div class="card piel" style="padding:28px; text-align:center;">
+          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px; margin-top:auto;">
+            <div class="card piel" style="padding:34px 28px; text-align:center;">
               <div class="mono" style="font-size:17px; color:var(--primary); font-weight:700;">PASO 1</div>
-              <h3 style="font-size:27px; margin-top:8px;">Compilación</h3>
-              <p class="mono" style="font-size:17px; color:var(--ink-soft); margin:8px 0 0;">Solc 0.8.26 - Cancun</p>
+              <h3 style="font-size:32px; margin-top:8px;">Compilación</h3>
+              <p style="font-size:23px; color:var(--ink-soft); margin:8px 0 0;">Se compilan los contratos.</p>
             </div>
-            <div class="card soft" style="padding:28px; text-align:center;">
+            <div class="card soft" style="padding:34px 28px; text-align:center;">
               <div class="mono" style="font-size:17px; color:var(--primary); font-weight:700;">PASO 2</div>
-              <h3 style="font-size:27px; margin-top:8px;">Gas EIP-1559</h3>
-              <p class="mono" style="font-size:17px; color:var(--muted); margin:8px 0 0;">deploy:sepolia:stack</p>
+              <h3 style="font-size:32px; margin-top:8px;">Despliegue</h3>
+              <p style="font-size:23px; color:var(--muted); margin:8px 0 0;">Se publican los contratos en Sepolia.</p>
             </div>
-            <div class="card piel" style="padding:28px; text-align:center;">
+            <div class="card piel" style="padding:34px 28px; text-align:center;">
               <div class="mono" style="font-size:17px; color:var(--primary); font-weight:700;">PASO 3</div>
-              <h3 style="font-size:27px; margin-top:8px;">Etherscan Verify</h3>
-              <p class="mono" style="font-size:17px; color:var(--ink-soft); margin:8px 0 0;">SHA-256 de ABI</p>
+              <h3 style="font-size:32px; margin-top:8px;">Verificación</h3>
+              <p style="font-size:23px; color:var(--ink-soft); margin:8px 0 0;">El código queda público y verificado en Etherscan.</p>
             </div>
-            <div class="card blue" style="padding:28px; text-align:center;">
+            <div class="card blue" style="padding:34px 28px; text-align:center;">
               <div class="mono" style="font-size:17px; color:#cde6fa; font-weight:700;">PASO 4</div>
-              <h3 style="font-size:27px; margin-top:8px;">Sync ABIs</h3>
-              <p class="mono" style="font-size:17px; opacity:0.92; margin:8px 0 0;">export:abis → Back/Front</p>
+              <h3 style="font-size:32px; margin-top:8px;">Sincronización</h3>
+              <p style="font-size:23px; opacity:0.92; margin:8px 0 0;">El backend y el frontend reciben los contratos actualizados.</p>
             </div>
           </div>
 
-          <div class="reveal d4" style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:8px; align-items:stretch;">
+          <div class="reveal d4" style="display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:24px; margin-bottom:auto; align-items:stretch;">
             <div class="card" style="padding:32px;">
-              <h3 style="font-size:29px; color:var(--primary-dark);">Failover Multi-RPC (VOTAR-386)</h3>
-              <p style="font-size:21px; color:var(--muted); margin:10px 0 0;">Conmuta automáticamente a nodos fallback ante caída o rate limit en Alchemy.</p>
+              <h3 style="font-size:34px; color:var(--primary-dark);">Conexión de respaldo</h3>
+              <p style="font-size:24px; color:var(--muted); margin:10px 0 0;">Si se cae el proveedor de conexión con la blockchain, el sistema cambia solo a otro.</p>
             </div>
             <div class="card navy" style="padding:32px;">
-              <h3 style="font-size:29px;">Verificación Reproducible</h3>
-              <p style="font-size:21px; opacity:0.88; margin:10px 0 0;">Cualquier auditor ejecuta <span class="mono">npm run fingerprint</span> sobre <span class="mono">v2.0.0</span>.</p>
+              <h3 style="font-size:34px;">Cualquiera puede verificarlo</h3>
+              <p style="font-size:24px; opacity:0.88; margin:10px 0 0;">Un auditor puede comprobar que lo publicado coincide con la versión oficial del código.</p>
             </div>
           </div>
         </div>
