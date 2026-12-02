@@ -3333,47 +3333,28 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:24px;" class="reveal d1">
-            <div class="icon-circle lg" style="background:var(--teal);">
-              <svg class="hero-icon lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path fill-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 0 1 0-1.113ZM17.25 12a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 0 1 10.5 0Z" clip-rule="evenodd"/></svg>
-            </div>
-            <div>
-              <h2 class="slide-title"><span class="mono" style="color:var(--primary);">AuditViewContract.sol</span> - Auditoría Sin Gas</h2>
-              <p class="slide-lead">Fachada de solo lectura (<span class="mono">external view</span>) para VOTAR Explorer y veedores</p>
-            </div>
-          </div>
+          <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--primary);">AuditViewContract.sol</span> - Auditoría Sin Gas</h2>
 
-          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:28px; margin-top:8px;">
-            <div class="card piel" style="padding:36px; display:flex; align-items:center; gap:24px;">
-              <div class="icon-circle">01</div>
-              <div>
-                <h3 class="mono" style="font-size:25px; color:var(--primary-dark);">getParticipationStats()</h3>
-                <p style="font-size:21px; color:var(--ink-soft); margin:8px 0 0;">Total de sufragios emitidos y métricas del comicio.</p>
-              </div>
+          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(2, 1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:8px; flex:1; margin-bottom:60px;">
+            <div class="card piel" style="padding:36px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">getParticipationStats()</div>
+              <h3 style="font-size:36px; margin-top:12px;">Participación</h3>
+              <p style="font-size:25px; color:var(--ink-soft); margin:10px 0 0;">Cuántas personas votaron en el comicio.</p>
             </div>
-
-            <div class="card" style="padding:36px; display:flex; align-items:center; gap:24px;">
-              <div class="icon-circle">02</div>
-              <div>
-                <h3 class="mono" style="font-size:25px; color:var(--primary);">getVotesByCandidate()</h3>
-                <p style="font-size:21px; color:var(--muted); margin:8px 0 0;">Conteo en tiempo real por candidato, blanco o nulo.</p>
-              </div>
+            <div class="card" style="padding:36px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">getVotesByCandidate()</div>
+              <h3 style="font-size:36px; margin-top:12px;">Resultados</h3>
+              <p style="font-size:25px; color:var(--muted); margin:10px 0 0;">Votos de cada candidato, en blanco y nulos, en tiempo real.</p>
             </div>
-
-            <div class="card" style="padding:36px; display:flex; align-items:center; gap:24px;">
-              <div class="icon-circle" style="background:var(--teal);">03</div>
-              <div>
-                <h3 class="mono" style="font-size:25px; color:var(--teal);">verifyReceipt(hash)</h3>
-                <p style="font-size:21px; color:var(--muted); margin:8px 0 0;">Confirma inclusión on-chain del recibo del votante.</p>
-              </div>
+            <div class="card" style="padding:36px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="mono" style="font-size:19px; color:var(--teal); font-weight:700;">verifyReceipt(hash)</div>
+              <h3 style="font-size:36px; margin-top:12px;">Verificar recibo</h3>
+              <p style="font-size:25px; color:var(--muted); margin:10px 0 0;">Confirma que el voto de un recibo quedó registrado.</p>
             </div>
-
-            <div class="card piel" style="padding:36px; display:flex; align-items:center; gap:24px;">
-              <div class="icon-circle" style="background:var(--primary-dark);">04</div>
-              <div>
-                <h3 class="mono" style="font-size:25px; color:var(--primary-dark);">getRevoteStats()</h3>
-                <p style="font-size:21px; color:var(--ink-soft); margin:8px 0 0;">Transparencia sobre actualizaciones anti-coerción.</p>
-              </div>
+            <div class="card piel" style="padding:36px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="mono" style="font-size:19px; color:var(--primary-dark); font-weight:700;">getRevoteStats()</div>
+              <h3 style="font-size:36px; margin-top:12px;">Re-votos</h3>
+              <p style="font-size:25px; color:var(--ink-soft); margin:10px 0 0;">Muestra cuántos votos se actualizaron.</p>
             </div>
           </div>
         </div>
