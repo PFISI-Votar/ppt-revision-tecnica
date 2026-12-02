@@ -2382,50 +2382,47 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
             <div>
               <h2 class="slide-title reveal d1">Componentes C4 (Nivel 3) &amp; Secuencias</h2>
-              <p class="slide-lead reveal d2">Vista interna modular (BUD + On-Chain) y flujos dinámicos críticos S0–S9</p>
             </div>
-            <span class="tag-pill solid reveal d2">Workflow de Diseño · Tomo II §3.6.1.2 &amp; §3.9.4</span>
+            <span class="tag-pill solid reveal d2">Workflow de Diseño</span>
           </div>
 
           <div class="reveal d3" style="display:grid; grid-template-columns:1fr 1fr; gap:26px; flex:1; align-items:stretch; min-height:0;">
-            <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
-              <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px;">
-                <div style="background:#ffffff; border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-                  <img src="assets/diagrams/frag-c4-bud.png" data-zoom-src="assets/diagrams/c4-componentes-bud.png" data-zoom-caption="Arquitectura C4 Nivel 3: Componentes Completos de la Boleta Única Digital (BUD)" class="zoomable" alt="Fragmento C4 Nivel 3: Componentes internos de la Boleta Única Digital (BUD)" style="width:100%; height:340px; object-fit:contain;" />
+            <div style="display:grid; grid-template-rows:1fr 1fr; gap:18px; min-width:0; min-height:0;">
+              <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px; min-height:0;">
+                <div style="position:relative; flex:1; min-height:0; background:#ffffff; border-radius:12px; overflow:hidden;">
+                  <img src="assets/diagrams/frag-c4-bud.png" data-zoom-src="assets/diagrams/c4-componentes-bud.png" data-zoom-caption="Arquitectura C4 Nivel 3: Componentes Completos de la Boleta Única Digital (BUD)" class="zoomable" alt="Fragmento C4 Nivel 3: Componentes internos de la Boleta Única Digital (BUD)" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain;" />
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span style="font-size:21px; font-weight:700; color:var(--primary-dark);">Fragmento C4 Nivel 3 · Componentes Internos BUD</span>
-                  <span class="mono" style="font-size:16px; color:var(--primary); font-weight:700;">Clic: ver completo</span>
                 </div>
               </div>
 
-              <div class="card piel" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px; flex:1;">
-                <div style="background:#ffffff; border-radius:12px; border:1px solid var(--piel-border); overflow:hidden; display:flex; align-items:center; justify-content:center; flex:1;">
-                  <img src="assets/diagrams/frag-c4-onchain.png" data-zoom-src="assets/diagrams/c4-componentes-onchain.png" data-zoom-caption="Arquitectura C4 Nivel 3: Ecosistema On-Chain Completo (Solidity + OpenZeppelin v5)" class="zoomable" alt="Fragmento C4 Nivel 3: Contratos Core del Ecosistema On-Chain" style="width:100%; height:195px; object-fit:contain;" />
+              <div class="card piel" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px; min-height:0;">
+                <div style="position:relative; flex:1; min-height:0; background:#ffffff; border-radius:12px; border:1px solid var(--piel-border); overflow:hidden;">
+                  <img src="assets/diagrams/frag-c4-onchain.png" data-zoom-src="assets/diagrams/c4-componentes-onchain.png" data-zoom-caption="Arquitectura C4 Nivel 3: Ecosistema On-Chain Completo (Solidity + OpenZeppelin v5)" class="zoomable" alt="Fragmento C4 Nivel 3: Contratos Core del Ecosistema On-Chain" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain;" />
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span style="font-size:21px; font-weight:700; color:var(--primary-dark);">Fragmento C4 Nivel 3 · Contratos Core On-Chain</span>
-                  <span class="mono" style="font-size:16px; color:var(--primary); font-weight:700;">Clic: ver completo</span>
                 </div>
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:18px;">
-              <div class="card navy" style="padding:18px 22px; display:flex; flex-direction:column; gap:10px;">
-                <div style="background:#000000; border-radius:14px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-                  <img src="assets/diagrams/secuencia-backup.png" class="zoomable" alt="Diagrama de Secuencia LikeC4: Respaldo cifrado diario de PostgreSQL AES-256-GCM (VOTAR-388)" style="width:100%; height:265px; object-fit:contain;" />
+            <div style="display:grid; grid-template-rows:1fr 1fr; gap:18px; min-width:0; min-height:0;">
+              <div class="card navy" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px; min-height:0;">
+                <div style="position:relative; flex:1; min-height:0; background:#000000; border-radius:12px; overflow:hidden;">
+                  <img src="assets/diagrams/secuencia-backup.png" class="zoomable" alt="Diagrama de secuencia: respaldo cifrado diario de la base de datos" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain;" />
                 </div>
-                <div style="font-size:22px; font-weight:700;">Secuencia LikeC4 · Respaldo Cifrado PostgreSQL AES-256-GCM (VOTAR-388)</div>
+                <div style="font-size:21px; font-weight:700;">Secuencia · Respaldo cifrado diario de la base de datos</div>
               </div>
 
-              <div class="card piel" style="padding:22px 26px; flex:1; display:flex; flex-direction:column; justify-content:center; gap:12px;">
-                <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">FLUJOS DE SECUENCIA MODELADOS (TOMO II TABLA 89)</div>
+              <div class="card piel" style="padding:22px 26px; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+                <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">FLUJOS CRÍTICOS MODELADOS</div>
                 <div style="display:grid; grid-template-columns:auto 1fr; gap:10px 16px; font-size:22px; color:var(--ink-soft); align-items:baseline;">
-                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">S0</span><span>Proceso completo de votación E2E (Partes 1, 2 y 3)</span>
-                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">S4</span><span>Cierre de comicio, auditoría pública, ficha técnica y re-voto</span>
-                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">S5</span><span>Archivado, pausa de emergencia, cooldown y Acta de Apertura</span>
-                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">S6–S7</span><span>Backup AES-256-GCM, Ley 25.506, SameSite=Strict y Relayer/Vault</span>
-                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">S9</span><span>Google OIDC (VOTAR-523), WebSocket push y Failover RPC</span>
+                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">01</span><span>Votación completa: del inicio de sesión al recibo</span>
+                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">02</span><span>Cierre del comicio, auditoría pública y escrutinio</span>
+                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">03</span><span>Archivado, pausa de emergencia y Acta de Apertura</span>
+                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">04</span><span>Respaldo cifrado de datos y protección de sesiones</span>
+                  <span class="mono" style="font-weight:700; color:var(--primary-dark);">05</span><span>Ingreso con Google, resultados en tiempo real y proveedores de respaldo</span>
                 </div>
               </div>
             </div>
