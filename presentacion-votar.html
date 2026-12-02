@@ -28,6 +28,17 @@
         background: var(--stage-bg, #000);
     }
 
+    /* Sin selección de texto (evita el highlight azul al mantener el click) */
+    html,
+    body,
+    body * {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+
     /* 2. Full-window deck viewport */
     .deck-viewport {
         position: fixed;
