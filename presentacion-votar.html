@@ -3058,46 +3058,38 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:24px;" class="reveal d1">
-            <div class="icon-circle lg">
-              <svg class="hero-icon lg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/></svg>
-            </div>
-            <div>
-              <h2 class="slide-title"><span class="mono">VotarAccessControl.sol</span></h2>
-              <p class="slide-lead">RBAC de mínimo privilegio sobre OpenZeppelin <span class="mono">AccessControl</span> + <span class="mono">Pausable</span></p>
-            </div>
-          </div>
+          <h2 class="slide-title reveal d1"><span class="mono">VotarAccessControl.sol</span></h2>
 
-          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; margin-top:8px; align-items:stretch;">
-            <div class="card navy" style="padding:30px;">
-              <div class="mono" style="font-size:17px; color:#7cc0ef;">DEFAULT_ADMIN_ROLE</div>
-              <h3 style="font-size:28px; margin-top:10px;">Multisig / Governor</h3>
-              <p style="font-size:20px; opacity:0.88; margin:10px 0 0;">Único autorizado a otorgar o revocar privilegios.</p>
+          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:8px; flex:1; margin-bottom:60px;">
+            <div class="card navy" style="padding:36px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="mono" style="font-size:19px; color:#7cc0ef;">DEFAULT_ADMIN_ROLE</div>
+              <h3 style="font-size:36px; margin-top:12px;">Administrador general</h3>
+              <p style="font-size:25px; opacity:0.88; margin:10px 0 0;">Es el único que puede dar o quitar permisos.</p>
             </div>
-            <div class="card piel" style="padding:30px; border-top:8px solid var(--coral);">
-              <div class="mono" style="font-size:17px; color:var(--coral); font-weight:700;">PAUSER_ROLE</div>
-              <h3 style="font-size:28px; margin-top:10px;">Parada Preventiva</h3>
-              <p style="font-size:20px; color:var(--ink-soft); margin:10px 0 0;"><span class="mono">pause(reason)</span> detiene escrituras ante incidentes.</p>
+            <div class="card piel" style="padding:36px; display:flex; flex-direction:column; justify-content:center; border-top:8px solid var(--coral);">
+              <div class="mono" style="font-size:19px; color:var(--coral); font-weight:700;">PAUSER_ROLE</div>
+              <h3 style="font-size:36px; margin-top:12px;">Pausa de emergencia</h3>
+              <p style="font-size:25px; color:var(--ink-soft); margin:10px 0 0;">Detiene la votación ante un incidente.</p>
             </div>
-            <div class="card" style="padding:30px; border-top:8px solid var(--primary);">
-              <div class="mono" style="font-size:17px; color:var(--primary); font-weight:700;">MERKLE_UPDATER_ROLE</div>
-              <h3 style="font-size:28px; margin-top:10px;">Publicar Padrón</h3>
-              <p style="font-size:20px; color:var(--muted); margin:10px 0 0;">Publica la raíz Merkle en <span class="mono">MerkleRootStore</span>.</p>
+            <div class="card" style="padding:36px; display:flex; flex-direction:column; justify-content:center; border-top:8px solid var(--primary);">
+              <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">MERKLE_UPDATER_ROLE</div>
+              <h3 style="font-size:36px; margin-top:12px;">Publicar padrón</h3>
+              <p style="font-size:25px; color:var(--muted); margin:10px 0 0;">Sube la raíz del padrón a la blockchain.</p>
             </div>
-            <div class="card piel" style="padding:30px; border-top:8px solid var(--teal);">
-              <div class="mono" style="font-size:17px; color:var(--teal); font-weight:700;">BALLOT_ROLE</div>
-              <h3 style="font-size:28px; margin-top:10px;">Registro de Boleta</h3>
-              <p style="font-size:20px; color:var(--ink-soft); margin:10px 0 0;">Solo <span class="mono">BallotContract</span> llama a <span class="mono">recordVote()</span>.</p>
+            <div class="card piel" style="padding:36px; display:flex; flex-direction:column; justify-content:center; border-top:8px solid var(--teal);">
+              <div class="mono" style="font-size:19px; color:var(--teal); font-weight:700;">BALLOT_ROLE</div>
+              <h3 style="font-size:36px; margin-top:12px;">Registro de votos</h3>
+              <p style="font-size:25px; color:var(--ink-soft); margin:10px 0 0;">Solo el contrato de boleta puede registrar votos.</p>
             </div>
-            <div class="card" style="padding:30px; border-top:8px solid var(--primary-dark);">
-              <div class="mono" style="font-size:17px; color:var(--primary-dark); font-weight:700;">ELECTION_ADMIN_ROLE</div>
-              <h3 style="font-size:28px; margin-top:10px;">Ciclo Electoral</h3>
-              <p style="font-size:20px; color:var(--muted); margin:10px 0 0;">Sella candidatos, ventana y estado del comicio.</p>
+            <div class="card" style="padding:36px; display:flex; flex-direction:column; justify-content:center; border-top:8px solid var(--primary-dark);">
+              <div class="mono" style="font-size:19px; color:var(--primary-dark); font-weight:700;">ELECTION_ADMIN_ROLE</div>
+              <h3 style="font-size:36px; margin-top:12px;">Ciclo electoral</h3>
+              <p style="font-size:25px; color:var(--muted); margin:10px 0 0;">Configura candidatos, fechas y estado del comicio.</p>
             </div>
-            <div class="card blue" style="padding:30px;">
-              <div class="mono" style="font-size:17px; color:#cde6fa;">VALIDATOR_ROLE</div>
-              <h3 style="font-size:28px; margin-top:10px;">Firma Institucional</h3>
-              <p style="font-size:20px; opacity:0.92; margin:10px 0 0;">Co-firma EIP-712 certificando empadronamiento.</p>
+            <div class="card blue" style="padding:36px; display:flex; flex-direction:column; justify-content:center;">
+              <div class="mono" style="font-size:19px; color:#cde6fa;">VALIDATOR_ROLE</div>
+              <h3 style="font-size:36px; margin-top:12px;">Firma institucional</h3>
+              <p style="font-size:25px; opacity:0.92; margin:10px 0 0;">Confirma que el votante está en el padrón.</p>
             </div>
           </div>
         </div>
