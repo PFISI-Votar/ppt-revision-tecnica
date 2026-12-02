@@ -3110,38 +3110,33 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:24px;" class="reveal d1">
-            <div class="icon-circle lg" style="background:var(--primary-dark);">
-              <svg class="hero-icon lg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" clip-rule="evenodd"/></svg>
-            </div>
-            <div>
-              <h2 class="slide-title"><span class="mono" style="color:var(--primary);">ElectionFactory.sol</span> - Fábrica y Sellado</h2>
-              <p class="slide-lead">Aislamiento por comicio y congelamiento irreversible de política electoral</p>
-            </div>
-          </div>
+          <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--primary);">ElectionFactory.sol</span> - Fábrica y Sellado</h2>
 
-          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; align-items:stretch; margin-top:8px;">
-            <div class="card piel" style="display:flex; flex-direction:column; justify-content:flex-start; gap:24px; padding:38px;">
+          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; align-items:stretch; margin:auto 0;">
+            <div class="card piel" style="display:flex; flex-direction:column; justify-content:center; gap:28px; padding:44px;">
               <div class="icon-circle lg">1</div>
               <div>
-                <h3 style="font-size:31px;"><span class="mono">createElection()</span></h3>
-                <p style="font-size:21px; color:var(--ink-soft); margin:12px 0 0;">Despliega <span class="mono">VoteRegistry</span>, <span class="mono">BallotContract</span> y <span class="mono">AuditViewContract</span> dedicados.</p>
+                <div class="mono" style="font-size:19px; color:var(--primary); font-weight:700;">createElection()</div>
+                <h3 style="font-size:36px; margin-top:10px;">Crear elección</h3>
+                <p style="font-size:25px; color:var(--ink-soft); margin:12px 0 0;">Crea los contratos propios de cada elección.</p>
               </div>
             </div>
 
-            <div class="card blue" style="display:flex; flex-direction:column; justify-content:flex-start; gap:24px; padding:38px;">
+            <div class="card blue" style="display:flex; flex-direction:column; justify-content:center; gap:28px; padding:44px;">
               <div class="icon-circle lg white">2</div>
               <div>
-                <h3 style="font-size:31px;"><span class="mono">RevoteConfig</span></h3>
-                <p style="font-size:21px; opacity:0.92; margin:12px 0 0;">Fija <span class="mono">revoteEnabled</span>, tope de intentos, cooldown y <span class="mono">LAST_VOTE_WINS</span>.</p>
+                <div class="mono" style="font-size:19px; color:#cde6fa; font-weight:700;">RevoteConfig</div>
+                <h3 style="font-size:36px; margin-top:10px;">Reglas de re-voto</h3>
+                <p style="font-size:25px; opacity:0.92; margin:12px 0 0;">Define si se puede volver a votar, cuántas veces y cada cuánto. Cuenta el último voto.</p>
               </div>
             </div>
 
-            <div class="card" style="display:flex; flex-direction:column; justify-content:flex-start; gap:24px; padding:38px; border:2px solid var(--primary-dark);">
+            <div class="card" style="display:flex; flex-direction:column; justify-content:center; gap:28px; padding:44px; border:2px solid var(--primary-dark);">
               <div class="icon-circle lg" style="background:var(--primary-dark);">3</div>
               <div>
-                <h3 style="font-size:31px;"><span class="mono">lockConfig()</span></h3>
-                <p style="font-size:21px; color:var(--muted); margin:12px 0 0;">Sella reglas de forma irreversible; emite <span class="mono">ConfigurationLocked</span>.</p>
+                <div class="mono" style="font-size:19px; color:var(--primary-dark); font-weight:700;">lockConfig()</div>
+                <h3 style="font-size:36px; margin-top:10px;">Sellado</h3>
+                <p style="font-size:25px; color:var(--muted); margin:12px 0 0;">Congela las reglas y ya no se pueden cambiar.</p>
               </div>
             </div>
           </div>
