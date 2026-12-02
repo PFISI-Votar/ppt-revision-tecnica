@@ -2186,10 +2186,10 @@
               <path class="vp-line" d="M 270 185 L 660 185" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
               <path class="vp-line" d="M 660 185 L 1080 185" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
               <path class="vp-line" d="M 1080 185 L 1470 185" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
-              <g class="vp-node"><rect x="190" y="115" width="160" height="140" rx="24" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="270" y="192" fill="#ffffff" font-family="Manrope" font-size="26" font-weight="800" text-anchor="middle">OIDC</text></g>
-              <g class="vp-node"><rect x="580" y="115" width="160" height="140" rx="24" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="660" y="192" fill="#ffffff" font-family="Manrope" font-size="26" font-weight="800" text-anchor="middle">MERKLE</text></g>
-              <g class="vp-node"><rect x="1000" y="115" width="160" height="140" rx="24" fill="#1e547d" stroke="#22d3ee" stroke-width="2.5"/><text x="1080" y="192" fill="#ffffff" font-family="Manrope" font-size="26" font-weight="800" text-anchor="middle">EIP-712</text></g>
-              <g class="vp-node"><rect x="1390" y="115" width="160" height="140" rx="24" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><text x="1470" y="192" fill="#ffffff" font-family="Manrope" font-size="24" font-weight="800" text-anchor="middle">ON-CHAIN</text></g>
+              <g class="vp-node"><rect x="170" y="115" width="200" height="140" rx="24" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="270" y="180" fill="#ffffff" font-family="Manrope" font-size="23" font-weight="800" text-anchor="middle"><tspan x="270" dy="0">INICIO</tspan><tspan x="270" dy="30">DE SESIÓN</tspan></text></g>
+              <g class="vp-node"><rect x="560" y="115" width="200" height="140" rx="24" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="660" y="180" fill="#ffffff" font-family="Manrope" font-size="23" font-weight="800" text-anchor="middle"><tspan x="660" dy="0">VALIDA</tspan><tspan x="660" dy="30">PADRÓN</tspan></text></g>
+              <g class="vp-node"><rect x="980" y="115" width="200" height="140" rx="24" fill="#1e547d" stroke="#22d3ee" stroke-width="2.5"/><text x="1080" y="180" fill="#ffffff" font-family="Manrope" font-size="23" font-weight="800" text-anchor="middle"><tspan x="1080" dy="0">FIRMA</tspan><tspan x="1080" dy="30">DEL VOTO</tspan></text></g>
+              <g class="vp-node"><rect x="1370" y="115" width="200" height="140" rx="24" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><text x="1470" y="180" fill="#ffffff" font-family="Manrope" font-size="23" font-weight="800" text-anchor="middle"><tspan x="1470" dy="0">REGISTRO EN</tspan><tspan x="1470" dy="30">BLOCKCHAIN</tspan></text></g>
               <g class="vp-packet">
                 <rect x="242" y="157" width="56" height="56" rx="14" fill="#faf2e8" stroke="#38bdf8" stroke-width="3"/>
                 <path d="M258 185 L267 194 L284 176" stroke="#08324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2201,23 +2201,23 @@
           <div class="reveal d3" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; margin-top:20px; margin-bottom:auto;">
             <div class="card piel" style="padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px;">01</div>
-              <h3 style="font-size:31px;">Autenticación</h3>
-              <p style="font-size:25px; color:var(--ink-soft); margin:6px 0 0;">OIDC valida pertenencia al padrón.</p>
+              <h3 style="font-size:31px;">Inicio de sesión</h3>
+              <p style="font-size:25px; color:var(--ink-soft); margin:6px 0 0;">Ingresa con su cuenta institucional y se verifica el padrón.</p>
             </div>
             <div class="card soft" style="padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px;">02</div>
-              <h3 style="font-size:31px;">Merkle + Efímera</h3>
-              <p style="font-size:25px; color:var(--muted); margin:6px 0 0;">Genera clave descartable y proof.</p>
+              <h3 style="font-size:31px;">Identidad anónima</h3>
+              <p style="font-size:25px; color:var(--muted); margin:6px 0 0;">Billetera temporal y prueba de pertenencia al padrón.</p>
             </div>
             <div class="card piel" style="padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px;">03</div>
               <h3 style="font-size:31px;">Doble Firma</h3>
-              <p style="font-size:25px; color:var(--ink-soft); margin:6px 0 0;">Votante + Validador EIP-712.</p>
+              <p style="font-size:25px; color:var(--ink-soft); margin:6px 0 0;">Firma el votante y firma la institución.</p>
             </div>
             <div class="card blue" style="padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px; background:#ffffff; color:var(--primary-dark);">04</div>
-              <h3 style="font-size:31px;">On-Chain</h3>
-              <p style="font-size:25px; opacity:0.92; margin:6px 0 0;">BallotContract emite recibo.</p>
+              <h3 style="font-size:31px;">Registro en blockchain</h3>
+              <p style="font-size:25px; opacity:0.92; margin:6px 0 0;">El voto queda guardado y se entrega un comprobante.</p>
             </div>
           </div>
         </div>
@@ -4775,7 +4775,16 @@
           const lines = this.safeDrawable(svg, root.querySelectorAll('.vp-line'));
           const tl = createTimeline({ loop: true, loopDelay: 350, defaults: { ease: 'inOutQuad' } });
           if (lines) tl.add(lines, { draw: ['0 0', '0 1'], duration: 900, delay: stagger(200) }, 0);
-          tl.add(root.querySelector('.vp-packet'), { x: [0, 1200], duration: 2600, ease: 'inOutSine' }, 200)
+          const packet = root.querySelector('.vp-packet');
+          if (packet) packet.style.opacity = '0';
+          tl.add(packet, {
+            x: [0, 1200], duration: 2600, ease: 'inOutSine',
+            opacity: [
+              { from: 0, to: 1, duration: 500, ease: 'outQuad' },
+              { to: 1, duration: 1600 },
+              { to: 0, duration: 500, ease: 'inQuad' }
+            ]
+          }, 200)
             .add(root.querySelectorAll('.vp-node'), { scale: [1, 1.07, 1], duration: 500, delay: stagger(620) }, 200);
           return tl;
         }
