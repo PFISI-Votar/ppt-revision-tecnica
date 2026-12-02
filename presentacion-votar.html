@@ -3218,60 +3218,56 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:24px;" class="reveal d1">
-            <div class="icon-circle lg">
-              <svg class="hero-icon lg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9 1.5H5.625c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5Zm6.61 10.936a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 14.47a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"/></svg>
-            </div>
-            <div>
-              <h2 class="slide-title"><span class="mono" style="color:var(--primary);">BallotContract.sol</span> - <span class="mono">castSignedVote()</span></h2>
-              <p class="slide-lead">5 compuertas secuenciales ejecutadas atómicamente on-chain</p>
-            </div>
+          <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--primary);">BallotContract.sol</span> - <span class="mono">castSignedVote()</span></h2>
+
+          <div class="motion-box piel-frame reveal d2" style="height:400px; margin-top:8px;" data-anime="ballotGates">
+            <svg class="motion-svg" viewBox="0 20 1744 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M130 140 L1530 140" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.45"/>
+                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="330" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="330" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">1</text></g>
+                <g class="bc-ok" opacity="0"><circle cx="330" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M314 140 L326 152 L348 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <text x="330" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Abierta</text>
+                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="630" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="630" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">2</text></g>
+                <g class="bc-ok" opacity="0"><circle cx="630" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M614 140 L626 152 L648 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <text x="630" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Padrón</text>
+                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="930" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="930" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">3</text></g>
+                <g class="bc-ok" opacity="0"><circle cx="930" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M914 140 L926 152 L948 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <text x="930" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Firma votante</text>
+                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="1230" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="1230" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">4</text></g>
+                <g class="bc-ok" opacity="0"><circle cx="1230" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M1214 140 L1226 152 L1248 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <text x="1230" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Firma institución</text>
+                <g class="bc-urn" style="transform-box:fill-box; transform-origin:center;"><rect x="1470" y="100" width="120" height="90" rx="14" fill="#0f766e" stroke="#34d399" stroke-width="2.5"/><rect x="1500" y="92" width="60" height="10" rx="4" fill="#08324f" stroke="#34d399" stroke-width="2"/></g>
+                <g class="bc-urn-ok" opacity="0"><circle cx="1590" cy="100" r="20" fill="#34d399"/><path d="M1580 100 L1588 108 L1601 93" stroke="#08324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+                <text x="1530" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Urna</text>
+                <g class="bc-env"><rect x="100" y="118" width="60" height="44" rx="6" fill="#faf2e8" stroke="#2f6f9f" stroke-width="2"/><path d="M102 121 L130 143 L158 121" stroke="#2f6f9f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+            <div class="motion-badge" id="bcHud">PASO 1/5 · VOTACIÓN ABIERTA</div>
           </div>
 
-          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:18px; align-items:stretch; margin-top:8px;">
-            <div class="card piel pulse-step-1" style="display:flex; flex-direction:column; justify-content:flex-start; gap:20px; padding:30px 22px; border-top:10px solid var(--primary);">
-              <div class="icon-circle">1</div>
-              <div>
-                <h3 style="font-size:25px;">Ventana Activa</h3>
-                <p style="font-size:19px; color:var(--ink-soft); margin:10px 0 0;">Chequea estado <span class="mono">OPEN</span> y rango <span class="mono">block.timestamp</span>.</p>
-              </div>
-              <div class="mono" style="font-size:15px; color:var(--coral); margin-top:auto;">ElectionClosed()</div>
+          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(5, 1fr); gap:18px; align-items:stretch; margin-top:22px;">
+            <div class="card piel ew-step" data-ew-step="1" style="padding:28px 24px; position:relative;">
+              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:38px; font-weight:800; line-height:1; color:var(--primary);">01</span>
+              <h3 style="font-size:27px; color:var(--primary-dark); margin:0; padding-right:58px; line-height:1.15;">Votación abierta</h3>
+              <p style="font-size:22px; color:var(--ink-soft); margin:10px 0 0;">Verifica que la elección esté abierta y en horario.</p>
             </div>
-
-            <div class="card pulse-step-2" style="display:flex; flex-direction:column; justify-content:flex-start; gap:20px; padding:30px 22px; border-top:10px solid var(--primary);">
-              <div class="icon-circle">2</div>
-              <div>
-                <h3 style="font-size:25px;">Merkle Proof</h3>
-                <p style="font-size:19px; color:var(--muted); margin:10px 0 0;">Valida <span class="mono">voterLeaf</span> contra <span class="mono">MerkleRootStore</span>.</p>
-              </div>
-              <div class="mono" style="font-size:15px; color:var(--coral); margin-top:auto;">InvalidMerkleProof()</div>
+            <div class="card piel ew-step" data-ew-step="2" style="padding:28px 24px; position:relative;">
+              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:38px; font-weight:800; line-height:1; color:var(--teal);">02</span>
+              <h3 style="font-size:27px; color:var(--primary-dark); margin:0; padding-right:58px; line-height:1.15;">Está en el padrón</h3>
+              <p style="font-size:22px; color:var(--ink-soft); margin:10px 0 0;">Comprueba la prueba de pertenencia al padrón.</p>
             </div>
-
-            <div class="card piel pulse-step-3" style="display:flex; flex-direction:column; justify-content:flex-start; gap:20px; padding:30px 22px; border-top:10px solid var(--primary);">
-              <div class="icon-circle">3</div>
-              <div>
-                <h3 style="font-size:25px;">Firma Votante</h3>
-                <p style="font-size:19px; color:var(--ink-soft); margin:10px 0 0;">Verifica firma <span class="mono">EIP-712</span> efímera y <span class="mono">deadline</span>.</p>
-              </div>
-              <div class="mono" style="font-size:15px; color:var(--coral); margin-top:auto;">InvalidSignature()</div>
+            <div class="card piel ew-step" data-ew-step="3" style="padding:28px 24px; position:relative;">
+              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:38px; font-weight:800; line-height:1; color:var(--primary-dark);">03</span>
+              <h3 style="font-size:27px; color:var(--primary-dark); margin:0; padding-right:58px; line-height:1.15;">Firma del votante</h3>
+              <p style="font-size:22px; color:var(--ink-soft); margin:10px 0 0;">Verifica la firma de la wallet temporal.</p>
             </div>
-
-            <div class="card pulse-step-4" style="display:flex; flex-direction:column; justify-content:flex-start; gap:20px; padding:30px 22px; border-top:10px solid var(--teal);">
-              <div class="icon-circle" style="background:var(--teal);">4</div>
-              <div>
-                <h3 style="font-size:25px;">Firma Validador</h3>
-                <p style="font-size:19px; color:var(--muted); margin:10px 0 0;">Exige co-firma con <span class="mono">VALIDATOR_ROLE</span>.</p>
-              </div>
-              <div class="mono" style="font-size:15px; color:var(--coral); margin-top:auto;">InvalidValidator()</div>
+            <div class="card piel ew-step" data-ew-step="4" style="padding:28px 24px; position:relative;">
+              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:38px; font-weight:800; line-height:1; color:var(--amber);">04</span>
+              <h3 style="font-size:27px; color:var(--primary-dark); margin:0; padding-right:58px; line-height:1.15;">Firma de la institución</h3>
+              <p style="font-size:22px; color:var(--ink-soft); margin:10px 0 0;">Exige que la institución también firme.</p>
             </div>
-
-            <div class="card blue" style="display:flex; flex-direction:column; justify-content:flex-start; gap:20px; padding:30px 22px;">
-              <div class="icon-circle white">5</div>
-              <div>
-                <h3 style="font-size:25px;">Re-voto &amp; Urna</h3>
-                <p style="font-size:19px; opacity:0.92; margin:10px 0 0;">Chequea cooldown e invoca <span class="mono">VoteRegistry</span>.</p>
-              </div>
-              <div class="mono" style="font-size:15px; color:#cde6fa; margin-top:auto;">SignedVoteCast()</div>
+            <div class="card piel ew-step" data-ew-step="5" style="padding:28px 24px; position:relative;">
+              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:38px; font-weight:800; line-height:1; color:var(--coral);">05</span>
+              <h3 style="font-size:27px; color:var(--primary-dark); margin:0; padding-right:58px; line-height:1.15;">Registro del voto</h3>
+              <p style="font-size:22px; color:var(--ink-soft); margin:10px 0 0;">Controla el re-voto y guarda el voto en la urna.</p>
             </div>
           </div>
         </div>
@@ -4990,6 +4986,43 @@
           tl.add(center, { scale: [1, 1], duration: 1, onBegin: () => setHud('PASO 4/4 · RECIBO', 4) }, 6300);
           travel(3, 6300);
           tl.add(q('.ds-out2'), { opacity: [0.35, 1], duration: 400 }, 6300 + 200 + TRAVEL);
+          return tl;
+        }
+
+        if (name === 'ballotGates') {
+          const hud = document.getElementById('bcHud');
+          const steps = root.closest('.slide') ? root.closest('.slide').querySelectorAll('.ew-step') : [];
+          const setHud = (txt, n) => {
+            if (hud) hud.textContent = txt;
+            steps.forEach((el) => el.classList.toggle('is-active', el.dataset.ewStep === String(n)));
+          };
+          const env = root.querySelector('.bc-env');
+          const gates = root.querySelectorAll('.bc-gate');
+          const oks = root.querySelectorAll('.bc-ok');
+          const urn = root.querySelector('.bc-urn');
+          const urnOk = root.querySelector('.bc-urn-ok');
+          const names = ['VOTACIÓN ABIERTA', 'ESTÁ EN EL PADRÓN', 'FIRMA DEL VOTANTE', 'FIRMA DE LA INSTITUCIÓN', 'REGISTRO DEL VOTO'];
+          // El sobre arranca en x=130; se detiene antes de cada compuerta (centros 330, 630, 930, 1230)
+          const stops = [110, 410, 710, 1010];
+          const STEP = 1500;
+
+          const tl = createTimeline({ loop: true, loopDelay: 900, defaults: { ease: 'inOutQuad' } });
+          tl.add(env, { x: 0, y: 0, opacity: 1, scale: 1, duration: 1 }, 0)
+            .add([...oks, urnOk], { opacity: 0, duration: 1 }, 0);
+
+          stops.forEach((x, i) => {
+            const at = 200 + i * STEP;
+            tl.add(env, { x, duration: 600, onBegin: () => setHud(`PASO ${i + 1}/5 · ${names[i]}`, i + 1) }, at)
+              .add(gates[i], { scale: [1, 1.12, 1], duration: 400 }, at + 600)
+              .add(oks[i], { opacity: [0, 1], duration: 300, ease: 'outQuad' }, at + 750);
+          });
+
+          // 5. Registro del voto: el sobre entra en la urna
+          const last = 200 + 4 * STEP;
+          tl.add(env, { x: 1400, y: -60, duration: 700, onBegin: () => setHud('PASO 5/5 · ' + names[4], 5) }, last)
+            .add(env, { y: [-60, -10], scale: [1, 0.5], opacity: [1, 0], duration: 500, ease: 'inQuad' }, last + 700)
+            .add(urn, { scale: [1, 1.08, 1], duration: 400 }, last + 1100)
+            .add(urnOk, { opacity: [0, 1], scale: [0.4, 1], duration: 400, ease: 'outBack' }, last + 1200);
           return tl;
         }
 
