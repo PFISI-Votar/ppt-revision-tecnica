@@ -4017,9 +4017,7 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:20px;">
             <div>
               <h2 class="slide-title reveal d1">Exposición del Póster &amp; Primera Demo Real</h2>
-              <p class="slide-lead reveal d2">19 de octubre de 2026 · Pasillos de la UTN FRVM · Validación temprana con ~30 participantes</p>
             </div>
-            <span class="tag-pill solid reveal d2">Tomo I §12.2 · Tomo II §3.12.2.4</span>
           </div>
 
           <div class="reveal d3" style="display:grid; grid-template-columns:510px 1fr; gap:36px; flex:1; align-items:stretch; min-height:0;">
@@ -4027,28 +4025,28 @@
               <div style="flex:1; width:100%; background:#ffffff; border-radius:14px; border:1px solid var(--piel-border); padding:8px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
                 <img src="assets/poster-equipo-09.jpg" class="zoomable" alt="Póster Oficial del Proyecto VOTAR presentado por el Equipo 09 en UTN FRVM (19/10/2026)" style="width:100%; height:610px; object-fit:contain;" />
               </div>
-              <div style="font-size:16px; font-weight:700; color:var(--primary-dark);">UTN FRVM · PF 2026 · Póster Equipo 09 (clic para ampliar)</div>
+              <div style="font-size:16px; font-weight:700; color:var(--primary-dark);">UTN FRVM · PF 2026 · Póster Equipo 09</div>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
-                <div class="card soft" style="padding:24px 28px; display:flex; flex-direction:column; gap:6px;">
-                  <div class="mono" style="font-size:14px; color:var(--primary); font-weight:700;">INSTANCIA ACADÉMICA</div>
-                  <div style="font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; color:var(--primary-dark); line-height:1.05;">19/10/2026</div>
-                  <p style="font-size:18px; color:var(--ink-soft); margin:4px 0 0;">Exposición abierta en los pasillos de la UTN FRVM ante docentes y estudiantes.</p>
+                <div class="card soft" style="padding:24px 28px; display:flex; flex-direction:column;">
+                  <div class="mono" style="font-size:16px; color:var(--primary); font-weight:700;">INSTANCIA ACADÉMICA</div>
+                  <h3 style="font-size:30px; color:var(--primary-dark); margin:6px 0 10px; line-height:1.2;">19/10/2026</h3>
+                  <p style="font-size:20px; color:var(--ink-soft); margin:0; line-height:1.45;">Exposición abierta en los pasillos de la UTN FRVM ante docentes y estudiantes.</p>
                 </div>
 
-                <div class="card piel" style="padding:24px 28px; display:flex; flex-direction:column; gap:6px;">
-                  <div class="mono" style="font-size:14px; color:var(--teal); font-weight:700;">VOTACIÓN DE PRUEBA EN VIVO</div>
-                  <div style="font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; color:var(--teal); line-height:1.05;">~30 personas</div>
-                  <p style="font-size:18px; color:var(--ink-soft); margin:4px 0 0;">Primera experiencia de sufragio en vivo con celulares sobre el prototipo v3.0.0.</p>
+                <div class="card piel" style="padding:24px 28px; display:flex; flex-direction:column;">
+                  <div class="mono" style="font-size:16px; color:var(--teal); font-weight:700;">VOTACIÓN DE PRUEBA EN VIVO</div>
+                  <h3 style="font-size:30px; color:var(--teal); margin:6px 0 10px; line-height:1.2;">~30 personas</h3>
+                  <p style="font-size:20px; color:var(--ink-soft); margin:0; line-height:1.45;">Primera experiencia de sufragio en vivo con celulares sobre el prototipo v3.0.0.</p>
                 </div>
               </div>
 
               <div class="card" style="padding:24px 28px; border-left:10px solid var(--amber); flex:1; display:flex; flex-direction:column; justify-content:center;">
-                <div class="mono" style="font-size:14px; color:var(--amber); font-weight:700;">HALLAZGOS DETECTADOS EN CAMPO</div>
-                <h3 style="font-size:26px; color:var(--primary-dark); margin:6px 0 10px;">Aprendizajes clave de la prueba con usuarios reales</h3>
-                <p style="font-size:19px; color:var(--ink-soft); margin:0; line-height:1.5;">
+                <div class="mono" style="font-size:16px; color:var(--amber); font-weight:700;">HALLAZGOS DETECTADOS EN CAMPO</div>
+                <h3 style="font-size:30px; line-height:1.2; color:var(--primary-dark); margin:6px 0 10px;">Aprendizajes clave de la prueba con usuarios reales</h3>
+                <p style="font-size:20px; color:var(--ink-soft); margin:0; line-height:1.45;">
                   • <strong>Saturación del límite gratuito de RPC (Alchemy):</strong> impidió registrar votos en pico simultáneo.<br/>
                   • <strong>Entorno cloud y conectividad:</strong> faltaba despliegue en nube y aviso claro ante corte de red.<br/>
                   • <strong>Control de padrón validado:</strong> usuarios fuera del padrón fueron correctamente rechazados.
@@ -4056,10 +4054,10 @@
               </div>
 
               <div class="card blue" style="padding:24px 28px;">
-                <div class="mono" style="font-size:14px; color:#cde6fa; font-weight:700;">RESPUESTA DE INGENIERÍA · SPRINT 9</div>
-                <h3 style="font-size:26px; margin:6px 0 10px;">De la demo del póster al piloto CEUTI sin incidentes</h3>
-                <p style="font-size:19px; opacity:0.94; margin:0; line-height:1.45;">
-                  Desplegamos <strong>nodo blockchain propio + Blockscout</strong> (<span class="mono" style="font-size:16px;">explorer11.probit.com.ar</span>), infraestructura cloud (VPS + Vercel Edge), alertas de desconexión y <strong>stress test de 1.000 votantes simulados</strong> → <strong>0 errores en CEUTI</strong>.
+                <div class="mono" style="font-size:16px; color:#cde6fa; font-weight:700;">RESPUESTA DE INGENIERÍA · SPRINT 9</div>
+                <h3 style="font-size:30px; line-height:1.2; margin:6px 0 10px;">De la demo del póster al piloto CEUTI sin incidentes</h3>
+                <p style="font-size:20px; opacity:0.94; margin:0; line-height:1.45;">
+                  Desplegamos <strong>nodo blockchain propio + Blockscout</strong> (explorer11.probit.com.ar), infraestructura cloud (VPS + Vercel Edge), alertas de desconexión y <strong>stress test de 1.000 votantes simulados</strong> → <strong>0 errores en CEUTI</strong>.
                 </p>
               </div>
             </div>
