@@ -3375,8 +3375,8 @@
 
           <h2 class="slide-title reveal d1">240 Tests Hardhat &amp; Auditoría Slither</h2>
 
-          <div style="display:grid; grid-template-columns:1fr 480px; gap:44px; flex:1; align-items:center; margin-top:16px;">
-            <div class="card piel reveal d2" style="padding:38px 42px;">
+          <div style="display:flex; flex-direction:column; gap:24px; flex:1; margin-top:16px; margin-bottom:60px;">
+            <div class="card piel reveal d2" style="padding:34px 42px; flex:1; display:flex; flex-direction:column; justify-content:center;">
               <div class="bar-row"><div class="bar-label mono">BallotContract EIP-712</div><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div><div class="bar-val">62</div></div>
               <div class="bar-row"><div class="bar-label mono">VoteRegistry</div><div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div><div class="bar-val">56</div></div>
               <div class="bar-row"><div class="bar-label mono">MerkleRootStore</div><div class="bar-track"><div class="bar-fill" style="width:53%;"></div></div><div class="bar-val">33</div></div>
@@ -3385,15 +3385,15 @@
               <div class="bar-row" style="margin-bottom:0;"><div class="bar-label mono">Audit / Deploy / PII / Size</div><div class="bar-track"><div class="bar-fill" style="width:71%; background:var(--teal);"></div></div><div class="bar-val">44</div></div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:24px;">
-              <div class="card blue reveal d3" style="text-align:center; padding:36px;">
-                <div style="font-family:'Manrope',sans-serif; font-size:92px; font-weight:800; line-height:1;">240</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+              <div class="card blue reveal d3" style="text-align:center; padding:28px; display:flex; flex-direction:column; justify-content:center;">
+                <div style="font-family:'Manrope',sans-serif; font-size:72px; font-weight:800; line-height:1;">240</div>
                 <div style="font-size:25px; font-weight:700; margin-top:10px;">Casos de Prueba Automatizados</div>
               </div>
-              <div class="card navy reveal d4" style="padding:32px;">
-                <div class="mono" style="font-size:17px; color:#7cc0ef;">CI QUALITY GATE - SLITHER</div>
-                <h3 style="font-size:29px; margin-top:8px;"><span class="mono">fail_on: "medium"</span></h3>
-                <p style="font-size:20px; opacity:0.88; margin:10px 0 0;">Análisis estático obligatorio en CI con reportes JSON/MD/HTML.</p>
+              <div class="card navy reveal d4" style="padding:28px 32px; display:flex; flex-direction:column; justify-content:center;">
+                <div class="mono" style="font-size:17px; color:#7cc0ef;">SLITHER</div>
+                <h3 style="font-size:32px; margin-top:8px;">Revisión automática de seguridad</h3>
+                <p style="font-size:22px; opacity:0.88; margin:10px 0 0;">Cada cambio se analiza y se frena si aparece un riesgo medio o mayor.</p>
               </div>
             </div>
           </div>
