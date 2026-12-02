@@ -3700,7 +3700,6 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
             <div>
               <h2 class="slide-title reveal d1">Explorador de Bloques VOTAR (Blockscout)</h2>
-              <p class="slide-lead reveal d2">Instancia propia desplegada en <span class="mono" style="color:var(--primary);">explorer11.probit.com.ar</span> para auditoría abierta en tiempo real</p>
             </div>
             <span class="tag-pill solid reveal d2">Blockscout · Testnet Propia</span>
           </div>
@@ -3731,22 +3730,22 @@
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:16px;">
-              <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px;">
-                <div style="border-radius:12px; overflow:hidden; border:1px solid var(--border); height:215px;">
+            <div style="display:flex; flex-direction:column; gap:16px; min-height:0;">
+              <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+                <div style="border-radius:12px; overflow:hidden; border:1px solid var(--border); flex:1; min-height:0;">
                   <img src="assets/blockscout/contracts.png" class="zoomable" alt="Contratos verificados en Blockscout: ElectionFactory, AuditViewContract, VoteRegistry, BallotContract, MerkleRootStore" style="width:100%; height:100%; object-fit:cover; object-position:top left;" />
                 </div>
                 <div style="font-size:16px; font-weight:700; color:var(--primary-dark);">5 Contratos Verificados · <span class="mono" style="font-size:14px;">ElectionFactory, BallotContract, VoteRegistry, MerkleRootStore, AuditViewContract</span></div>
               </div>
 
-              <div class="card piel" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px;">
-                <div style="border-radius:12px; overflow:hidden; border:1px solid var(--piel-border); height:210px;">
+              <div class="card piel" style="padding:16px 20px; display:flex; flex-direction:column; gap:8px; flex:1; min-height:0;">
+                <div style="border-radius:12px; overflow:hidden; border:1px solid var(--piel-border); flex:1; min-height:0;">
                   <img src="assets/blockscout/tx.png" class="zoomable" alt="Detalle de transacción real setElectionState en Bloque #173 (Nov 19 2026) en Blockscout" style="width:100%; height:100%; object-fit:cover; object-position:top left;" />
                 </div>
                 <div style="font-size:16px; font-weight:700; color:var(--primary-dark);">Transacción real · <span class="mono" style="font-size:14px;">setElectionState</span> (Success · Bloque #173 · 19/11/2026)</div>
               </div>
 
-              <div class="card blue" style="padding:16px 22px; margin-top:auto;">
+              <div class="card blue" style="padding:16px 22px;">
                 <p style="font-size:17px; margin:0; line-height:1.38;">
                   <strong>Nodo EVM propio + Blockscout:</strong> desplegado tras los aprendizajes de la demo del póster para operar el piloto CEUTI sin límites de RPC.
                 </p>
