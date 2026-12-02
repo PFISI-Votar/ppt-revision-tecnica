@@ -4626,6 +4626,49 @@
           setTimeout(() => { this.wheelLock = false; }, 380);
         }, { passive: true });
 
+        /* Click izquierdo = avanzar / click derecho = retroceder.
+           Se ignora sobre elementos interactivos (botones, imágenes ampliables,
+           controles) y cuando hay un modal abierto (mapa de slides o lightbox). */
+        const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .deck-controls, #controlsHotzone, .grid-modal, .lightbox-modal';
+        const navBlocked = (e) => {
+          if (this.gridModal.classList.contains('open')) return true;
+          if (window.diagramLightbox && window.diagramLightbox.isOpen()) return true;
+          return Boolean(e.target.closest && e.target.closest(NO_NAV_SELECTOR));
+        };
+
+        document.addEventListener('click', (e) => {
+          if (e.button !== 0) return;
+          if (navBlocked(e)) return;
+          this.showSlide(this.currentSlide + 1);
+        });
+
+        document.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          if (this.gridModal.classList.contains('open')) return;
+          if (window.diagramLightbox && window.diagramLightbox.isOpen()) return;
+          if (e.target.closest && e.target.closest(NO_NAV_SELECTOR)) return;
+          this.showSlide(this.currentSlide - 1);
+        });
+
+        /* Botones laterales del mouse:
+           Mouse 4 (atrás)    = tecla F      -> pantalla completa
+           Mouse 5 (adelante) = tecla Escape -> cerrar imagen ampliada / mapa de slides
+           Se cancela la acción por defecto para que el navegador no navegue atrás/adelante. */
+        const isSideButton = (e) => e.button === 3 || e.button === 4;
+        document.addEventListener('mousedown', (e) => { if (isSideButton(e)) e.preventDefault(); });
+        document.addEventListener('auxclick', (e) => { if (isSideButton(e)) e.preventDefault(); });
+        document.addEventListener('mouseup', (e) => {
+          if (!isSideButton(e)) return;
+          e.preventDefault();
+          if (e.button === 3) {
+            this.toggleFullscreen();
+          } else if (window.diagramLightbox && window.diagramLightbox.isOpen()) {
+            window.diagramLightbox.close();
+          } else if (this.gridModal.classList.contains('open')) {
+            this.toggleGrid(false);
+          }
+        });
+
         this.stage.addEventListener('touchstart', (e) => {
           this.touchStartX = e.changedTouches[0].clientX;
         }, { passive: true });
