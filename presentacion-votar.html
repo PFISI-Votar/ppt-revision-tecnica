@@ -2774,42 +2774,48 @@
           <div style="display:grid; grid-template-columns:760px 1fr; gap:58px; align-items:center; flex:1;">
             <div class="motion-box reveal d1" style="height:700px;" data-anime="merkleTree">
               <svg class="motion-svg" viewBox="0 0 760 700" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Base Tree Edges -->
-                <path d="M380 140 L215 320 M380 140 L545 320" stroke="#7dd3fc" stroke-width="3" stroke-opacity="0.35"/>
-                <path d="M215 320 L125 510 M215 320 L305 510 M545 320 L455 510 M545 320 L635 510" stroke="#7dd3fc" stroke-width="3" stroke-opacity="0.35"/>
-                <!-- Animated Merkle Proof Path -->
+                <!-- Tree edges -->
+                <path class="mt-edge" d="M380 140 L215 320 M380 140 L545 320 M215 320 L125 510 M215 320 L305 510 M545 320 L455 510 M545 320 L635 510" stroke="#7dd3fc" stroke-width="3" stroke-opacity="0.35"/>
+                <!-- Proof path (voter leaf to root) -->
                 <path class="mt-proof-path" d="M305 510 L215 320 L380 140" stroke="#34d399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Nodes -->
-                <g class="mt-node"><rect x="308" y="96" width="144" height="84" rx="18" fill="#1a9e8f" stroke="#ffffff" stroke-width="3"/><text x="380" y="145" fill="#ffffff" font-family="JetBrains Mono" font-size="20" font-weight="700" text-anchor="middle">MERKLE ROOT</text></g>
-                <g class="mt-node"><rect x="155" y="280" width="120" height="74" rx="16" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><text x="215" y="324" fill="#ffffff" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">H(0,1)</text></g>
-                <g class="mt-node"><rect x="485" y="280" width="120" height="74" rx="16" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="545" y="324" fill="#e0f2fe" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">H(2,3)</text></g>
-                <g class="mt-node"><rect x="83" y="472" width="84" height="72" rx="14" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="125" y="514" fill="#e0f2fe" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">L0</text></g>
-                <g class="mt-node"><rect x="263" y="472" width="84" height="72" rx="14" fill="#faf2e8" stroke="#34d399" stroke-width="3"/><text x="305" y="514" fill="#08324f" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">LEAF</text></g>
-                <g class="mt-node"><rect x="413" y="472" width="84" height="72" rx="14" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="455" y="514" fill="#e0f2fe" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">L2</text></g>
-                <g class="mt-node"><rect x="593" y="472" width="84" height="72" rx="14" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="635" y="514" fill="#e0f2fe" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle">L3</text></g>
-                <!-- Verification Orb -->
-                <circle class="mt-orb" cx="305" cy="510" r="14" fill="#faf2e8" stroke="#34d399" stroke-width="4"/>
+                <!-- Blockchain pill -->
+                <g class="mt-chain" opacity="0"><rect x="250" y="22" width="260" height="46" rx="23" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2"/><text x="380" y="52" fill="#a7f3d0" font-family="Manrope" font-size="18" font-weight="800" text-anchor="middle">PUBLICADA EN BLOCKCHAIN</text></g>
+                <!-- Root -->
+                <g class="mt-root" opacity="0"><rect x="308" y="96" width="144" height="84" rx="18" fill="#1a9e8f" stroke="#ffffff" stroke-width="3"/><text x="380" y="146" fill="#ffffff" font-family="Manrope" font-size="24" font-weight="800" text-anchor="middle">RAÍZ</text></g>
+                <!-- Intermediate nodes -->
+                <g class="mt-mid" opacity="0"><rect x="155" y="280" width="120" height="74" rx="16" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><text x="215" y="324" fill="#ffffff" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">#a3f9</text></g>
+                <g class="mt-mid" opacity="0"><rect x="485" y="280" width="120" height="74" rx="16" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="545" y="324" fill="#e0f2fe" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle">#7c21</text></g>
+                <!-- Leaves: voters -->
+                <g class="mt-leaf"><rect x="67" y="472" width="116" height="72" rx="14" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="125" y="514" fill="#e0f2fe" font-family="Manrope" font-size="18" font-weight="800" text-anchor="middle">Votante 1</text></g>
+                <g class="mt-leaf mt-target"><rect x="247" y="472" width="116" height="72" rx="14" fill="#faf2e8" stroke="#34d399" stroke-width="3"/><text x="305" y="514" fill="#08324f" font-family="Manrope" font-size="18" font-weight="800" text-anchor="middle">Votante 2</text></g>
+                <g class="mt-leaf"><rect x="397" y="472" width="116" height="72" rx="14" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="455" y="514" fill="#e0f2fe" font-family="Manrope" font-size="18" font-weight="800" text-anchor="middle">Votante 3</text></g>
+                <g class="mt-leaf"><rect x="577" y="472" width="116" height="72" rx="14" fill="#1e547d" stroke="#7dd3fc" stroke-width="2"/><text x="635" y="514" fill="#e0f2fe" font-family="Manrope" font-size="18" font-weight="800" text-anchor="middle">Votante 4</text></g>
+                <!-- Verification orb -->
+                <circle class="mt-orb" cx="305" cy="510" r="14" fill="#faf2e8" stroke="#34d399" stroke-width="4" opacity="0"/>
+                <!-- Check: belongs to padron -->
+                <g class="mt-check" opacity="0"><circle cx="478" cy="138" r="24" fill="#34d399"/><path d="M466 138 L475 147 L491 129" stroke="#08324f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
               </svg>
-              <div class="motion-badge">MERKLE PROOF PATH O(log n)</div>
+              <div class="motion-badge" id="merkleHud">PASO 1/3 · PADRÓN PROTEGIDO</div>
             </div>
 
             <div style="display:flex; flex-direction:column; gap:24px;">
               <h2 class="slide-title reveal d2">Árboles de Merkle</h2>
-              <p class="slide-lead reveal d2">Validar pertenencia al padrón sin subir ningún dato personal a blockchain</p>
-
-              <div class="card piel reveal d3" style="padding:30px 36px;">
-                <div class="mono" style="font-size:21px; color:var(--primary); font-weight:700;">HOJA (VOTER LEAF)</div>
-                <p style="font-size:28px; font-weight:700; margin:8px 0 0;">Hash criptográfico único por elector, cero PII.</p>
+              <div class="card piel ew-step reveal d3" data-ew-step="1" style="padding:30px 36px; position:relative;">
+                <span style="position:absolute; top:20px; right:28px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--primary);">01</span>
+                <h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:70px;">Padrón protegido</h3>
+                <p style="font-size:27px; color:var(--ink-soft); margin:8px 0 0;">Cada votante del padrón se convierte en un código irreconocible.</p>
               </div>
 
-              <div class="card soft reveal d4" style="padding:30px 36px;">
-                <div class="mono" style="font-size:21px; color:var(--primary); font-weight:700;">RAÍZ INMUTABLE</div>
-                <p style="font-size:28px; font-weight:700; margin:8px 0 0;">Solo 32 bytes publicados en <span class="mono">MerkleRootStore</span>.</p>
+              <div class="card piel ew-step reveal d4" data-ew-step="2" style="padding:30px 36px; position:relative;">
+                <span style="position:absolute; top:20px; right:28px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--teal);">02</span>
+                <h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:70px;">Solo la raíz en blockchain</h3>
+                <p style="font-size:27px; color:var(--ink-soft); margin:8px 0 0;">Se publica un único código que resume todo el padrón.</p>
               </div>
 
-              <div class="card blue reveal d5" style="padding:30px 36px;">
-                <div class="mono" style="font-size:21px; color:#cde6fa; font-weight:700;">VERIFICACIÓN ON-CHAIN</div>
-                <p style="font-size:28px; font-weight:700; margin:8px 0 0;"><span class="mono">MerkleProof.verify()</span> valida inclusión en O(log n).</p>
+              <div class="card piel ew-step reveal d5" data-ew-step="3" style="padding:30px 36px; position:relative;">
+                <span style="position:absolute; top:20px; right:28px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--primary-dark);">03</span>
+                <h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:70px;">Prueba de pertenencia</h3>
+                <p style="font-size:27px; color:var(--ink-soft); margin:8px 0 0;">El votante demuestra que está en el padrón sin revelar quién es.</p>
               </div>
             </div>
           </div>
@@ -4879,11 +4885,60 @@
         }
 
         if (name === 'merkleTree') {
+          const hud = document.getElementById('merkleHud');
+          const steps = root.closest('.slide') ? root.closest('.slide').querySelectorAll('.ew-step') : [];
+          const setHud = (txt, n) => {
+            if (hud) hud.textContent = txt;
+            steps.forEach((el) => el.classList.toggle('is-active', el.dataset.ewStep === String(n)));
+          };
+          const leaves = root.querySelectorAll('.mt-leaf');
+          const target = root.querySelector('.mt-target');
+          const edge = root.querySelector('.mt-edge');
+          const mids = root.querySelectorAll('.mt-mid');
+          const rootNode = root.querySelector('.mt-root');
+          const chain = root.querySelector('.mt-chain');
+          const orb = root.querySelector('.mt-orb');
+          const check = root.querySelector('.mt-check');
           const proof = this.safeDrawable(svg, root.querySelector('.mt-proof-path'));
-          const tl = createTimeline({ loop: true, loopDelay: 500, defaults: { ease: 'inOutQuad' } });
-          if (proof) tl.add(proof, { draw: ['0 0', '0 1'], duration: 1600 }, 0);
-          tl.add(root.querySelector('.mt-orb'), { x: [0, -90, 75], y: [0, -190, -370], duration: 1800, ease: 'inOutSine' }, 100)
-            .add(root.querySelectorAll('.mt-node'), { scale: [0.96, 1.04, 1], duration: 600, delay: stagger(100) }, 200);
+
+          // Recorrido de la prueba: hoja (305,510) -> nodo (215,320) -> raiz (380,140)
+          const PROOF_MS = 1800;
+          const seg1 = Math.hypot(90, 190), seg2 = Math.hypot(165, 180);
+          const d1 = Math.round(PROOF_MS * seg1 / (seg1 + seg2)), d2 = PROOF_MS - d1;
+
+          const tl = createTimeline({ loop: true, loopDelay: 900, defaults: { ease: 'outQuad' } });
+          // Estado inicial en cada vuelta
+          tl.add([edge, rootNode, chain, orb, check, ...mids], { opacity: 0, duration: 1 }, 0)
+            .add(orb, { x: 0, y: 0, duration: 1 }, 0);
+          if (proof) tl.add(proof, { draw: '0 0', duration: 1 }, 0);
+
+          // 1. Padrón protegido: aparecen los votantes
+          tl.add(leaves, {
+            opacity: [0, 1], y: [20, 0], duration: 600, delay: stagger(150),
+            onBegin: () => setHud('PASO 1/3 · PADRÓN PROTEGIDO', 1)
+          }, 0)
+          // 2. Solo la raiz en blockchain: se arma el árbol y se publica la raiz
+          .add(edge, {
+            opacity: [0, 1], duration: 600,
+            onBegin: () => setHud('PASO 2/3 · SOLO LA RAÍZ EN BLOCKCHAIN', 2)
+          }, 1800)
+          .add(mids, { opacity: [0, 1], scale: [0.8, 1], duration: 500, delay: stagger(120) }, 2000)
+          .add(rootNode, { opacity: [0, 1], scale: [0.8, 1], duration: 500 }, 2500)
+          .add(chain, { opacity: [0, 1], y: [10, 0], duration: 500 }, 2900)
+          // 3. Prueba de pertenencia: el punto recorre la linea desde el votante hasta la raiz
+          .add(target, {
+            scale: [1, 1.08, 1], duration: 500,
+            onBegin: () => setHud('PASO 3/3 · PRUEBA DE PERTENENCIA', 3)
+          }, 4200)
+          .add(orb, { opacity: [0, 1], duration: 200 }, 4400);
+          if (proof) tl.add(proof, { draw: ['0 0', '0 1'], duration: PROOF_MS, ease: 'linear' }, 4600);
+          tl.add(orb, {
+            x: [{ to: -90, duration: d1 }, { to: 75, duration: d2 }],
+            y: [{ to: -190, duration: d1 }, { to: -370, duration: d2 }],
+            ease: 'linear'
+          }, 4600)
+          .add(orb, { opacity: [1, 0], duration: 300 }, 4600 + PROOF_MS)
+          .add(check, { opacity: [0, 1], scale: [0.4, 1], duration: 500, ease: 'outBack' }, 4600 + PROOF_MS);
           return tl;
         }
 
