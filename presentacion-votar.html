@@ -92,14 +92,6 @@
         max-height: 100%;
     }
 
-    /* 6. Presentation chrome stays outside the slide design system */
-    .deck-controls {
-        position: fixed;
-        left: 50%;
-        bottom: 22px;
-        transform: translateX(-50%);
-        z-index: 1000;
-    }
 
     /* 7. Print one fixed-size slide per page */
     @media print {
@@ -140,10 +132,6 @@
         .slide:last-child {
             break-after: auto;
             page-break-after: auto;
-        }
-
-        .deck-controls {
-            display: none !important;
         }
     }
 
@@ -814,45 +802,6 @@
         opacity: 1;
     }
 
-    /* === PRESENTER CONTROLS (OUTSIDE STAGE) === */
-    .controls-hotzone {
-        position: fixed;
-        left: 50%;
-        bottom: 0;
-        transform: translateX(-50%);
-        width: 560px;
-        height: 78px;
-        z-index: 999;
-    }
-
-    .deck-controls {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: rgba(8, 50, 79, 0.90);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-        backdrop-filter: blur(12px);
-        color: #ffffff;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 13px;
-        transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    body.is-fullscreen .deck-controls {
-        opacity: 0;
-        pointer-events: none;
-        transform: translate(-50%, 18px);
-    }
-
-    body.is-fullscreen .deck-controls.show {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translate(-50%, 0);
-    }
-
     .ctrl-btn {
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.18);
@@ -867,8 +816,6 @@
     }
     .ctrl-btn:hover { background: var(--primary); }
     .ctrl-btn.accent { background: var(--primary); border-color: #7cc0ef; font-weight: 600; }
-    .ctrl-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.2); }
-    .ctrl-counter { padding: 0 6px; font-weight: 700; color: #cde6fa; }
 
     /* === OVERVIEW GRID MODAL === */
     .grid-modal {
@@ -4444,19 +4391,6 @@
   </div>
 
   <!-- =========================================================
-       PRESENTER CONTROLS (OUTSIDE FIXED STAGE, HOVER IN FULLSCREEN)
-       ========================================================= -->
-  <div class="controls-hotzone" id="controlsHotzone"></div>
-  <nav class="deck-controls" id="deckControls" aria-label="Controles de presentación">
-    <button class="ctrl-btn" id="prevBtn" type="button" title="Anterior (←)">←</button>
-    <span class="ctrl-counter" id="slideCounter">01 / 53</span>
-    <button class="ctrl-btn" id="nextBtn" type="button" title="Siguiente (→ / Espacio)">→</button>
-    <span class="ctrl-sep"></span>
-    <button class="ctrl-btn" id="gridBtn" type="button" title="Mapa de slides (G)">Mapa (G)</button>
-    <button class="ctrl-btn accent" id="fsBtn" type="button" title="Pantalla Completa (F)">Pantalla Completa (F)</button>
-  </nav>
-
-  <!-- =========================================================
        SLIDE GRID OVERVIEW MODAL (KEY: G)
        ========================================================= -->
   <div class="grid-modal" id="gridModal" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
@@ -4481,7 +4415,29 @@
     </div>
   </div>
 
+  <!-- Controles de la presentación (teclas, mouse, rueda, swipe): editar controles.js -->
+  <script src="controles.js"></script>
   <script>
+    /* =========================================================
+       0. HELPERS DE CONTROLES (la configuración vive en controles.js)
+       ========================================================= */
+    const BOTONES_MOUSE = { 0: 'izquierdo', 1: 'central', 2: 'derecho', 3: 'atras', 4: 'adelante' };
+    const ALIAS_BOTON = {
+      izquierdo: 'izquierdo', mouse1: 'izquierdo',
+      derecho: 'derecho', mouse2: 'derecho',
+      central: 'central', mouse3: 'central',
+      atras: 'atras', mouse4: 'atras',
+      adelante: 'adelante', mouse5: 'adelante'
+    };
+    const botonCanonico = (b) => ALIAS_BOTON[String(b).toLowerCase()] || null;
+    const nombreBoton = (code) => BOTONES_MOUSE[code] || null;
+    const incluyeBoton = (lista, nombre) => (lista || []).some((b) => botonCanonico(b) === nombre);
+    const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .grid-modal, .lightbox-modal';
+    if (!window.CONTROLES) {
+      console.error('[VOTAR] No se encontró controles.js: debe estar en la misma carpeta que presentacion-votar.html. La presentación quedará sin controles.');
+      window.CONTROLES = { acciones: {} };
+    }
+
     /* =========================================================
        1. SLIDE PRESENTATION CONTROLLER (SYNCHRONOUS BOOTSTRAP, STAGE, NAV, HASH, GRID)
        ========================================================= */
@@ -4489,13 +4445,9 @@
       constructor() {
         this.slides = Array.from(document.querySelectorAll('.slide'));
         this.stage = document.getElementById('deckStage');
-        this.counterEl = document.getElementById('slideCounter');
         this.gridModal = document.getElementById('gridModal');
         this.gridItems = document.getElementById('gridItems');
         this.gridTitleEl = document.getElementById('gridModalTitle');
-        this.controls = document.getElementById('deckControls');
-        this.controlsHotzone = document.getElementById('controlsHotzone');
-        this.controlsTimeout = null;
         this.currentSlide = 0;
         this.wheelLock = false;
         this.touchStartX = 0;
@@ -4504,7 +4456,6 @@
         this.setupStageScale();
         this.buildGrid();
         this.setupNavigation();
-        this.setupFullscreen();
         this.showSlide(this.getInitialSlideIndex(), { updateHash: false });
       }
 
@@ -4578,10 +4529,73 @@
         }
       }
 
+      /* ---------- Controles: la configuración está en controles.js ---------- */
+      isLightboxOpen() {
+        return Boolean(window.diagramLightbox && window.diagramLightbox.isOpen());
+      }
+
+      isGridOpen() {
+        return this.gridModal.classList.contains('open');
+      }
+
+      findAction(predicate) {
+        const entry = Object.entries(this.acciones).find(([, acc]) => predicate(acc));
+        return entry ? entry[0] : null;
+      }
+
+      runAction(name, source, e) {
+        const lightbox = this.isLightboxOpen();
+        const grid = this.isGridOpen();
+        if (this.debug) console.log('[VOTAR controles] acción:', name, '| origen:', source);
+
+        switch (name) {
+          case 'escape':
+            if (lightbox) window.diagramLightbox.close();
+            else if (grid) this.toggleGrid(false);
+            else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+            return;
+          case 'pantallaCompleta':
+            this.toggleFullscreen();
+            return;
+          case 'mapaSlides':
+            if (!lightbox) this.toggleGrid();
+            return;
+          case 'siguienteSlide':
+          case 'anteriorSlide':
+          case 'primerSlide':
+          case 'ultimoSlide':
+            if (lightbox || grid) return;
+            if (source === 'mouse' && e && e.target.closest && e.target.closest(NO_NAV_SELECTOR)) return;
+            if (name === 'siguienteSlide') this.showSlide(this.currentSlide + 1);
+            else if (name === 'anteriorSlide') this.showSlide(this.currentSlide - 1);
+            else if (name === 'primerSlide') this.showSlide(0);
+            else this.showSlide(this.slides.length - 1);
+            return;
+          default:
+            console.warn('[VOTAR controles] Acción desconocida en controles.js:', name);
+        }
+      }
+
       setupNavigation() {
-        document.getElementById('prevBtn').addEventListener('click', () => this.showSlide(this.currentSlide - 1));
-        document.getElementById('nextBtn').addEventListener('click', () => this.showSlide(this.currentSlide + 1));
-        document.getElementById('gridBtn').addEventListener('click', () => this.toggleGrid());
+        const cfg = window.CONTROLES;
+        this.cfg = cfg;
+        this.acciones = cfg.acciones || {};
+        this.debug = Boolean(cfg.depurar);
+        const imagenCfg = cfg.imagen || {};
+        const ruedaCfg = cfg.rueda || {};
+        const tactilCfg = cfg.tactil || {};
+
+        /* Botones del mouse que alguna acción usa (para cancelar su comportamiento por defecto). */
+        this.usedButtons = new Set();
+        const registrar = (lista) => (lista || []).forEach((b) => {
+          const nombre = botonCanonico(b);
+          if (nombre) this.usedButtons.add(nombre);
+          else console.warn('[VOTAR controles] Botón de mouse desconocido en controles.js:', b);
+        });
+        Object.values(this.acciones).forEach((acc) => registrar(acc.mouse));
+        registrar((imagenCfg.ampliar || {}).mouse);
+        registrar((imagenCfg.arrastrar || {}).mouse);
+
         document.getElementById('closeGridBtn').addEventListener('click', () => this.toggleGrid(false));
 
         window.addEventListener('hashchange', () => {
@@ -4589,134 +4603,96 @@
           if (idx !== this.currentSlide) this.showSlide(idx, { updateHash: false });
         });
 
+        /* ---- Teclado ---- */
         document.addEventListener('keydown', (e) => {
           if (e.target.isContentEditable) return;
-          if (window.diagramLightbox && window.diagramLightbox.isOpen()) {
-            if (e.key === 'Escape') {
-              e.preventDefault();
-              window.diagramLightbox.close();
-            }
-            return;
-          }
-          if (e.key === 'Escape' && this.gridModal.classList.contains('open')) {
-            this.toggleGrid(false);
-            return;
-          }
-          if (e.key === 'g' || e.key === 'G') { e.preventDefault(); this.toggleGrid(); return; }
-          if (e.key === 'f' || e.key === 'F') { e.preventDefault(); this.toggleFullscreen(); return; }
-          if (this.gridModal.classList.contains('open')) return;
-
-          if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) {
-            e.preventDefault();
-            this.showSlide(this.currentSlide + 1);
-          } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
-            e.preventDefault();
-            this.showSlide(this.currentSlide - 1);
-          } else if (e.key === 'Home') {
-            e.preventDefault();
-            this.showSlide(0);
-          } else if (e.key === 'End') {
-            e.preventDefault();
-            this.showSlide(this.slides.length - 1);
-          }
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          const name = this.findAction((acc) => (acc.teclas || []).includes(e.key));
+          if (!name) return;
+          e.preventDefault();
+          this.runAction(name, 'teclado', e);
         });
 
+        /* ---- Rueda del mouse (fuera de modales; dentro del lightbox la usa el zoom) ---- */
         window.addEventListener('wheel', (e) => {
-          if (this.gridModal.classList.contains('open') || this.wheelLock) return;
-          if (window.diagramLightbox && window.diagramLightbox.isOpen()) return;
-          if (Math.abs(e.deltaY) < 25) return;
+          if (this.isGridOpen() || this.isLightboxOpen() || this.wheelLock) return;
+          if (Math.abs(e.deltaY) < (ruedaCfg.umbral ?? 25)) return;
+          const direccion = e.deltaY > 0 ? 'abajo' : 'arriba';
+          const name = this.findAction((acc) => acc.rueda === direccion);
+          if (!name) return;
           this.wheelLock = true;
-          if (e.deltaY > 0) this.showSlide(this.currentSlide + 1);
-          else this.showSlide(this.currentSlide - 1);
-          setTimeout(() => { this.wheelLock = false; }, 380);
+          this.runAction(name, 'rueda', e);
+          setTimeout(() => { this.wheelLock = false; }, ruedaCfg.bloqueoMs ?? 380);
         }, { passive: true });
 
-        /* Click izquierdo = avanzar / click derecho = retroceder.
-           Se ignora sobre elementos interactivos (botones, imágenes ampliables,
-           controles) y cuando hay un modal abierto (mapa de slides o lightbox). */
-        const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .deck-controls, #controlsHotzone, .grid-modal, .lightbox-modal';
-        const navBlocked = (e) => {
-          if (this.gridModal.classList.contains('open')) return true;
-          if (window.diagramLightbox && window.diagramLightbox.isOpen()) return true;
-          return Boolean(e.target.closest && e.target.closest(NO_NAV_SELECTOR));
-        };
-
-        document.addEventListener('click', (e) => {
-          if (e.button !== 0) return;
-          if (navBlocked(e)) return;
-          this.showSlide(this.currentSlide + 1);
-        });
-
-        document.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          if (this.gridModal.classList.contains('open')) return;
-          if (window.diagramLightbox && window.diagramLightbox.isOpen()) return;
-          if (e.target.closest && e.target.closest(NO_NAV_SELECTOR)) return;
-          this.showSlide(this.currentSlide - 1);
-        });
-
-        /* Botones laterales del mouse:
-           Mouse 4 (atrás)    = tecla F      -> pantalla completa
-           Mouse 5 (adelante) = tecla Escape -> cerrar imagen ampliada / mapa de slides
-           Se cancela la acción por defecto para que el navegador no navegue atrás/adelante. */
-        const isSideButton = (e) => e.button === 3 || e.button === 4;
-        document.addEventListener('mousedown', (e) => { if (isSideButton(e)) e.preventDefault(); });
-        document.addEventListener('auxclick', (e) => { if (isSideButton(e)) e.preventDefault(); });
-        document.addEventListener('mouseup', (e) => {
-          if (!isSideButton(e)) return;
-          e.preventDefault();
-          if (e.button === 3) {
-            this.toggleFullscreen();
-          } else if (window.diagramLightbox && window.diagramLightbox.isOpen()) {
-            window.diagramLightbox.close();
-          } else if (this.gridModal.classList.contains('open')) {
-            this.toggleGrid(false);
-          }
-        });
-
+        /* ---- Táctil (swipe) ---- */
         this.stage.addEventListener('touchstart', (e) => {
           this.touchStartX = e.changedTouches[0].clientX;
         }, { passive: true });
 
         this.stage.addEventListener('touchend', (e) => {
           const dx = e.changedTouches[0].clientX - this.touchStartX;
-          if (Math.abs(dx) > 50) {
-            this.showSlide(dx < 0 ? this.currentSlide + 1 : this.currentSlide - 1);
-          }
+          if (Math.abs(dx) <= (tactilCfg.umbralPx ?? 50)) return;
+          const direccion = dx < 0 ? 'izquierda' : 'derecha';
+          const name = this.findAction((acc) => acc.deslizar === direccion);
+          if (name) this.runAction(name, 'swipe', e);
         }, { passive: true });
-      }
 
-      setupFullscreen() {
-        const fsBtn = document.getElementById('fsBtn');
-        fsBtn.addEventListener('click', () => this.toggleFullscreen());
+        /* ---- Mouse ---- */
+        const dispatchMouse = (nombre, e) => {
+          if (this.debug) console.log('[VOTAR controles] mouse:', nombre, '| evento:', e.type, '| button:', e.button);
 
-        const showControls = () => {
-          clearTimeout(this.controlsTimeout);
-          this.controls.classList.add('show');
+          /* Ampliar imagen (cursor de lupa / botones "Ver completo") */
+          const zoomTarget = e.target.closest && e.target.closest('.zoomable, [data-zoom-src]');
+          if (zoomTarget && !this.isLightboxOpen() && !this.isGridOpen()
+              && incluyeBoton((imagenCfg.ampliar || {}).mouse, nombre)) {
+            window.diagramLightbox.openFrom(zoomTarget);
+          }
+
+          Object.entries(this.acciones).forEach(([name, acc]) => {
+            if (incluyeBoton(acc.mouse, nombre)) this.runAction(name, 'mouse', e);
+          });
         };
-        const hideControlsLater = () => {
-          clearTimeout(this.controlsTimeout);
-          this.controlsTimeout = setTimeout(() => {
-            this.controls.classList.remove('show');
-          }, 450);
-        };
 
-        this.controlsHotzone.addEventListener('mouseenter', showControls);
-        this.controlsHotzone.addEventListener('mouseleave', hideControlsLater);
-        this.controls.addEventListener('mouseenter', showControls);
-        this.controls.addEventListener('mouseleave', hideControlsLater);
-
-        document.addEventListener('fullscreenchange', () => {
-          const isFs = Boolean(document.fullscreenElement);
-          document.body.classList.toggle('is-fullscreen', isFs);
-          this.controls.classList.remove('show');
-          fsBtn.textContent = isFs ? 'Salir Pantalla Completa (F)' : 'Pantalla Completa (F)';
+        document.addEventListener('click', (e) => {
+          if (e.button === 0) dispatchMouse('izquierdo', e);
         });
+
+        document.addEventListener('contextmenu', (e) => {
+          if (this.usedButtons.has('derecho')) e.preventDefault();
+          dispatchMouse('derecho', e);
+        });
+
+        /* Botón central y laterales (Mouse 4 = 'atras', Mouse 5 = 'adelante').
+           La acción se dispara en mousedown (cuenta como gesto del usuario, necesario para
+           pantalla completa). Se cancela mousedown/mouseup/auxclick para que el navegador no
+           navegue atrás/adelante ni active el autoscroll. No se cancela pointerdown, porque
+           eso impediría que llegue el mousedown. */
+        ['mousedown', 'mouseup', 'auxclick'].forEach((tipo) => {
+          document.addEventListener(tipo, (e) => {
+            const nombre = nombreBoton(e.button);
+            if (!nombre || nombre === 'izquierdo' || nombre === 'derecho') return;
+            if (this.debug) console.log('[VOTAR controles] recibido', tipo, 'button', e.button, '(', nombre, ')');
+            if (!this.usedButtons.has(nombre)) return;
+            e.preventDefault();
+            if (tipo === 'mousedown') dispatchMouse(nombre, e);
+          }, true);
+        });
+
+        if (this.debug) {
+          ['pointerdown', 'mouseup', 'auxclick'].forEach((tipo) => {
+            document.addEventListener(tipo, (e) => {
+              if (e.button > 2) console.log('[VOTAR controles] (diagnóstico)', tipo, 'button', e.button);
+            }, true);
+          });
+        }
       }
 
       toggleFullscreen() {
         if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen().catch(() => {});
+          document.documentElement.requestFullscreen().catch((err) => {
+            if (this.debug) console.warn('[VOTAR controles] Pantalla completa rechazada por el navegador:', err);
+          });
         } else {
           document.exitFullscreen().catch(() => {});
         }
@@ -4730,9 +4706,6 @@
           slide.classList.toggle('active', isCurrent);
           slide.classList.toggle('visible', isCurrent);
         });
-        const num = String(this.currentSlide + 1).padStart(2, '0');
-        const total = String(this.slides.length).padStart(2, '0');
-        this.counterEl.textContent = `${num} / ${total}`;
         if (updateHash) {
           try {
             history.replaceState(null, '', `#slide=${this.currentSlide + 1}`);
@@ -4754,32 +4727,29 @@
         this.caption = document.getElementById('lightboxCaption');
         this.closeBtn = document.getElementById('closeLightboxBtn');
 
-        document.addEventListener('click', (e) => {
-          const target = e.target.closest('.zoomable, [data-zoom-src]');
-          if (!target) return;
-          const src = target.dataset.zoomSrc || target.getAttribute('src');
-          if (!src) return;
-          const cap = target.dataset.zoomCaption || target.getAttribute('alt') || '';
-          this.open(src, cap);
-        });
-
+        /* La apertura (click sobre la imagen) y el cierre por teclado/mouse los gestiona
+           controles.js a través de SlidePresentation; acá solo quedan los botones propios. */
         this.closeBtn.addEventListener('click', () => this.close());
         this.modal.addEventListener('click', (e) => {
-          if (e.target === this.modal) this.close();
+          if (e.target === this.modal && this.cfg().cerrarClickFondo !== false) this.close();
         });
 
         /* Zoom con la rueda del mouse dentro del lightbox (centrado en el cursor).
-           Rueda hacia arriba = acercar / hacia abajo = alejar (mínimo: tamaño original). */
+           Rueda hacia arriba = acercar / hacia abajo = alejar. Ajustes en controles.js. */
         this.zoom = { scale: 1, tx: 0, ty: 0 };
-        this.MIN_ZOOM = 1;
-        this.MAX_ZOOM = 8;
         this.modal.addEventListener('wheel', (e) => {
           if (!this.isOpen()) return;
           e.preventDefault();
+          const z = this.cfg().zoom || {};
+          if (z.rueda === false) return;
+          const min = z.min ?? 1;
+          const max = z.max ?? 8;
+          const sens = z.sensibilidad ?? 0.0015;
+          const delta = e.deltaY * (z.invertir ? -1 : 1);
           const prev = this.zoom;
-          const next = Math.min(this.MAX_ZOOM, Math.max(this.MIN_ZOOM, prev.scale * Math.exp(-e.deltaY * 0.0015)));
+          const next = Math.min(max, Math.max(min, prev.scale * Math.exp(-delta * sens)));
           if (next === prev.scale) return;
-          if (next === this.MIN_ZOOM) {
+          if (next === 1) {
             this.resetZoom();
             return;
           }
@@ -4797,12 +4767,14 @@
           this.applyZoom();
         }, { passive: false });
 
-        /* Arrastrar la imagen con el click izquierdo (solo cuando está ampliada). */
+        /* Arrastrar la imagen (solo cuando está ampliada). */
         this.drag = null;
         this.suppressNextClick = false;
         this.img.addEventListener('dragstart', (e) => e.preventDefault());
         this.img.addEventListener('mousedown', (e) => {
-          if (e.button !== 0 || this.zoom.scale <= 1) return;
+          const nombre = nombreBoton(e.button);
+          if (!nombre || !incluyeBoton((this.cfg().arrastrar || {}).mouse, nombre)) return;
+          if (this.zoom.scale <= 1) return;
           e.preventDefault();
           this.drag = { x: e.clientX, y: e.clientY, tx: this.zoom.tx, ty: this.zoom.ty, moved: false };
           this.img.classList.add('is-dragging');
@@ -4817,7 +4789,7 @@
           this.zoom.ty = this.drag.ty + dy;
           this.applyZoom();
         });
-        window.addEventListener('mouseup', (e) => {
+        window.addEventListener('mouseup', () => {
           if (!this.drag) return;
           if (this.drag.moved) this.suppressNextClick = true;
           this.drag = null;
@@ -4832,6 +4804,10 @@
             this.suppressNextClick = false;
           }
         }, true);
+      }
+
+      cfg() {
+        return (window.CONTROLES && window.CONTROLES.imagen) || {};
       }
 
       applyZoom() {
@@ -4849,6 +4825,13 @@
 
       isOpen() {
         return this.modal.classList.contains('open');
+      }
+
+      openFrom(target) {
+        const src = target.dataset.zoomSrc || target.getAttribute('src');
+        if (!src) return;
+        const cap = target.dataset.zoomCaption || target.getAttribute('alt') || '';
+        this.open(src, cap);
       }
 
       open(src, captionText) {
