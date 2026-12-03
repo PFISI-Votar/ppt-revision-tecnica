@@ -2298,10 +2298,6 @@ Lectura: AuditViewContract.getParticipationStats / getVotesByCandidate</pre></di
             <div class="card piel"><div class="mono" style="font-size:17px; color:var(--coral); font-weight:700;">PÚBLICO EN LA CALLDATA</div><p style="font-size:23px; line-height:1.45; margin:12px 0 0;"><span class="mono">voterLeaf</span> (necesaria para la proof), <span class="mono">nullifier</span>, <span class="mono">selectionHash</span>, <span class="mono">candidateIds</span> y las dos firmas.</p></div>
             <div class="card soft"><div class="mono" style="font-size:17px; color:var(--teal); font-weight:700;">NO APARECE EN EVENTOS NI FIRMAS</div><p style="font-size:23px; line-height:1.45; margin:12px 0 0;">El vínculo hoja ↔ nullifier: <span class="mono">SignedVoteCast</span> y el typehash <span class="mono">Validation</span> omiten <span class="mono">voterLeaf</span> (<span class="mono"><a class="gh" href="https://github.com/PFISI-Votar/blockchain/blob/a635d10723231a4a4165a73e27351bc61378344a/contracts/ballot/BallotContract.sol#L62-L63" target="_blank" rel="noopener">BallotContract.sol:62-63</a>, <a class="gh" href="https://github.com/PFISI-Votar/blockchain/blob/a635d10723231a4a4165a73e27351bc61378344a/contracts/ballot/BallotContract.sol#L109-L113" target="_blank" rel="noopener">:109-113</a></span>).</p></div>
           </div>
-          <div class="card navy reveal d3" style="padding:30px 36px;">
-            <div class="mono" style="font-size:18px; color:#f4d7a8; font-weight:700;">PUNTO A PREPARAR PARA LA DEFENSA</div>
-            <p style="font-size:25px; line-height:1.5; margin:12px 0 0;">Como <span class="mono">voterLeaf</span> y <span class="mono">nullifier</span> viajan en la misma transacción, quien lea la calldata completa puede asociar hoja ↔ nullifier ↔ candidatos. La hoja es <span class="mono">keccak256</span> del DNI o email, pero un DNI tiene ~10⁸ valores posibles: se podría precalcular el hash de cada uno y comparar.</p>
-          </div>
         </div>
       </section>
 
