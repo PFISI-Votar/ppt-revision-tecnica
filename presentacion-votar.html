@@ -575,6 +575,15 @@
     .qr-dock.compact .qr-dock-title { font-size: 18px; }
     .qr-dock.compact img { width: 130px; height: 130px; border-radius: 10px; }
 
+    /* === TARJETAS DEL FLUJO E2E (se resaltan según por dónde pasa el paquete) === */
+    .card.flow-card {
+        transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .card.flow-card.is-active {
+        border-color: var(--ring, var(--primary));
+        box-shadow: 0 0 0 5px var(--ring, var(--primary)), 0 20px 44px rgba(8, 50, 79, 0.22);
+    }
+
     /* === VECTOR MOTION CONTAINERS === */
     .motion-box {
         position: relative;
@@ -2582,7 +2591,7 @@
 
       <!-- SLIDE 14: CICLO DE VIDA DE UN VOTO E2E (ANIME.JS #3 + QR DOCK) -->
       <section class="slide" data-block="03 - Criptografía E2E" data-title="Flujo E2E del Sufragio">
-        <div class="slide-pad" style="padding-bottom:320px;">
+        <div class="slide-pad">
           <div class="slide-header">
             <div class="header-left">
               <img src="assets/utn-frvm-logo.png" alt="UTN FRVM" class="utn-logo" />
@@ -2595,8 +2604,8 @@
 
           <h2 class="slide-title reveal d1">Ciclo de vida de un sufragio</h2>
 
-          <div class="motion-box reveal d2" style="height:320px; margin-top:auto;" data-anime="votePipeline">
-            <svg class="motion-svg" viewBox="0 0 1744 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="motion-box reveal d2" style="height:468px; flex-shrink:0; margin-top:auto;" data-anime="votePipeline">
+            <svg class="motion-svg" viewBox="140 -10 1460 390" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path class="vp-line" d="M 270 185 L 660 185" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
               <path class="vp-line" d="M 660 185 L 1080 185" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
               <path class="vp-line" d="M 1080 185 L 1470 185" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
@@ -2609,26 +2618,26 @@
                 <path d="M258 185 L267 194 L284 176" stroke="#08324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </svg>
-            <div class="motion-badge">FLUJO CRIPTOGRÁFICO DE TRANSMISIÓN</div>
+            <div class="motion-badge" style="left:32px; bottom:28px; padding:12px 26px; font-size:24px;">FLUJO CRIPTOGRÁFICO DE TRANSMISIÓN</div>
           </div>
 
           <div class="reveal d3" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; margin-top:20px; margin-bottom:auto;">
-            <div class="card piel" style="padding:24px 28px;">
+            <div class="card piel flow-card" data-flow-step="1" style="--ring:#0ea5e9; padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px;">01</div>
               <h3 style="font-size:31px;">Inicio de sesión</h3>
               <p style="font-size:25px; color:var(--ink-soft); margin:6px 0 0;">Ingresa con su cuenta institucional y se verifica el padrón.</p>
             </div>
-            <div class="card soft" style="padding:24px 28px;">
+            <div class="card soft flow-card" data-flow-step="2" style="--ring:#0ea5e9; padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px;">02</div>
               <h3 style="font-size:31px;">Identidad anónima</h3>
               <p style="font-size:25px; color:var(--muted); margin:6px 0 0;">Billetera temporal y prueba de pertenencia al padrón.</p>
             </div>
-            <div class="card piel" style="padding:24px 28px;">
+            <div class="card piel flow-card" data-flow-step="3" style="--ring:#06b6d4; padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px;">03</div>
               <h3 style="font-size:31px;">Doble Firma</h3>
               <p style="font-size:25px; color:var(--ink-soft); margin:6px 0 0;">Firma el votante y firma la institución.</p>
             </div>
-            <div class="card blue" style="padding:24px 28px;">
+            <div class="card blue flow-card" data-flow-step="4" style="--ring:#10b981; padding:24px 28px;">
               <div class="geo-square-badge" style="margin-bottom:12px; background:#ffffff; color:var(--primary-dark);">04</div>
               <h3 style="font-size:31px;">Registro en blockchain</h3>
               <p style="font-size:25px; opacity:0.92; margin:6px 0 0;">El voto queda guardado y se entrega un comprobante.</p>
@@ -4970,21 +4979,55 @@
         }
 
         if (name === 'votePipeline') {
+          const slide = root.closest('.slide');
+          const cards = slide ? Array.from(slide.querySelectorAll('[data-flow-step]')) : [];
+          const setCard = (n) => cards.forEach((c) => c.classList.toggle('is-active', c.dataset.flowStep === String(n)));
+          setCard(0);
+
+          const nodes = Array.from(root.querySelectorAll('.vp-node'));
           const lines = this.safeDrawable(svg, root.querySelectorAll('.vp-line'));
-          const tl = createTimeline({ loop: true, loopDelay: 350, defaults: { ease: 'inOutQuad' } });
-          if (lines) tl.add(lines, { draw: ['0 0', '0 1'], duration: 900, delay: stagger(200) }, 0);
           const packet = root.querySelector('.vp-packet');
           if (packet) packet.style.opacity = '0';
+
+          /* Líneas: se dibujan una sola vez (primera pasada del bucle) y después quedan fijas.
+             Van en su propio timeline, sin bucle. */
+          const drawTl = lines
+            ? createTimeline({ defaults: { ease: 'inOutQuad' } })
+                .add(lines, { draw: ['0 0', '0 1'], duration: 900, delay: stagger(200) }, 0)
+            : null;
+
+          /* Paquete: va del nodo 1 al 4 (x en unidades del SVG) y se repite en bucle. */
+          const START = 200;                 // ms hasta que arranca el paquete
+          const DURATION = 5200;             // ms del recorrido (antes 2600: mitad de velocidad)
+          const NODE_X = [270, 660, 1080, 1470];   // centros de los nodos (coinciden con el SVG)
+          const TRAVEL = NODE_X[3] - NODE_X[0];    // 1200
+          /* Instante en que el paquete llega a la posición x (relativa al nodo 1), según la
+             curva inOutSine del recorrido. */
+          const timeAt = (dx) => START + DURATION * Math.acos(1 - 2 * (dx / TRAVEL)) / Math.PI;
+
+          const tl = createTimeline({ loop: true, loopDelay: 350, defaults: { ease: 'inOutQuad' } });
+          tl.call(() => setCard(1), 0);
           tl.add(packet, {
-            x: [0, 1200], duration: 2600, ease: 'inOutSine',
+            x: [0, TRAVEL], duration: DURATION, ease: 'inOutSine',
             opacity: [
               { from: 0, to: 1, duration: 500, ease: 'outQuad' },
-              { to: 1, duration: 1600 },
+              { to: 1, duration: DURATION - 1000 },
               { to: 0, duration: 500, ease: 'inQuad' }
             ]
-          }, 200)
-            .add(root.querySelectorAll('.vp-node'), { scale: [1, 1.07, 1], duration: 500, delay: stagger(620) }, 200);
-          return tl;
+          }, START);
+
+          /* Cada nodo hace su pulso cuando llega el paquete. */
+          nodes.forEach((node, i) => {
+            tl.add(node, { scale: [1, 1.07, 1], duration: 500 }, timeAt(NODE_X[i] - NODE_X[0]));
+          });
+
+          /* La tarjeta resaltada es la del nodo más cercano al paquete (cambia en los puntos medios). */
+          for (let i = 1; i < NODE_X.length; i++) {
+            const mid = ((NODE_X[i - 1] + NODE_X[i]) / 2) - NODE_X[0];
+            tl.call(() => setCard(i + 1), timeAt(mid));
+          }
+
+          return drawTl ? [drawTl, tl] : tl;
         }
 
         if (name === 'ephemeralWallet') {
