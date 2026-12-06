@@ -122,7 +122,7 @@ window.CONTROLES = {
       descripcion: 'Con la imagen abierta, la ruedita acerca (hacia arriba) o aleja (hacia abajo), centrado en el cursor.',
       rueda: true,         /* false = desactivar el zoom con ruedita */
       min: 1,              /* 1 = tamaño original */
-      max: 8,              /* zoom máximo (8 = 8 veces) */
+      max: 40,             /* zoom máximo (40 = 40 veces, ideal para diagramas vectoriales grandes) */
       sensibilidad: 0.0015,/* más alto = zoom más rápido */
       invertir: false      /* true = invierte el sentido de la ruedita */
     },

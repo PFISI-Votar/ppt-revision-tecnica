@@ -950,26 +950,47 @@
         gap: 16px;
     }
     .lightbox-modal.open { display: flex; overflow: hidden; }
-    .lightbox-img {
-        max-width: 94vw;
-        max-height: 84vh;
-        object-fit: contain;
+    .lightbox-stage {
+        position: relative;
+        width: 94vw;
+        height: 84vh;
         background: #ffffff;
         border-radius: 16px;
-        padding: 12px;
         box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
-        transform-origin: center center;
-        will-change: transform;
+        overflow: hidden;
+        user-select: none;
+    }
+    .lightbox-stage.is-zoomed { cursor: grab; }
+    .lightbox-stage.is-dragging { cursor: grabbing; }
+    .lightbox-svg-host {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+    }
+    .lightbox-svg-host.active { display: block; }
+    .lightbox-svg-host svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    .lightbox-img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        max-width: none;
+        max-height: none;
+        display: none;
         -webkit-user-drag: none;
     }
-    .lightbox-img.is-zoomed { cursor: grab; }
-    .lightbox-img.is-dragging { cursor: grabbing; }
+    .lightbox-img.active { display: block; }
     .lightbox-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        max-width: 94vw;
+        width: 94vw;
         color: #ffffff;
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
@@ -977,6 +998,19 @@
         font-size: 17px;
         font-weight: 600;
         color: #e2eef8;
+    }
+    .lightbox-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    .lightbox-zoom-pct {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 14px;
+        color: #9ed4ff;
+        min-width: 56px;
+        text-align: center;
     }
     .slide[data-title="240 Tests y Slither"] .bar-row{grid-template-columns:560px 1fr 100px; margin-bottom:30px;}
     .slide[data-title="240 Tests y Slither"] .bar-label{font-size:33px;}
@@ -2295,12 +2329,12 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
               <span style="font-size:27px; font-weight:700; color:var(--primary-dark);">Núcleo electoral, boleta y padrón Merkle</span>
-              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/clases-base.png" data-zoom-caption="Diagrama de Clases Completo de la Plataforma VOTAR" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver mapa completo</button>
+              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/clases-s9-panorama.svg" data-zoom-caption="Diagrama de Clases Completo - Sprint 9 (Plataforma VOTAR)" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver mapa completo</button>
             </div>
           </div>
           <div class="reveal d4"><div class="card blue" style="padding:20px 28px; display:flex; align-items:center;">
                 <div style="display:flex; align-items:center; gap:22px; width:100%;">
-                  <span style="font-family:'Manrope',sans-serif; font-size:104px; font-weight:800; line-height:1; ">72</span>
+                  <span style="font-family:'Manrope',sans-serif; font-size:104px; font-weight:800; line-height:1; ">87</span>
                   <span style="font-size:30px; font-weight:800; line-height:1.15; max-width:250px; ">clases y tipos organizados en</span>
                   <span style="font-family:'Manrope',sans-serif; font-size:104px; font-weight:800; line-height:1; ">5</span>
                   <span style="font-size:36px; font-weight:800; line-height:1; ">bloques</span>
@@ -2335,7 +2369,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
               <span style="font-size:27px; font-weight:700; color:var(--primary-dark);">On-chain, firmas Ley 25.506 y Relayer</span>
-              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/clases-base.png" data-zoom-caption="Diagrama de Clases Completo de la Plataforma VOTAR" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver mapa completo</button>
+              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/clases-s9-panorama.svg" data-zoom-caption="Diagrama de Clases Completo - Sprint 9 (Plataforma VOTAR)" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver mapa completo</button>
             </div>
           </div>
           <div class="reveal d4"><div class="card soft" style="padding:22px 30px 26px; display:flex; flex-direction:column; gap:18px;">
@@ -2398,7 +2432,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
               <span style="font-size:27px; font-weight:700; color:var(--primary-dark);">Núcleo electoral, boleta y padrón</span>
-              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/der-base.png" data-zoom-caption="Diagrama Entidad-Relación (DER) Completo" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver DER completo</button>
+              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/der-s9-panorama.svg" data-zoom-caption="Diagrama Entidad-Relación (DER) Completo - Sprint 9" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver DER completo</button>
             </div>
           </div>
           <div class="reveal d4"><div class="card navy" style="padding:22px 30px; display:flex; flex-direction:column; justify-content:center; gap:10px; border-left:10px solid var(--teal);">
@@ -2435,12 +2469,12 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
               <span style="font-size:27px; font-weight:700; color:var(--primary-dark);">Sufragio disociado, firmas y Relayer (0 FK)</span>
-              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/der-base.png" data-zoom-caption="Diagrama Entidad-Relación (DER) Completo" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver DER completo</button>
+              <button type="button" class="ctrl-btn accent" data-zoom-src="assets/diagrams/der-s9-panorama.svg" data-zoom-caption="Diagrama Entidad-Relación (DER) Completo - Sprint 9" style="padding:12px 22px; font-size:21px; flex-shrink:0;">Ver DER completo</button>
             </div>
           </div>
           <div class="reveal d4"><div class="card soft" style="padding:20px 28px; display:flex; align-items:center;">
                 <div style="display:flex; align-items:center; gap:22px; width:100%;">
-                  <span style="font-family:'Manrope',sans-serif; font-size:104px; font-weight:800; line-height:1; color:var(--primary);">34</span>
+                  <span style="font-family:'Manrope',sans-serif; font-size:104px; font-weight:800; line-height:1; color:var(--primary);">25</span>
                   <span style="font-size:30px; font-weight:800; line-height:1.15; max-width:250px; color:var(--primary-dark);">tablas organizadas en</span>
                   <span style="font-family:'Manrope',sans-serif; font-size:104px; font-weight:800; line-height:1; color:var(--primary);">6</span>
                   <span style="font-size:36px; font-weight:800; line-height:1; color:var(--primary-dark);">dominios</span>
@@ -4584,10 +4618,19 @@
        DIAGRAM & SCREENSHOT LIGHTBOX MODAL (CLICK TO ZOOM)
        ========================================================= -->
   <div class="lightbox-modal" id="diagramLightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
-    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <div class="lightbox-stage" id="lightboxStage">
+      <div class="lightbox-svg-host" id="lightboxSvgHost"></div>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    </div>
     <div class="lightbox-bar">
       <div class="lightbox-caption" id="lightboxCaption"></div>
-      <button class="ctrl-btn" id="closeLightboxBtn" type="button" style="font-size:14px; padding:9px 18px;">Cerrar (ESC)</button>
+      <div class="lightbox-controls">
+        <button class="ctrl-btn" id="zoomOutBtn" type="button" style="font-size:15px; padding:8px 14px;" title="Alejar">−</button>
+        <span class="lightbox-zoom-pct" id="lightboxZoomPct">100%</span>
+        <button class="ctrl-btn" id="zoomInBtn" type="button" style="font-size:15px; padding:8px 14px;" title="Acercar">+</button>
+        <button class="ctrl-btn" id="zoomResetBtn" type="button" style="font-size:14px; padding:8px 14px;" title="Restablecer zoom">1:1</button>
+        <button class="ctrl-btn" id="closeLightboxBtn" type="button" style="font-size:14px; padding:9px 18px;">Cerrar (ESC)</button>
+      </div>
     </div>
   </div>
 
@@ -4899,104 +4942,281 @@
     class DiagramLightbox {
       constructor() {
         this.modal = document.getElementById('diagramLightbox');
+        this.stage = document.getElementById('lightboxStage');
+        this.svgHost = document.getElementById('lightboxSvgHost');
         this.img = document.getElementById('lightboxImg');
         this.caption = document.getElementById('lightboxCaption');
+        this.zoomPct = document.getElementById('lightboxZoomPct');
+        this.zoomInBtn = document.getElementById('zoomInBtn');
+        this.zoomOutBtn = document.getElementById('zoomOutBtn');
+        this.zoomResetBtn = document.getElementById('zoomResetBtn');
         this.closeBtn = document.getElementById('closeLightboxBtn');
 
-        /* La apertura (click sobre la imagen) y el cierre por teclado/mouse los gestiona
-           controles.js a través de SlidePresentation; acá solo quedan los botones propios. */
+        this.mode = null;
+        this.openToken = 0;
+        this.svgState = null;
+        this.imgState = null;
+        this.drag = null;
+        this.suppressNextClick = false;
+
         this.closeBtn.addEventListener('click', () => this.close());
+        this.zoomInBtn.addEventListener('click', () => this.zoomByFactor(1.5));
+        this.zoomOutBtn.addEventListener('click', () => this.zoomByFactor(1 / 1.5));
+        this.zoomResetBtn.addEventListener('click', () => this.resetZoom());
+
         this.modal.addEventListener('click', (e) => {
           if (e.target === this.modal && this.cfg().cerrarClickFondo !== false) this.close();
         });
 
-        /* Zoom con la rueda del mouse dentro del lightbox (centrado en el cursor).
-           Rueda hacia arriba = acercar / hacia abajo = alejar. Ajustes en controles.js. */
-        this.zoom = { scale: 1, tx: 0, ty: 0 };
+        this.stage.addEventListener('dblclick', (e) => {
+          if (!this.isOpen()) return;
+          const curScale = this.currentScale();
+          if (curScale > 1.05) {
+            this.resetZoom();
+            return;
+          }
+          const rect = this.stage.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          this.setScaleAt(Math.min(this.maxScale(), 4), px, py);
+        });
+
+        /* Zoom con la rueda del mouse dentro del lightbox (centrado en el cursor). */
         this.modal.addEventListener('wheel', (e) => {
           if (!this.isOpen()) return;
           e.preventDefault();
           const z = this.cfg().zoom || {};
           if (z.rueda === false) return;
           const min = z.min ?? 1;
-          const max = z.max ?? 8;
+          const max = this.maxScale();
           const sens = z.sensibilidad ?? 0.0015;
           const delta = e.deltaY * (z.invertir ? -1 : 1);
-          const prev = this.zoom;
-          const next = Math.min(max, Math.max(min, prev.scale * Math.exp(-delta * sens)));
-          if (next === prev.scale) return;
-          if (next === 1) {
-            this.resetZoom();
-            return;
-          }
-          const rect = this.img.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2 - prev.tx;
-          const cy = rect.top + rect.height / 2 - prev.ty;
-          const px = e.clientX - cx;
-          const py = e.clientY - cy;
-          const ratio = next / prev.scale;
-          this.zoom = {
-            scale: next,
-            tx: px - (px - prev.tx) * ratio,
-            ty: py - (py - prev.ty) * ratio
-          };
-          this.applyZoom();
+          const prevScale = this.currentScale();
+          const nextScale = Math.min(max, Math.max(min, prevScale * Math.exp(-delta * sens)));
+          if (nextScale === prevScale) return;
+          const rect = this.stage.getBoundingClientRect();
+          const px = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+          const py = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+          this.setScaleAt(nextScale, px, py);
         }, { passive: false });
 
-        /* Arrastrar la imagen (solo cuando está ampliada). */
-        this.drag = null;
-        this.suppressNextClick = false;
+        /* Arrastrar el diagrama (solo cuando está ampliado). */
         this.img.addEventListener('dragstart', (e) => e.preventDefault());
-        this.img.addEventListener('mousedown', (e) => {
+        this.stage.addEventListener('mousedown', (e) => {
           const nombre = nombreBoton(e.button);
           if (!nombre || !incluyeBoton((this.cfg().arrastrar || {}).mouse, nombre)) return;
-          if (this.zoom.scale <= 1) return;
+          if (this.currentScale() <= 1.001) return;
           e.preventDefault();
-          this.drag = { x: e.clientX, y: e.clientY, tx: this.zoom.tx, ty: this.zoom.ty, moved: false };
-          this.img.classList.add('is-dragging');
+          if (this.mode === 'svg' && this.svgState) {
+            this.drag = {
+              x: e.clientX, y: e.clientY,
+              vx: this.svgState.vx, vy: this.svgState.vy,
+              moved: false
+            };
+          } else if (this.mode === 'img' && this.imgState) {
+            this.drag = {
+              x: e.clientX, y: e.clientY,
+              ox: this.imgState.ox, oy: this.imgState.oy,
+              moved: false
+            };
+          }
+          if (this.drag) this.stage.classList.add('is-dragging');
         });
+
         window.addEventListener('mousemove', (e) => {
           if (!this.drag) return;
           const dx = e.clientX - this.drag.x;
           const dy = e.clientY - this.drag.y;
           if (!this.drag.moved && Math.hypot(dx, dy) < 3) return;
           this.drag.moved = true;
-          this.zoom.tx = this.drag.tx + dx;
-          this.zoom.ty = this.drag.ty + dy;
-          this.applyZoom();
+          if (this.mode === 'svg' && this.svgState) {
+            const rect = this.stage.getBoundingClientRect();
+            this.svgState.vx = this.drag.vx - (dx / Math.max(1, rect.width)) * this.svgState.vw;
+            this.svgState.vy = this.drag.vy - (dy / Math.max(1, rect.height)) * this.svgState.vh;
+            this.applySvgViewBox();
+          } else if (this.mode === 'img' && this.imgState) {
+            this.imgState.ox = this.drag.ox + dx;
+            this.imgState.oy = this.drag.oy + dy;
+            this.applyImgLayout();
+          }
         });
+
         window.addEventListener('mouseup', () => {
           if (!this.drag) return;
           if (this.drag.moved) this.suppressNextClick = true;
           this.drag = null;
-          this.img.classList.remove('is-dragging');
+          this.stage.classList.remove('is-dragging');
           setTimeout(() => { this.suppressNextClick = false; }, 0);
         });
-        /* Si se suelta el arrastre sobre el fondo, el navegador dispara un click ahí: se descarta
-           para que no cierre el lightbox. */
+
         this.modal.addEventListener('click', (e) => {
           if (this.suppressNextClick) {
             e.stopImmediatePropagation();
             this.suppressNextClick = false;
           }
         }, true);
+
+        window.addEventListener('resize', () => {
+          if (!this.isOpen()) return;
+          if (this.mode === 'svg' && this.svgState) {
+            const curScale = this.currentScale();
+            const cx = this.svgState.vx + this.svgState.vw / 2;
+            const cy = this.svgState.vy + this.svgState.vh / 2;
+            this.computeSvgBase();
+            this.svgState.vw = this.svgState.baseW / curScale;
+            this.svgState.vh = this.svgState.baseH / curScale;
+            this.svgState.vx = cx - this.svgState.vw / 2;
+            this.svgState.vy = cy - this.svgState.vh / 2;
+            this.applySvgViewBox();
+          } else if (this.mode === 'img' && this.imgState) {
+            this.fitImgBase(true);
+          }
+        });
       }
 
       cfg() {
         return (window.CONTROLES && window.CONTROLES.imagen) || {};
       }
 
-      applyZoom() {
-        const z = this.zoom;
-        this.img.style.transform = `translate(${z.tx}px, ${z.ty}px) scale(${z.scale})`;
-        this.img.classList.toggle('is-zoomed', z.scale > 1);
+      maxScale() {
+        const z = this.cfg().zoom || {};
+        const cfgMax = z.max ?? 40;
+        if (this.mode === 'svg' && this.svgState) {
+          const rect = this.stage.getBoundingClientRect();
+          const adaptive = Math.ceil((this.svgState.origW / Math.max(1, rect.width)) * 3);
+          return Math.max(cfgMax, Math.min(80, adaptive));
+        }
+        return cfgMax;
+      }
+
+      currentScale() {
+        if (this.mode === 'svg' && this.svgState) return this.svgState.scale;
+        if (this.mode === 'img' && this.imgState) return this.imgState.scale;
+        return 1;
+      }
+
+      updateUiState() {
+        const sc = this.currentScale();
+        this.zoomPct.textContent = `${Math.round(sc * 100)}%`;
+        this.stage.classList.toggle('is-zoomed', sc > 1.001);
+      }
+
+      computeSvgBase() {
+        const s = this.svgState;
+        if (!s) return;
+        const rect = this.stage.getBoundingClientRect();
+        const stageAspect = Math.max(0.1, rect.width / Math.max(1, rect.height));
+        const svgAspect = s.origW / Math.max(1, s.origH);
+        let baseW, baseH;
+        if (svgAspect > stageAspect) {
+          baseW = s.origW * 1.04;
+          baseH = baseW / stageAspect;
+        } else {
+          baseH = s.origH * 1.04;
+          baseW = baseH * stageAspect;
+        }
+        s.baseW = baseW;
+        s.baseH = baseH;
+        s.baseX = s.origX + (s.origW - baseW) / 2;
+        s.baseY = s.origY + (s.origH - baseH) / 2;
+      }
+
+      applySvgViewBox() {
+        const s = this.svgState;
+        if (!s || !s.el) return;
+        s.el.setAttribute('viewBox', `${s.vx} ${s.vy} ${s.vw} ${s.vh}`);
+        this.updateUiState();
+      }
+
+      fitImgBase(keepScale = false) {
+        const rect = this.stage.getBoundingClientRect();
+        const natW = this.img.naturalWidth || rect.width;
+        const natH = this.img.naturalHeight || rect.height;
+        const pad = 24;
+        const fit = Math.min((rect.width - 2 * pad) / natW, (rect.height - 2 * pad) / natH);
+        const baseW = Math.max(1, natW * fit);
+        const baseH = Math.max(1, natH * fit);
+        const prevScale = keepScale && this.imgState ? this.imgState.scale : 1;
+        this.imgState = {
+          baseW,
+          baseH,
+          scale: prevScale,
+          ox: (rect.width - baseW * prevScale) / 2,
+          oy: (rect.height - baseH * prevScale) / 2
+        };
+        this.applyImgLayout();
+      }
+
+      applyImgLayout() {
+        const s = this.imgState;
+        if (!s) return;
+        this.img.style.width = `${s.baseW * s.scale}px`;
+        this.img.style.height = `${s.baseH * s.scale}px`;
+        this.img.style.transform = `translate(${s.ox}px, ${s.oy}px)`;
+        this.updateUiState();
+      }
+
+      zoomByFactor(factor) {
+        const z = this.cfg().zoom || {};
+        const min = z.min ?? 1;
+        const max = this.maxScale();
+        const nextScale = Math.min(max, Math.max(min, this.currentScale() * factor));
+        const rect = this.stage.getBoundingClientRect();
+        this.setScaleAt(nextScale, rect.width / 2, rect.height / 2);
+      }
+
+      setScaleAt(nextScale, px, py) {
+        const z = this.cfg().zoom || {};
+        const min = z.min ?? 1;
+        if (nextScale <= min + 0.001) {
+          this.resetZoom();
+          return;
+        }
+        const rect = this.stage.getBoundingClientRect();
+        const stageW = Math.max(1, rect.width);
+        const stageH = Math.max(1, rect.height);
+        if (this.mode === 'svg' && this.svgState) {
+          const s = this.svgState;
+          const svgX = s.vx + (px / stageW) * s.vw;
+          const svgY = s.vy + (py / stageH) * s.vh;
+          s.scale = nextScale;
+          s.vw = s.baseW / nextScale;
+          s.vh = s.baseH / nextScale;
+          s.vx = svgX - (px / stageW) * s.vw;
+          s.vy = svgY - (py / stageH) * s.vh;
+          this.applySvgViewBox();
+        } else if (this.mode === 'img' && this.imgState) {
+          const s = this.imgState;
+          const ratio = nextScale / s.scale;
+          s.ox = px - (px - s.ox) * ratio;
+          s.oy = py - (py - s.oy) * ratio;
+          s.scale = nextScale;
+          this.applyImgLayout();
+        }
       }
 
       resetZoom() {
-        this.zoom = { scale: 1, tx: 0, ty: 0 };
-        this.img.style.transform = '';
-        this.img.classList.remove('is-zoomed', 'is-dragging');
         this.drag = null;
+        this.stage.classList.remove('is-dragging');
+        if (this.mode === 'svg' && this.svgState) {
+          const s = this.svgState;
+          s.scale = 1;
+          s.vx = s.baseX;
+          s.vy = s.baseY;
+          s.vw = s.baseW;
+          s.vh = s.baseH;
+          this.applySvgViewBox();
+        } else if (this.mode === 'img' && this.imgState) {
+          const rect = this.stage.getBoundingClientRect();
+          const s = this.imgState;
+          s.scale = 1;
+          s.ox = (rect.width - s.baseW) / 2;
+          s.oy = (rect.height - s.baseH) / 2;
+          this.applyImgLayout();
+        } else {
+          this.zoomPct.textContent = '100%';
+          this.stage.classList.remove('is-zoomed');
+        }
       }
 
       isOpen() {
@@ -5010,18 +5230,93 @@
         this.open(src, cap);
       }
 
-      open(src, captionText) {
-        this.resetZoom();
-        this.img.src = src;
-        this.img.alt = captionText || 'Vista ampliada';
+      async open(src, captionText) {
+        const token = ++this.openToken;
+        this.mode = null;
+        this.svgState = null;
+        this.imgState = null;
+        this.drag = null;
+        this.svgHost.innerHTML = '';
+        this.svgHost.classList.remove('active');
+        this.img.classList.remove('active');
+        this.img.onload = null;
+        this.img.src = '';
+        this.img.style.width = '';
+        this.img.style.height = '';
+        this.img.style.transform = '';
+        this.stage.classList.remove('is-zoomed', 'is-dragging');
+        this.zoomPct.textContent = '100%';
         this.caption.textContent = captionText || '';
         this.modal.classList.add('open');
+
+        const cleanPath = src.split(/[?#]/)[0].toLowerCase();
+        if (cleanPath.endsWith('.svg')) {
+          try {
+            const res = await fetch(src);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            if (token !== this.openToken || !this.isOpen()) return;
+            const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+            const parsedSvg = doc.documentElement;
+            if (!parsedSvg || parsedSvg.nodeName.toLowerCase() !== 'svg') {
+              throw new Error('SVG inválido');
+            }
+            const svgEl = document.importNode(parsedSvg, true);
+            const vbAttr = (svgEl.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+            let origX = 0, origY = 0;
+            let origW = parseFloat(svgEl.getAttribute('width')) || 1920;
+            let origH = parseFloat(svgEl.getAttribute('height')) || 1080;
+            if (vbAttr.length === 4 && vbAttr.every(Number.isFinite) && vbAttr[2] > 0 && vbAttr[3] > 0) {
+              [origX, origY, origW, origH] = vbAttr;
+            }
+            svgEl.setAttribute('width', '100%');
+            svgEl.setAttribute('height', '100%');
+            svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            svgEl.style.maxWidth = 'none';
+            svgEl.style.maxHeight = 'none';
+            this.svgHost.innerHTML = '';
+            this.svgHost.appendChild(svgEl);
+            this.svgHost.classList.add('active');
+            this.mode = 'svg';
+            this.svgState = { el: svgEl, origX, origY, origW, origH, scale: 1 };
+            this.computeSvgBase();
+            this.resetZoom();
+            return;
+          } catch (_) {
+            if (token !== this.openToken || !this.isOpen()) return;
+          }
+        }
+
+        this.mode = 'img';
+        this.img.alt = captionText || 'Vista ampliada';
+        this.img.classList.add('active');
+        this.img.onload = () => {
+          if (token !== this.openToken || !this.isOpen()) return;
+          this.fitImgBase(false);
+        };
+        this.img.src = src;
+        if (this.img.complete && this.img.naturalWidth > 0) {
+          this.fitImgBase(false);
+        }
       }
 
       close() {
+        this.openToken++;
         this.modal.classList.remove('open');
-        this.resetZoom();
+        this.drag = null;
+        this.mode = null;
+        this.svgState = null;
+        this.imgState = null;
+        this.svgHost.innerHTML = '';
+        this.svgHost.classList.remove('active');
+        this.img.classList.remove('active');
+        this.img.onload = null;
         this.img.src = '';
+        this.img.style.width = '';
+        this.img.style.height = '';
+        this.img.style.transform = '';
+        this.stage.classList.remove('is-zoomed', 'is-dragging');
+        this.zoomPct.textContent = '100%';
       }
     }
 
