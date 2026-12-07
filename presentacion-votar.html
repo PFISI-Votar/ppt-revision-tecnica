@@ -762,6 +762,16 @@
     .ew-step { transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s ease; }
     .ew-step.is-active { border-color: var(--primary); box-shadow: 0 20px 44px rgba(47,111,159,0.22); transform: translateY(-4px); }
     .bc-cards .ew-step.is-active { border-color: var(--primary); box-shadow: 0 0 0 6px var(--primary), 0 20px 44px rgba(47,111,159,0.22); }
+    /* Herramientas y tecnologías: loop que resalta cada categoría (tarjeta + logos) */
+    .slide[data-title="Herramientas y tecnologías"] [data-tc],
+    .slide[data-title="Herramientas y tecnologías"] [data-tc-card] { transition: opacity .5s ease, filter .5s ease, transform .5s ease, box-shadow .5s ease; }
+    [data-tc="front"], [data-tc-card="front"] { --tc:#ea580c; }
+    [data-tc="back"],  [data-tc-card="back"]  { --tc:#7c3aed; }
+    [data-tc="chain"], [data-tc-card="chain"] { --tc:#2563eb; }
+    [data-tc="gest"],  [data-tc-card="gest"]  { --tc:#0d9488; }
+    .tc-running [data-tc].tc-dim, .tc-running [data-tc-card].tc-dim { opacity:.25; filter:grayscale(.7); }
+    .tc-running [data-tc].tc-on { transform: translateY(-8px) scale(1.07); box-shadow: 0 0 0 6px var(--tc), 0 20px 36px rgba(0,0,0,.18) !important; }
+    .tc-running [data-tc-card].tc-on { transform: scale(1.04); box-shadow: 0 0 0 6px var(--tc), 0 22px 44px rgba(0,0,0,.20) !important; }
     .slide[data-title="Billeteras Efímeras Animadas"] .ew-step.is-active { border-color: var(--ring, var(--primary)); box-shadow: 0 0 0 5px var(--ring, var(--primary)), 0 20px 44px rgba(8,50,79,0.22); transform: translateY(-6px); }
     .pulse-step-1 { animation: cycleHighlight 8s ease-in-out infinite 0s; }
     .pulse-step-2 { animation: cycleHighlight 8s ease-in-out infinite 2s; }
@@ -2505,76 +2515,76 @@
           <!-- Official Poster Logos Color-Coded by Category -->
           <div class="reveal d3" style="display:flex; flex-direction:column; gap:16px; margin-top:12px;">
             <div style="display:flex; justify-content:center; gap:18px;">
-              <div style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
+              <div data-tc="gest" style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
                 <img src="assets/logos/tech-01-github.png" alt="GitHub" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#f5f3ff; border:3.5px solid #7c3aed; border-bottom:7px solid #7c3aed; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(124,58,237,0.12);">
+              <div data-tc="back" style="width:214px; height:136px; border-radius:20px; background:#f5f3ff; border:3.5px solid #7c3aed; border-bottom:7px solid #7c3aed; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(124,58,237,0.12);">
                 <img src="assets/logos/tech-02-nestjs.png" alt="NestJS" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#fff7ed; border:3.5px solid #ea580c; border-bottom:7px solid #ea580c; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(234,88,12,0.12);">
+              <div data-tc="front" style="width:214px; height:136px; border-radius:20px; background:#fff7ed; border:3.5px solid #ea580c; border-bottom:7px solid #ea580c; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(234,88,12,0.12);">
                 <img src="assets/logos/tech-03-react.png" alt="React" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#eff6ff; border:3.5px solid #2563eb; border-bottom:7px solid #2563eb; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(37,99,235,0.12);">
+              <div data-tc="chain" style="width:214px; height:136px; border-radius:20px; background:#eff6ff; border:3.5px solid #2563eb; border-bottom:7px solid #2563eb; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(37,99,235,0.12);">
                 <img src="assets/logos/tech-04-solidity.png" alt="Solidity" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#f5f3ff; border:3.5px solid #7c3aed; border-bottom:7px solid #7c3aed; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(124,58,237,0.12);">
+              <div data-tc="back" style="width:214px; height:136px; border-radius:20px; background:#f5f3ff; border:3.5px solid #7c3aed; border-bottom:7px solid #7c3aed; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(124,58,237,0.12);">
                 <img src="assets/logos/tech-06-postgresql.png" alt="PostgreSQL" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#fff7ed; border:3.5px solid #ea580c; border-bottom:7px solid #ea580c; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(234,88,12,0.12);">
+              <div data-tc="front" style="width:214px; height:136px; border-radius:20px; background:#fff7ed; border:3.5px solid #ea580c; border-bottom:7px solid #ea580c; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(234,88,12,0.12);">
                 <img src="assets/logos/tech-07-shadcn.png" alt="shadcn/ui" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
             </div>
 
             <div style="display:flex; justify-content:center; gap:18px;">
-              <div style="width:214px; height:136px; border-radius:20px; background:#eff6ff; border:3.5px solid #2563eb; border-bottom:7px solid #2563eb; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(37,99,235,0.12);">
+              <div data-tc="chain" style="width:214px; height:136px; border-radius:20px; background:#eff6ff; border:3.5px solid #2563eb; border-bottom:7px solid #2563eb; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(37,99,235,0.12);">
                 <img src="assets/logos/tech-08-ethereum.png" alt="Ethereum" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
+              <div data-tc="gest" style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
                 <img src="assets/logos/tech-09-jira.png" alt="Jira" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
+              <div data-tc="gest" style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
                 <img src="assets/logos/tech-10-discord.png" alt="Discord" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#fff7ed; border:3.5px solid #ea580c; border-bottom:7px solid #ea580c; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(234,88,12,0.12);">
+              <div data-tc="front" style="width:214px; height:136px; border-radius:20px; background:#fff7ed; border:3.5px solid #ea580c; border-bottom:7px solid #ea580c; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(234,88,12,0.12);">
                 <img src="assets/logos/tech-11-tailwind.png" alt="Tailwind CSS" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
-                <img src="assets/logos/tech-12-gestion.png" alt="Gestión &amp; QA" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
+              <div data-tc="gest" style="width:214px; height:136px; border-radius:20px; background:#f0fdfa; border:3.5px solid #0d9488; border-bottom:7px solid #0d9488; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(13,148,136,0.12);">
+                <img src="assets/logos/tech-14-whatsapp.svg" alt="WhatsApp" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
-              <div style="width:214px; height:136px; border-radius:20px; background:#eff6ff; border:3.5px solid #2563eb; border-bottom:7px solid #2563eb; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(37,99,235,0.12);">
+              <div data-tc="chain" style="width:214px; height:136px; border-radius:20px; background:#eff6ff; border:3.5px solid #2563eb; border-bottom:7px solid #2563eb; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow:0 10px 22px rgba(37,99,235,0.12);">
                 <img src="assets/logos/tech-13-openzeppelin.png" alt="OpenZeppelin" style="height:92px; width:auto; max-width:152px; object-fit:contain; display:block;" />
               </div>
             </div>
           </div>
 
           <div class="reveal d4" style="display:grid; grid-template-columns:repeat(2, 1fr); column-gap:40px; row-gap:62px; margin-top:52px; margin-bottom:0;">
-            <div class="card" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #ea580c; background:linear-gradient(165deg, #fff7f0 0%, #fde8d7 100%); box-shadow:0 14px 32px rgba(234,88,12,0.10);">
+            <div class="card" data-tc-card="front" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #ea580c; background:linear-gradient(165deg, #fff7f0 0%, #fde8d7 100%); box-shadow:0 14px 32px rgba(234,88,12,0.10);">
               <div style="position:absolute; top:-42px; left:50%; transform:translateX(-50%); width:84px; height:84px; border-radius:50%; border:4px solid #ffffff; color:#ffffff; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 28% 22%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 38%, transparent 55%), repeating-radial-gradient(circle at 75% 78%, rgba(255,255,255,0.14) 0 2px, transparent 2px 7px), linear-gradient(135deg, #fb923c 0%, #ea580c 55%, #b93815 100%); box-shadow:0 10px 22px rgba(234,88,12,0.34);">
                 <svg class="hero-icon" style="width:32px; height:32px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.25 6a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V6Zm18 3H3.75v9a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5V9Zm-15-3.75A.75.75 0 0 0 4.5 6v.008c0 .414.336.75.75.75h.008a.75.75 0 0 0 .75-.75V6a.75.75 0 0 0-.75-.75H5.25Zm1.5.75a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75V6Zm3-.75A.75.75 0 0 0 9 6v.008c0 .414.336.75.75.75h.008a.75.75 0 0 0 .75-.75V6a.75.75 0 0 0-.75-.75H9.75Z" clip-rule="evenodd"/></svg>
               </div>
               <div class="mono" style="font-size:32px; color:#c2410c; font-weight:800;">FRONTEND</div>
               <p style="font-size:35px; font-weight:700; margin:10px 0 0; line-height:1.2; color:var(--ink);">React, Vite, Tailwind, shadcn/ui, Zustand</p>
             </div>
-            <div class="card" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #7c3aed; background:linear-gradient(165deg, #f5f3ff 0%, #ede9fe 100%); box-shadow:0 14px 32px rgba(124,58,237,0.10);">
+            <div class="card" data-tc-card="back" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #7c3aed; background:linear-gradient(165deg, #f5f3ff 0%, #ede9fe 100%); box-shadow:0 14px 32px rgba(124,58,237,0.10);">
               <div style="position:absolute; top:-42px; left:50%; transform:translateX(-50%); width:84px; height:84px; border-radius:50%; border:4px solid #ffffff; color:#ffffff; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 28% 22%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 38%, transparent 55%), repeating-radial-gradient(circle at 75% 78%, rgba(255,255,255,0.14) 0 2px, transparent 2px 7px), linear-gradient(135deg, #a78bfa 0%, #7c3aed 55%, #4c1d95 100%); box-shadow:0 10px 22px rgba(124,58,237,0.34);">
                 <svg class="hero-icon" style="width:32px; height:32px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.507 4.048A3 3 0 0 1 7.785 3h8.43a3 3 0 0 1 2.278 1.048l1.722 2.008A4.533 4.533 0 0 0 19.5 6h-15c-.243 0-.482.02-.715.056l1.722-2.008Z"/><path fill-rule="evenodd" d="M1.5 10.5a3 3 0 0 1 3-3h15a3 3 0 1 1 0 6h-15a3 3 0 0 1-3-3Zm15 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm2.25.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM4.5 15a3 3 0 1 0 0 6h15a3 3 0 1 0 0-6h-15Zm11.25 3.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM19.5 18a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" clip-rule="evenodd"/></svg>
               </div>
               <div class="mono" style="font-size:32px; color:#5b21b6; font-weight:800;">BACKEND</div>
               <p style="font-size:35px; font-weight:700; margin:10px 0 0; line-height:1.2; color:var(--ink);">NestJS, PostgreSQL, TypeORM, OIDC</p>
             </div>
-            <div class="card" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #2563eb; background:linear-gradient(165deg, #eff6ff 0%, #dbeafe 100%); box-shadow:0 14px 32px rgba(37,99,235,0.10);">
+            <div class="card" data-tc-card="chain" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #2563eb; background:linear-gradient(165deg, #eff6ff 0%, #dbeafe 100%); box-shadow:0 14px 32px rgba(37,99,235,0.10);">
               <div style="position:absolute; top:-42px; left:50%; transform:translateX(-50%); width:84px; height:84px; border-radius:50%; border:4px solid #ffffff; color:#ffffff; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 28% 22%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 38%, transparent 55%), repeating-radial-gradient(circle at 75% 78%, rgba(255,255,255,0.14) 0 2px, transparent 2px 7px), linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1e3a8a 100%); box-shadow:0 10px 22px rgba(37,99,235,0.34);">
                 <svg class="hero-icon" style="width:32px; height:32px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.378 1.602a.75.75 0 0 0-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03ZM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 0 0 .372-.648V7.93ZM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 0 0 .372.648l8.628 5.033Z"/></svg>
               </div>
               <div class="mono" style="font-size:32px; color:#1e40af; font-weight:800;">BLOCKCHAIN</div>
               <p style="font-size:35px; font-weight:700; margin:10px 0 0; line-height:1.2; color:var(--ink);">Solidity, Ethereum, Hardhat, OpenZeppelin</p>
             </div>
-            <div class="card" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #0d9488; background:linear-gradient(165deg, #f0fdfa 0%, #ccfbf1 100%); box-shadow:0 14px 32px rgba(13,148,136,0.10);">
+            <div class="card" data-tc-card="gest" style="position:relative; padding:56px 28px 26px; text-align:center; border:2.5px solid #0d9488; background:linear-gradient(165deg, #f0fdfa 0%, #ccfbf1 100%); box-shadow:0 14px 32px rgba(13,148,136,0.10);">
               <div style="position:absolute; top:-42px; left:50%; transform:translateX(-50%); width:84px; height:84px; border-radius:50%; border:4px solid #ffffff; color:#ffffff; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 28% 22%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 38%, transparent 55%), repeating-radial-gradient(circle at 75% 78%, rgba(255,255,255,0.14) 0 2px, transparent 2px 7px), linear-gradient(135deg, #2dd4bf 0%, #0d9488 55%, #0f5954 100%); box-shadow:0 10px 22px rgba(13,148,136,0.34);">
                 <svg class="hero-icon" style="width:32px; height:32px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 1.5H5.625c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5Zm6.61 10.936a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 14.47a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"/></svg>
               </div>
               <div class="mono" style="font-size:32px; color:#115e59; font-weight:800;">GESTIÓN &amp; QA</div>
-              <p style="font-size:35px; font-weight:700; margin:10px 0 0; line-height:1.2; color:var(--ink);">GitHub, Jira, Discord, Slither</p>
+              <p style="font-size:35px; font-weight:700; margin:10px 0 0; line-height:1.2; color:var(--ink);">GitHub, Jira, Discord, WhatsApp</p>
             </div>
           </div>
         </div>
@@ -5816,6 +5826,35 @@
     window.animeManager = new AnimeSceneManager();
     window.presentation = new SlidePresentation();
     window.liveReload = new LiveReloadWatcher();
+  </script>
+  <script>
+  /* Herramientas y tecnologías: resalta en loop Frontend -> Backend -> Blockchain -> Gestión & QA */
+  (function () {
+    var TC_STEP_MS = 3500;
+    var ORDER = ['front', 'back', 'chain', 'gest'];
+    var slide = document.querySelector('.slide[data-title="Herramientas y tecnologías"]');
+    if (!slide) return;
+    var els = slide.querySelectorAll('[data-tc], [data-tc-card]');
+    var idx = 0, last = 0, running = false;
+    function apply(key) {
+      els.forEach(function (el) {
+        var k = el.getAttribute('data-tc') || el.getAttribute('data-tc-card');
+        el.classList.toggle('tc-on', k === key);
+        el.classList.toggle('tc-dim', k !== key);
+      });
+    }
+    function stop() {
+      slide.classList.remove('tc-running');
+      els.forEach(function (el) { el.classList.remove('tc-on', 'tc-dim'); });
+      running = false;
+    }
+    setInterval(function () {
+      if (!slide.classList.contains('active')) { if (running) stop(); return; }
+      var now = Date.now();
+      if (!running) { running = true; idx = 0; last = now; slide.classList.add('tc-running'); apply(ORDER[0]); return; }
+      if (now - last >= TC_STEP_MS) { idx = (idx + 1) % ORDER.length; last = now; apply(ORDER[idx]); }
+    }, 300);
+  })();
   </script>
 </body>
 </html>
