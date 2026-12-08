@@ -3700,16 +3700,16 @@
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns:1fr 760px; gap:40px; align-items:stretch; flex:1; min-height:0;">
-            <!-- Columna izquierda: Qué es la Ley 25.326 -->
-            <div style="display:flex; flex-direction:column; justify-content:center; gap:24px; min-height:0;">
-              <div>
-                <h2 class="slide-title reveal d1" style="font-size:62px; line-height:1.06;">Ley N° 25.326<br/><span style="color:var(--primary);">Protección de Datos Personales</span></h2>
-                <p class="slide-lead reveal d2" style="font-size:30px; margin-top:12px;">
-                  Regula la privacidad y el tratamiento de datos personales en Argentina.
-                </p>
-              </div>
+          <div style="display:flex; flex-direction:column;">
+            <h2 class="slide-title reveal d1" style="font-size:62px; line-height:1.06;">Ley N° 25.326<br/><span style="color:var(--primary);">Protección de Datos Personales</span></h2>
+            <p class="slide-lead reveal d2" style="font-size:30px; margin-top:12px;">
+              Regula la privacidad y el tratamiento de datos personales en Argentina.
+            </p>
+          </div>
 
+          <div style="display:grid; grid-template-columns:1fr 760px; gap:40px; align-items:center; flex:1; min-height:0;">
+            <!-- Columna izquierda: Qué es la Ley 25.326 -->
+            <div style="display:flex; flex-direction:column; gap:24px; min-height:0;">
               <div class="reveal d3" style="display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch;">
                 <div class="card piel" style="padding:28px 30px; display:flex; flex-direction:column; justify-content:center; gap:12px;">
                   <div class="mono" style="font-size:18px; font-weight:700; color:var(--primary);">PRINCIPIOS CLAVE</div>
@@ -3737,7 +3737,7 @@
             </div>
 
             <!-- Columna derecha: Cómo la cumple VOTAR -->
-            <div class="card navy reveal d3" style="padding:38px 42px; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+            <div class="card navy reveal d3" style="padding:38px 42px; display:flex; flex-direction:column; justify-content:flex-start; gap:24px; align-self:center;">
               <div style="display:flex; align-items:center; gap:20px;">
                 <div class="icon-circle white" style="width:68px; height:68px; font-size:34px; flex:none;">✓</div>
                 <div>
@@ -3766,13 +3766,6 @@
                 <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">3. Billetera efímera + Relayer</h4>
                 <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Clave temporal en el navegador y envío sin sesión.</p>
               </div>
-
-              <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
-
-              <div style="display:flex; flex-direction:column; gap:6px;">
-                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">4. Padrón cifrado off-chain</h4>
-                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Datos personales en PostgreSQL, borrables sin alterar el escrutinio.</p>
-              </div>
             </div>
           </div>
         </div>
@@ -3794,8 +3787,9 @@
 
           <div class="reveal d2" style="display:grid; grid-template-columns:repeat(2, 1fr); grid-template-rows:repeat(2, minmax(0, 1fr)); gap:24px; align-items:stretch; margin-top:4px; flex:1; min-height:0; margin-bottom:44px;">
             <div class="card" style="padding:22px 36px 24px; display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:0; background:#fff; border:3px solid #b6c4d4;">
-              <div style="display:flex; align-items:center; gap:18px;">
+              <div style="display:flex; align-items:center; gap:14px;">
                 <span style="width:54px; height:54px; border-radius:50%; background:var(--primary-dark); color:#fff; font-family:'Manrope',sans-serif; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none;">1</span>
+                <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c;">-</span>
                 <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c; letter-spacing:0.04em;">LEY 25.326 VS. BLOCKCHAIN</span>
               </div>
               <h3 style="font-size:42px; line-height:1.12; color:var(--primary-dark); margin:0;">Los datos no se pueden borrar</h3>
@@ -3806,20 +3800,22 @@
               </div>
             </div>
             <div class="card" style="padding:22px 36px 24px; display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:0; background:#fff; border:3px solid #b6c4d4;">
-              <div style="display:flex; align-items:center; gap:18px;">
+              <div style="display:flex; align-items:center; gap:14px;">
                 <span style="width:54px; height:54px; border-radius:50%; background:var(--primary-dark); color:#fff; font-family:'Manrope',sans-serif; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none;">2</span>
+                <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c;">-</span>
                 <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c; letter-spacing:0.04em;">DISPOSITIVO DEL VOTANTE</span>
               </div>
               <h3 style="font-size:42px; line-height:1.12; color:var(--primary-dark); margin:0;">Malware en el celular o la PC</h3>
               <div style="height:3px; background:var(--border); margin:2px 0;"></div>
               <div style="display:flex; gap:16px; align-items:flex-start;">
                 <span style="flex:none; width:44px; height:44px; border-radius:50%; background:#d9f5ee; border:3px solid #0f766e; color:#0f766e; font-size:26px; font-weight:900; display:flex; align-items:center; justify-content:center; margin-top:2px;">✓</span>
-                <div style="font-size:31px; line-height:1.25; color:var(--ink-soft); font-weight:600;">Limitación de todo voto remoto: se mitiga con comunicación clara y terminales controladas en instancias críticas.</div>
+                <div style="font-size:31px; line-height:1.25; color:var(--ink-soft); font-weight:600;">Limitación del voto remoto: se recomiendan buenas prácticas y, en elecciones críticas, se vota en puestos provistos por la institución.</div>
               </div>
             </div>
             <div class="card" style="padding:22px 36px 24px; display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:0; background:#fff; border:3px solid #b6c4d4;">
-              <div style="display:flex; align-items:center; gap:18px;">
+              <div style="display:flex; align-items:center; gap:14px;">
                 <span style="width:54px; height:54px; border-radius:50%; background:var(--primary-dark); color:#fff; font-family:'Manrope',sans-serif; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none;">3</span>
+                <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c;">-</span>
                 <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c; letter-spacing:0.04em;">PUNTO ÚNICO DE FALLO</span>
               </div>
               <h3 style="font-size:42px; line-height:1.12; color:var(--primary-dark); margin:0;">Backend de pruebas de Merkle</h3>
@@ -3830,14 +3826,15 @@
               </div>
             </div>
             <div class="card" style="padding:22px 36px 24px; display:flex; flex-direction:column; justify-content:center; gap:12px; min-height:0; background:#fff; border:3px solid #b6c4d4;">
-              <div style="display:flex; align-items:center; gap:18px;">
+              <div style="display:flex; align-items:center; gap:14px;">
                 <span style="width:54px; height:54px; border-radius:50%; background:var(--primary-dark); color:#fff; font-family:'Manrope',sans-serif; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none;">4</span>
+                <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c;">-</span>
                 <span class="mono" style="font-size:24px; font-weight:800; color:#c2410c; letter-spacing:0.04em;">MUCHAS AMENAZAS</span>
               </div>
-              <h3 style="font-size:42px; line-height:1.12; color:var(--primary-dark); margin:0;">55 riesgos en 19 categorías</h3>
+              <h3 style="font-size:42px; line-height:1.12; color:var(--primary-dark); margin:0;">70 riesgos en 19 categorías</h3>
               <div style="height:3px; background:var(--border); margin:2px 0;"></div>
-              <div style="display:flex; gap:14px;">
-                <div style="flex:1; text-align:center; padding:10px 8px; border-radius:18px; background:#d9f5ee; border:3px solid #0f766e;"><div style="font-family:'Manrope',sans-serif; font-size:52px; font-weight:800; line-height:1; color:#0f766e;">20</div><div style="font-size:24px; font-weight:700; color:#0f766e; line-height:1.15; margin-top:4px;">mitigados</div></div><div style="flex:1; text-align:center; padding:10px 8px; border-radius:18px; background:#fdf0d5; border:3px solid #b45309;"><div style="font-family:'Manrope',sans-serif; font-size:52px; font-weight:800; line-height:1; color:#b45309;">31</div><div style="font-size:24px; font-weight:700; color:#b45309; line-height:1.15; margin-top:4px;">aceptados con justificación</div></div><div style="flex:1; text-align:center; padding:10px 8px; border-radius:18px; background:#eaf3fa; border:3px solid #2f6f9f;"><div style="font-family:'Manrope',sans-serif; font-size:52px; font-weight:800; line-height:1; color:#2f6f9f;">0</div><div style="font-size:24px; font-weight:700; color:#2f6f9f; line-height:1.15; margin-top:4px;">críticos</div></div>
+              <div style="display:flex; gap:12px;">
+                <div style="flex:1; text-align:center; padding:10px 8px; border-radius:16px; background:#d9f5ee; border:3px solid #0f766e; display:flex; flex-direction:column; justify-content:center;"><div style="font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:#0f766e;">30</div><div style="font-size:21px; font-weight:700; color:#0f766e; line-height:1.15; margin-top:4px;">mitigados</div></div><div style="flex:1; text-align:center; padding:10px 8px; border-radius:16px; background:#fdf0d5; border:3px solid #b45309; display:flex; flex-direction:column; justify-content:center;"><div style="font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:#b45309;">36</div><div style="font-size:21px; font-weight:700; color:#b45309; line-height:1.15; margin-top:4px;">aceptados con justificación</div></div><div style="flex:1; text-align:center; padding:10px 8px; border-radius:16px; background:#edf1f6; border:3px solid #475569; display:flex; flex-direction:column; justify-content:center;"><div style="font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:#475569;">4</div><div style="font-size:21px; font-weight:700; color:#475569; line-height:1.15; margin-top:4px;">falsos positivos</div></div><div style="flex:1; text-align:center; padding:10px 8px; border-radius:16px; background:#eaf3fa; border:3px solid #2f6f9f; display:flex; flex-direction:column; justify-content:center;"><div style="font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:#2f6f9f;">0</div><div style="font-size:21px; font-weight:700; color:#2f6f9f; line-height:1.15; margin-top:4px;">críticos</div></div>
               </div>
               <div style="font-size:25px; color:var(--muted); font-weight:600;">Modelado de amenazas con Threagile</div>
             </div>
