@@ -206,8 +206,8 @@
     <text x="640" y="289.5" class="edge-txt" fill="#334155">https</text>
 
     <!-- Panel -> API -->
-    <rect x="838" y="367" width="84" height="21" rx="6" class="edge-pill"/>
-    <text x="880" y="377.5" class="edge-txt" fill="#dc2626">https / wss</text>
+    <rect x="856" y="367" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="880" y="377.5" class="edge-txt" fill="#dc2626">https</text>
 
     <!-- BUD -> RPC -->
     <rect x="136" y="400" width="48" height="21" rx="6" class="edge-pill"/>
