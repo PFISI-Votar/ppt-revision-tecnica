@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" font-family="'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif">
+  <defs>
+    <style>
+      .zone-box { fill: #f8fbff; stroke: #2563eb; stroke-width: 2; stroke-dasharray: 7 5; rx: 14; }
+      .zone-title { font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; fill: #1d4ed8; letter-spacing: 0.01em; }
+      .node-title { font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+      .t-mc { fill: #c81e1e; }
+      .t-cr { fill: #b45309; }
+      .t-im { fill: #0f172a; }
+      .edge-pill { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .edge-txt { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .e-sc { stroke: #dc2626; stroke-width: 2.3; fill: none; }
+      .e-cf { stroke: #d97706; stroke-width: 2.1; fill: none; }
+      .e-ip { stroke: #7c4a1d; stroke-width: 2.1; fill: none; }
+      .e-biz { stroke: #334155; stroke-width: 2; fill: none; }
+      .e-dev { stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 5; fill: none; }
+    </style>
+
+    <filter id="nodeShadow" x="-8%" y="-8%" width="116%" height="122%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#08324f" flood-opacity="0.08"/>
+    </filter>
+
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-brown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c4a1d"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="820" rx="16" fill="#ffffff"/>
+
+  <!-- ===================== ZONAS DE CONFIANZA ===================== -->
+  <rect x="24" y="16" width="1232" height="250" rx="16" class="zone-box"/>
+  <rect x="448" y="314" width="384" height="146" rx="16" class="zone-box"/>
+  <rect x="24" y="524" width="286" height="280" rx="16" class="zone-box"/>
+  <rect x="332" y="524" width="378" height="280" rx="16" class="zone-box"/>
+  <rect x="748" y="524" width="294" height="280" rx="16" class="zone-box"/>
+  <rect x="1064" y="524" width="192" height="280" rx="16" class="zone-box"/>
+
+  <!-- ===================== CONEXIONES (DETRÁS DE ETIQUETAS) ===================== -->
+  <!-- Browser -> BUD / Dashboard / Panel -->
+  <path d="M 516 78 H 260 V 150" class="e-biz" marker-end="url(#arr-dark)"/>
+  <path d="M 640 116 V 154" class="e-biz" marker-end="url(#arr-dark)"/>
+  <path d="M 764 78 H 1020 V 150" class="e-biz" marker-end="url(#arr-dark)"/>
+
+  <!-- BUD / Dashboard / Panel -> API NestJS -->
+  <path d="M 360 242 V 378 H 512" class="e-sc" marker-end="url(#arr-red)"/>
+  <path d="M 640 238 V 344" class="e-biz" marker-end="url(#arr-dark)"/>
+  <path d="M 980 242 V 378 H 768" class="e-sc" marker-end="url(#arr-red)"/>
+
+  <!-- BUD / Dashboard / API -> RPC Provider -->
+  <path d="M 160 242 V 562" class="e-cf" marker-end="url(#arr-amber)"/>
+  <path d="M 548 238 V 288 H 204 V 562" class="e-cf" marker-end="url(#arr-amber)"/>
+  <path d="M 514 414 H 242 V 562" class="e-sc" marker-end="url(#arr-red)"/>
+
+  <!-- RPC -> Smart Contracts -> Ethereum Sepolia -->
+  <path d="M 167 618 V 642" class="e-sc" marker-end="url(#arr-red)"/>
+  <path d="M 167 722 V 742" class="e-biz" marker-end="url(#arr-dark)"/>
+
+  <!-- API -> Datos (PostgreSQL y Vault) -->
+  <path d="M 562 438 V 490 H 426 V 604" class="e-ip" marker-end="url(#arr-brown)"/>
+  <path d="M 640 444 V 500 H 612 V 604" class="e-sc" marker-end="url(#arr-red)"/>
+
+  <!-- API -> Identidad Externa (Google y SSO) -->
+  <path d="M 718 434 V 624 H 772" class="e-cf" marker-end="url(#arr-amber)"/>
+  <path d="M 734 424 V 720 H 772" class="e-cf" marker-end="url(#arr-amber)"/>
+
+  <!-- API -> Backup Offsite -->
+  <path d="M 768 402 H 1160 V 604" class="e-dev" marker-end="url(#arr-gray)"/>
+
+  <!-- TÍTULOS DE ZONAS (CON FONDO PARA QUE LAS LÍNEAS PASEN POR DETRÁS) -->
+  <g>
+    <rect x="34" y="25" width="212" height="24" rx="6" fill="#f8fbff"/>
+    <text x="42" y="42" class="zone-title">Internet — Zona Pública</text>
+
+    <rect x="458" y="323" width="146" height="24" rx="6" fill="#f8fbff"/>
+    <text x="466" y="340" class="zone-title">Zona Aplicación</text>
+
+    <rect x="34" y="533" width="146" height="24" rx="6" fill="#f8fbff"/>
+    <text x="42" y="550" class="zone-title">Zona Blockchain</text>
+
+    <rect x="342" y="533" width="104" height="24" rx="6" fill="#f8fbff"/>
+    <text x="350" y="550" class="zone-title">Zona Datos</text>
+
+    <rect x="758" y="533" width="204" height="24" rx="6" fill="#f8fbff"/>
+    <text x="766" y="550" class="zone-title">Zona Identidad Externa</text>
+
+    <rect x="1070" y="533" width="180" height="24" rx="6" fill="#f8fbff"/>
+    <text x="1075" y="550" class="zone-title" style="font-size:14.2px;">Zona Respaldos Offsite</text>
+  </g>
+
+  <!-- ===================== NODOS ===================== -->
+  <!-- Browser Usuario (Octágono, Internet=#dff3ff, fuera de alcance borde punteado, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <polygon points="552,40 728,40 764,62 764,94 728,116 552,116 516,94 516,62" fill="#dff3ff" stroke="#c81e1e" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="640" y="78" class="node-title t-mc">Browser Usuario</text>
+  </g>
+
+  <!-- BUD Boleta Única Digital (Octágono, desarrollo=#d8f5ee, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <polygon points="154,152 366,152 406,180 406,214 366,242 154,242 114,214 114,180" fill="#d8f5ee" stroke="#c81e1e" stroke-width="2.6"/>
+    <text x="260" y="197" class="node-title t-mc" style="font-size:17px;">BUD Boleta Única Digital</text>
+  </g>
+
+  <!-- Dashboard Público (Octágono, fuera de alcance=#edf1f6, critical=#b45309) -->
+  <g filter="url(#nodeShadow)">
+    <polygon points="548,156 732,156 766,182 766,212 732,238 548,238 514,212 514,182" fill="#edf1f6" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="640" y="197" class="node-title t-cr" style="font-size:17px;">Dashboard Público</text>
+  </g>
+
+  <!-- Panel Administración (Octágono, desarrollo=#d8f5ee, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <polygon points="916,152 1124,152 1164,180 1164,214 1124,242 916,242 876,214 876,180" fill="#d8f5ee" stroke="#c81e1e" stroke-width="2.6"/>
+    <text x="1020" y="197" class="node-title t-mc" style="font-size:17px;">Panel Administración</text>
+  </g>
+
+  <!-- API NestJS (Elipse = proceso, desarrollo=#d8f5ee, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <ellipse cx="640" cy="396" rx="130" ry="48" fill="#d8f5ee" stroke="#c81e1e" stroke-width="2.6"/>
+    <text x="640" y="396" class="node-title t-mc" style="font-size:19px;">API NestJS</text>
+  </g>
+
+  <!-- RPC Provider (Caja = entidad externa, Internet=#dff3ff, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <rect x="72" y="564" width="190" height="54" rx="6" fill="#dff3ff" stroke="#c81e1e" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="77" y="569" width="180" height="44" rx="4" fill="none" stroke="#c81e1e" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="167" y="591" class="node-title t-mc">RPC Provider</text>
+  </g>
+
+  <!-- Smart Contracts VOTAR (Elipse = proceso, desarrollo=#d8f5ee, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <ellipse cx="167" cy="683" rx="124" ry="39" fill="#d8f5ee" stroke="#c81e1e" stroke-width="2.6"/>
+    <text x="167" y="683" class="node-title t-mc" style="font-size:17px;">Smart Contracts VOTAR</text>
+  </g>
+
+  <!-- Ethereum Sepolia (Caja = entidad externa, fuera de alcance=#edf1f6, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <rect x="72" y="744" width="190" height="46" rx="6" fill="#edf1f6" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="77" y="749" width="180" height="36" rx="4" fill="none" stroke="#475569" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="167" y="767" class="node-title t-mc" style="font-size:15.5px;">Ethereum Sepolia</text>
+  </g>
+
+  <!-- PostgreSQL (Cilindro = almacén de datos, desarrollo/in-scope=#ffffff, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <path d="M 352 622 A 74 16 0 0 1 500 622 L 500 716 A 74 16 0 0 1 352 716 Z" fill="#ffffff" stroke="#c81e1e" stroke-width="2.6"/>
+    <ellipse cx="426" cy="622" rx="74" ry="16" fill="#f8fafc" stroke="#c81e1e" stroke-width="2.4"/>
+    <text x="426" y="674" class="node-title t-mc" style="font-size:17.5px;">PostgreSQL</text>
+  </g>
+
+  <!-- Vault de Secretos (Cilindro = almacén de datos, in-scope=#ffffff, mission-critical=#c81e1e) -->
+  <g filter="url(#nodeShadow)">
+    <path d="M 532 622 A 80 16 0 0 1 692 622 L 692 716 A 80 16 0 0 1 532 716 Z" fill="#ffffff" stroke="#c81e1e" stroke-width="2.6"/>
+    <ellipse cx="612" cy="622" rx="80" ry="16" fill="#f8fafc" stroke="#c81e1e" stroke-width="2.4"/>
+    <text x="612" y="674" class="node-title t-mc" style="font-size:17px;">Vault de Secretos</text>
+  </g>
+
+  <!-- Google Identity Platform (Caja = entidad externa, Internet=#dff3ff, critical=#b45309) -->
+  <g filter="url(#nodeShadow)">
+    <rect x="774" y="592" width="244" height="64" rx="6" fill="#dff3ff" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="779" y="597" width="234" height="54" rx="4" fill="none" stroke="#b45309" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="896" y="624" class="node-title t-cr" style="font-size:15.5px;">Google Identity Platform</text>
+  </g>
+
+  <!-- SSO Autogestión (Caja = entidad externa, Internet=#dff3ff, critical=#b45309) -->
+  <g filter="url(#nodeShadow)">
+    <rect x="774" y="688" width="244" height="64" rx="6" fill="#dff3ff" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="779" y="693" width="234" height="54" rx="4" fill="none" stroke="#b45309" stroke-width="1" stroke-opacity="0.4"/>
+    <text x="896" y="720" class="node-title t-cr" style="font-size:15.5px;">SSO Autogestión</text>
+  </g>
+
+  <!-- Backup Offsite (Cilindro = almacén de datos, fuera de alcance=#edf1f6, critical=#b45309) -->
+  <g filter="url(#nodeShadow)">
+    <path d="M 1086 622 A 74 16 0 0 1 1234 622 L 1234 716 A 74 16 0 0 1 1086 716 Z" fill="#edf1f6" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+    <ellipse cx="1160" cy="622" rx="74" ry="16" fill="#e2e8f0" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="1160" y="672" class="node-title t-cr">Backup Offsite</text>
+  </g>
+
+  <!-- ===================== ETIQUETAS DE CONEXIONES ===================== -->
+  <g>
+    <!-- Browser -> BUD / Dashboard / Panel -->
+    <rect x="358" y="67" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="382" y="77.5" class="edge-txt" fill="#334155">https</text>
+
+    <rect x="616" y="124" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="640" y="134.5" class="edge-txt" fill="#334155">https</text>
+
+    <rect x="874" y="67" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="898" y="77.5" class="edge-txt" fill="#334155">https</text>
+
+    <!-- BUD -> API -->
+    <rect x="406" y="367" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="430" y="377.5" class="edge-txt" fill="#dc2626">https</text>
+
+    <!-- Dashboard -> API -->
+    <rect x="616" y="279" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="640" y="289.5" class="edge-txt" fill="#334155">https</text>
+
+    <!-- Panel -> API -->
+    <rect x="838" y="367" width="84" height="21" rx="6" class="edge-pill"/>
+    <text x="880" y="377.5" class="edge-txt" fill="#dc2626">https / wss</text>
+
+    <!-- BUD -> RPC -->
+    <rect x="136" y="400" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="160" y="410.5" class="edge-txt" fill="#d97706">https</text>
+
+    <!-- Dashboard -> RPC -->
+    <rect x="256" y="277" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="280" y="287.5" class="edge-txt" fill="#d97706">https</text>
+
+    <!-- API -> RPC -->
+    <rect x="278" y="403" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="302" y="413.5" class="edge-txt" fill="#dc2626">https</text>
+
+    <!-- RPC -> Smart Contracts -->
+    <rect x="177" y="620" width="48" height="19" rx="6" class="edge-pill"/>
+    <text x="201" y="629.5" class="edge-txt" fill="#dc2626">https</text>
+
+    <!-- Smart Contracts -> Sepolia -->
+    <rect x="177" y="722" width="54" height="19" rx="6" class="edge-pill"/>
+    <text x="204" y="731.5" class="edge-txt" fill="#334155">binary</text>
+
+    <!-- API -> PostgreSQL -->
+    <rect x="434" y="479" width="106" height="21" rx="6" class="edge-pill"/>
+    <text x="487" y="489.5" class="edge-txt" fill="#7c4a1d">sql-encrypted</text>
+
+    <!-- API -> Vault -->
+    <rect x="616" y="489" width="48" height="21" rx="6" class="edge-pill"/>
+    <text x="640" y="499.5" class="edge-txt" fill="#dc2626">https</text>
+
+    <!-- API -> Google / SSO -->
+    <rect x="694" y="555" width="52" height="20" rx="6" class="edge-pill"/>
+    <text x="720" y="565" class="edge-txt" fill="#d97706">https</text>
+
+    <!-- API -> Backup Offsite -->
+    <rect x="964" y="391" width="134" height="21" rx="6" class="edge-pill"/>
+    <text x="1031" y="401.5" class="edge-txt" fill="#64748b">local-file-access</text>
+  </g>
+</svg>
