@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2280 886" width="2280" height="886" font-family="'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <style>
+      .l1-box { fill: #dae8fc; stroke: #1e547d; stroke-width: 2.5; rx: 8; }
+      .l1-txt { font-size: 18px; font-weight: 800; fill: #08324f; text-anchor: middle; dominant-baseline: central; }
+      .l2-box { fill: #ffe6cc; stroke: #d79b00; stroke-width: 2; rx: 6; }
+      .l2-txt { font-size: 15.5px; font-weight: 800; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .l3-box { fill: #e1d5e7; stroke: #9673a6; stroke-width: 1.7; rx: 5; }
+      .l3-txt { font-size: 14px; font-weight: 700; fill: #0f172a; dominant-baseline: central; }
+      .l3-txt-c { font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+      .l4-box { fill: #f3edf7; stroke: #9673a6; stroke-width: 1.3; rx: 4; }
+      .l4-txt { font-size: 13px; font-weight: 600; fill: #1e293b; dominant-baseline: central; }
+      .conn { stroke: #334155; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .legend-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.4; rx: 10; }
+      .legend-txt { font-size: 14px; font-weight: 700; fill: #0f172a; dominant-baseline: central; }
+      .note-txt { font-size: 14px; font-weight: 600; fill: #334155; dominant-baseline: central; }
+    </style>
+    <filter id="boxShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#08324f" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="2280" height="886" fill="#ffffff"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l1-box" x="830.0" y="20" width="620" height="74"/>
+    <text class="l1-txt" x="1140.0" y="45">[0] Plataforma de Votación Electrónica con</text>
+    <text class="l1-txt" x="1140.0" y="69">Tecnología Blockchain (VOTAR)</text>
+  </g>
+  <path class="conn" d="M 1140.0 94 L 1140.0 118"/>
+  <path class="conn" d="M 211.0 118 L 2138.0 118"/>
+  <path class="conn" d="M 211.0 118 L 211.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="20" y="144" width="382" height="64"/>
+    <text class="l2-txt" x="211.0" y="176.0">[1] Gestión del proyecto</text>
+  </g>
+  <path class="conn" d="M 536.0 118 L 536.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="420" y="144" width="232" height="64"/>
+    <text class="l2-txt" x="536.0" y="165">[2] Requerimientos</text>
+    <text class="l2-txt" x="536.0" y="187">del producto</text>
+  </g>
+  <path class="conn" d="M 781.0 118 L 781.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="670" y="144" width="222" height="64"/>
+    <text class="l2-txt" x="781.0" y="165">[3] Análisis del</text>
+    <text class="l2-txt" x="781.0" y="187">sistema</text>
+  </g>
+  <path class="conn" d="M 1034.0 118 L 1034.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="910" y="144" width="248" height="64"/>
+    <text class="l2-txt" x="1034.0" y="176.0">[4] Diseño del sistema</text>
+  </g>
+  <path class="conn" d="M 1305.0 118 L 1305.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="1176" y="144" width="258" height="64"/>
+    <text class="l2-txt" x="1305.0" y="165">[5] Construcción del software</text>
+    <text class="l2-txt" x="1305.0" y="187">(Plataforma VOTAR)</text>
+  </g>
+  <path class="conn" d="M 1585.0 118 L 1585.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="1452" y="144" width="266" height="64"/>
+    <text class="l2-txt" x="1585.0" y="165">[6] Gestión y aseguramiento</text>
+    <text class="l2-txt" x="1585.0" y="187">del producto</text>
+  </g>
+  <path class="conn" d="M 1867.0 118 L 1867.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="1736" y="144" width="262" height="64"/>
+    <text class="l2-txt" x="1867.0" y="165">[7] Implementación e</text>
+    <text class="l2-txt" x="1867.0" y="187">infraestructura</text>
+  </g>
+  <path class="conn" d="M 2138.0 118 L 2138.0 142" marker-end="url(#arr)"/>
+  <g filter="url(#boxShadow)">
+    <rect class="l2-box" x="2016" y="144" width="244" height="64"/>
+    <text class="l2-txt" x="2138.0" y="176.0">[8] Entregables académicos</text>
+  </g>
+  <rect class="l3-box" x="52" y="226" width="350" height="34"/>
+  <text class="l3-txt" x="62" y="243.0">1.1 - Documentación de Inicio</text>
+  <rect class="l4-box" x="82" y="269" width="320" height="39"/>
+  <text class="l4-txt" x="91" y="281.5">1.1.0 - Definición y validación inicial</text>
+  <text class="l4-txt" x="91" y="295.5">de la idea de proyecto.</text>
+  <rect class="l4-box" x="82" y="315" width="320" height="28"/>
+  <text class="l4-txt" x="91" y="329.0">1.1.1 - Propuesta y Alcance.</text>
+  <rect class="l4-box" x="82" y="350" width="320" height="28"/>
+  <text class="l4-txt" x="91" y="364.0">1.1.2 - Acta de Constitución</text>
+  <path class="conn" d="M 66 260 L 66 364.0"/>
+  <path class="conn" d="M 66 288.5 L 80 288.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 329.0 L 80 329.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 364.0 L 80 364.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="52" y="393" width="350" height="34"/>
+  <text class="l3-txt" x="62" y="410.0">1.2 - Planes de Gestión</text>
+  <rect class="l4-box" x="82" y="436" width="320" height="39"/>
+  <text class="l4-txt" x="91" y="448.5">1.2.1 - Ciclo de Vida y Enfoque</text>
+  <text class="l4-txt" x="91" y="462.5">de Desarrollo.</text>
+  <rect class="l4-box" x="82" y="482" width="320" height="39"/>
+  <text class="l4-txt" x="91" y="494.5">1.2.2 - Gestión de interesados y Plan</text>
+  <text class="l4-txt" x="91" y="508.5">de Comunicaciones.</text>
+  <rect class="l4-box" x="82" y="528" width="320" height="39"/>
+  <text class="l4-txt" x="91" y="540.5">1.2.3 - Alcance del Proyecto y Producto</text>
+  <text class="l4-txt" x="91" y="554.5">(Scope Statement).</text>
+  <rect class="l4-box" x="82" y="574" width="320" height="28"/>
+  <text class="l4-txt" x="91" y="588.0">1.2.4 - Gestión de Riesgos.</text>
+  <rect class="l4-box" x="82" y="609" width="320" height="39"/>
+  <text class="l4-txt" x="91" y="621.5">1.2.5 - Estudio del impacto ambiental</text>
+  <text class="l4-txt" x="91" y="635.5">del proyecto.</text>
+  <rect class="l4-box" x="82" y="655" width="320" height="39"/>
+  <text class="l4-txt" x="91" y="667.5">1.2.6 - Plan de Gestión del Cronograma</text>
+  <text class="l4-txt" x="91" y="681.5">del Proyecto.</text>
+  <path class="conn" d="M 66 427 L 66 674.5"/>
+  <path class="conn" d="M 66 455.5 L 80 455.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 501.5 L 80 501.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 547.5 L 80 547.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 588.0 L 80 588.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 628.5 L 80 628.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 674.5 L 80 674.5" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="52" y="709" width="350" height="34"/>
+  <text class="l3-txt" x="62" y="726.0">1.3 - Informes de seguimiento</text>
+  <rect class="l4-box" x="82" y="752" width="320" height="28"/>
+  <text class="l4-txt" x="91" y="766.0">1.3.1 - Actas de sprints</text>
+  <rect class="l4-box" x="82" y="787" width="320" height="28"/>
+  <text class="l4-txt" x="91" y="801.0">1.3.2 - Minuta reuniones dailys</text>
+  <rect class="l4-box" x="82" y="822" width="320" height="28"/>
+  <text class="l4-txt" x="91" y="836.0">1.3.3 - Burndown chart</text>
+  <path class="conn" d="M 66 743 L 66 836.0"/>
+  <path class="conn" d="M 66 766.0 L 80 766.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 801.0 L 80 801.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 66 836.0 L 80 836.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 34 208 L 34 726.0"/>
+  <path class="conn" d="M 34 243.0 L 50 243.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 34 410.0 L 50 410.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 34 726.0 L 50 726.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="448" y="226" width="204" height="48"/>
+  <text class="l3-txt" x="458" y="241.0">2.1 - Historias</text>
+  <text class="l3-txt" x="458" y="259.0">de usuario</text>
+  <rect class="l3-box" x="448" y="286" width="204" height="34"/>
+  <text class="l3-txt" x="458" y="303.0">2.2 - Backlogs</text>
+  <rect class="l4-box" x="474" y="329" width="178" height="39"/>
+  <text class="l4-txt" x="483" y="341.5">2.2.1 - Product</text>
+  <text class="l4-txt" x="483" y="355.5">backlog</text>
+  <rect class="l4-box" x="474" y="375" width="178" height="39"/>
+  <text class="l4-txt" x="483" y="387.5">2.2.2 - Sprint</text>
+  <text class="l4-txt" x="483" y="401.5">backlog</text>
+  <path class="conn" d="M 462 320 L 462 394.5"/>
+  <path class="conn" d="M 462 348.5 L 472 348.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 462 394.5 L 472 394.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 434 208 L 434 303.0"/>
+  <path class="conn" d="M 434 250.0 L 446 250.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 434 303.0 L 446 303.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="698" y="226" width="194" height="48"/>
+  <text class="l3-txt" x="708" y="241.0">3.1 - Modelo del</text>
+  <text class="l3-txt" x="708" y="259.0">dominio</text>
+  <rect class="l4-box" x="724" y="283" width="168" height="39"/>
+  <text class="l4-txt" x="733" y="295.5">3.1.1 - Diagramas</text>
+  <text class="l4-txt" x="733" y="309.5">de clases</text>
+  <rect class="l4-box" x="724" y="329" width="168" height="28"/>
+  <text class="l4-txt" x="733" y="343.0">3.1.2 - DER</text>
+  <path class="conn" d="M 712 274 L 712 343.0"/>
+  <path class="conn" d="M 712 302.5 L 722 302.5" marker-end="url(#arr)"/>
+  <path class="conn" d="M 712 343.0 L 722 343.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 684 208 L 684 250.0"/>
+  <path class="conn" d="M 684 250.0 L 696 250.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="938" y="226" width="220" height="48"/>
+  <text class="l3-txt" x="948" y="241.0">4.1 - Arquitectura de</text>
+  <text class="l3-txt" x="948" y="259.0">software</text>
+  <rect class="l4-box" x="964" y="283" width="194" height="28"/>
+  <text class="l4-txt" x="973" y="297.0">4.1.1 - Diagramas C4</text>
+  <rect class="l4-box" x="964" y="318" width="194" height="39"/>
+  <text class="l4-txt" x="973" y="330.5">4.1.2 - Diagramas de</text>
+  <text class="l4-txt" x="973" y="344.5">secuencia</text>
+  <path class="conn" d="M 952 274 L 952 337.5"/>
+  <path class="conn" d="M 952 297.0 L 962 297.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 952 337.5 L 962 337.5" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="938" y="372" width="220" height="48"/>
+  <text class="l3-txt" x="948" y="387.0">4.2 - Diseño de interfaz</text>
+  <text class="l3-txt" x="948" y="405.0">de usuario</text>
+  <rect class="l4-box" x="964" y="429" width="194" height="28"/>
+  <text class="l4-txt" x="973" y="443.0">4.2.1 - Mockups UI</text>
+  <path class="conn" d="M 952 420 L 952 443.0"/>
+  <path class="conn" d="M 952 443.0 L 962 443.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 924 208 L 924 396.0"/>
+  <path class="conn" d="M 924 250.0 L 936 250.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 924 396.0 L 936 396.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="1204" y="226" width="230" height="54"/>
+  <text class="l3-txt-c" x="1319.0" y="243.5">5.1 - Software funcionando -</text>
+  <text class="l3-txt-c" x="1319.0" y="262.5">Versión 1.0</text>
+  <rect class="l3-box" x="1204" y="294" width="230" height="54"/>
+  <text class="l3-txt-c" x="1319.0" y="311.5">5.2 - Software funcionando -</text>
+  <text class="l3-txt-c" x="1319.0" y="330.5">Versión 2.0</text>
+  <rect class="l3-box" x="1204" y="362" width="230" height="54"/>
+  <text class="l3-txt-c" x="1319.0" y="379.5">5.3 - Software funcionando -</text>
+  <text class="l3-txt-c" x="1319.0" y="398.5">Versión 3.0</text>
+  <path class="conn" d="M 1190 208 L 1190 389.0"/>
+  <path class="conn" d="M 1190 253.0 L 1202 253.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1190 321.0 L 1202 321.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1190 389.0 L 1202 389.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="1480" y="226" width="238" height="42"/>
+  <text class="l3-txt-c" x="1599.0" y="247.0">6.1 - Plan de pruebas</text>
+  <rect class="l3-box" x="1480" y="282" width="238" height="54"/>
+  <text class="l3-txt-c" x="1599.0" y="299.5">6.2 - Reporte de pruebas</text>
+  <text class="l3-txt-c" x="1599.0" y="318.5">unitarias y de integración</text>
+  <rect class="l3-box" x="1480" y="350" width="238" height="54"/>
+  <text class="l3-txt-c" x="1599.0" y="367.5">6.3 - Reporte de Auditoría de</text>
+  <text class="l3-txt-c" x="1599.0" y="386.5">Seguridad de Smart Contracts</text>
+  <rect class="l3-box" x="1480" y="418" width="238" height="54"/>
+  <text class="l3-txt-c" x="1599.0" y="435.5">6.4 - Seguridad en el desarrollo</text>
+  <text class="l3-txt-c" x="1599.0" y="454.5">del producto</text>
+  <rect class="l3-box" x="1480" y="486" width="238" height="42"/>
+  <text class="l3-txt-c" x="1599.0" y="507.0">6.5 - Modelo de Negocio</text>
+  <path class="conn" d="M 1466 208 L 1466 507.0"/>
+  <path class="conn" d="M 1466 247.0 L 1478 247.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1466 309.0 L 1478 309.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1466 377.0 L 1478 377.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1466 445.0 L 1478 445.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1466 507.0 L 1478 507.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="1764" y="226" width="234" height="70"/>
+  <text class="l3-txt-c" x="1881.0" y="242.0">7.1 - Ecosistema Web3</text>
+  <text class="l3-txt-c" x="1881.0" y="261.0">desplegado en Testnet</text>
+  <text class="l3-txt-c" x="1881.0" y="280.0">(Sepolia)</text>
+  <rect class="l3-box" x="1764" y="310" width="234" height="42"/>
+  <text class="l3-txt-c" x="1881.0" y="331.0">7.2 - Manuales de Usuario</text>
+  <path class="conn" d="M 1750 208 L 1750 331.0"/>
+  <path class="conn" d="M 1750 261.0 L 1762 261.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 1750 331.0 L 1762 331.0" marker-end="url(#arr)"/>
+  <rect class="l3-box" x="2044" y="226" width="216" height="54"/>
+  <text class="l3-txt-c" x="2152.0" y="243.5">8.1 - Informe Técnico Final</text>
+  <text class="l3-txt-c" x="2152.0" y="262.5">(Proyecto de Grado)</text>
+  <rect class="l3-box" x="2044" y="294" width="216" height="54"/>
+  <text class="l3-txt-c" x="2152.0" y="311.5">8.2 - Póster Académico del</text>
+  <text class="l3-txt-c" x="2152.0" y="330.5">Sistema VOTAR</text>
+  <path class="conn" d="M 2030 208 L 2030 321.0"/>
+  <path class="conn" d="M 2030 253.0 L 2042 253.0" marker-end="url(#arr)"/>
+  <path class="conn" d="M 2030 321.0 L 2042 321.0" marker-end="url(#arr)"/>
+  <rect class="legend-box" x="420" y="742" width="1840" height="108"/>
+  <rect x="448" y="768" width="26" height="18" rx="4" fill="#dae8fc" stroke="#1e547d" stroke-width="1.8"/>
+  <text class="legend-txt" x="486" y="777">Nivel 1 · Raíz del proyecto ([0])</text>
+  <rect x="863" y="768" width="26" height="18" rx="4" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.8"/>
+  <text class="legend-txt" x="901" y="777">Nivel 2 · 8 Categorías principales ([1]–[8])</text>
+  <rect x="448" y="808" width="26" height="18" rx="4" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.8"/>
+  <text class="legend-txt" x="486" y="817">Nivel 3 · Sub-entregables y entregables directos</text>
+  <rect x="863" y="808" width="26" height="18" rx="4" fill="#f3edf7" stroke="#9673a6" stroke-width="1.8"/>
+  <text class="legend-txt" x="901" y="817">Nivel 4 · Paquetes de trabajo detallados</text>
+  <line x1="1305" y1="760" x2="1305" y2="832" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="legend-txt" x="1333" y="773">Nota oficial (Tomo I - Sección 8.2.3.3 - Diagrama EDT):</text>
+  <text class="note-txt" x="1333" y="799">El módulo [5] Construcción del software (Plataforma VOTAR) se presenta simplificado por versión</text>
+  <text class="note-txt" x="1333" y="821">(v1.0, v2.0 y v3.0); su desglose detallado de funcionalidades vive en el Product Backlog.</text>
+</svg>
