@@ -772,6 +772,45 @@
     .tc-running [data-tc].tc-dim, .tc-running [data-tc-card].tc-dim { opacity:.25; filter:grayscale(.7); }
     .tc-running [data-tc].tc-on { transform: translateY(-4px); outline: 6px solid var(--tc); outline-offset: -2px; box-shadow: 0 16px 30px rgba(0,0,0,.18) !important; }
     .tc-running [data-tc-card].tc-on { transform: scale(1.03); outline: 6px solid var(--tc); outline-offset: -2px; box-shadow: 0 22px 44px rgba(0,0,0,.20) !important; }
+
+    /* === SECCIÓN 04: slide 36 (7 controles) === */
+    .s36-ok, .s36-urnok { opacity: 0; transition: opacity .4s ease; }
+    .s3-loop[data-phase="1"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="2"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="2"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="3"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="3"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="3"] .s36-ok3 { opacity: 1; }
+    .s3-loop[data-phase="4"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="4"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="4"] .s36-ok3 { opacity: 1; }
+    .s3-loop[data-phase="4"] .s36-ok4 { opacity: 1; }
+    .s3-loop[data-phase="5"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="5"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="5"] .s36-ok3 { opacity: 1; }
+    .s3-loop[data-phase="5"] .s36-ok4 { opacity: 1; }
+    .s3-loop[data-phase="5"] .s36-ok5 { opacity: 1; }
+    .s3-loop[data-phase="6"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="6"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="6"] .s36-ok3 { opacity: 1; }
+    .s3-loop[data-phase="6"] .s36-ok4 { opacity: 1; }
+    .s3-loop[data-phase="6"] .s36-ok5 { opacity: 1; }
+    .s3-loop[data-phase="6"] .s36-ok6 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok3 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok4 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok5 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok6 { opacity: 1; }
+    .s3-loop[data-phase="7"] .s36-ok7 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok1 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok2 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok3 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok4 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok5 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok6 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-ok7 { opacity: 1; }
+    .s3-loop[data-phase="8"] .s36-urnok { opacity: 1; }
     /* === SECCIÓN 03: pasos por clic (slide 24) y loops de fases (27-30) === */
     .s3-node { transition: opacity .45s ease, transform .45s ease; opacity: .2; }
     .s3-node.is-done { opacity: 1; }
@@ -3072,6 +3111,7 @@
             <span class="divider-pill">AuditViewContract</span>
           </div>
         </div>
+      <div class="qr-dock" style="right:120px; bottom:150px; padding:22px 26px; gap:14px; border-radius:28px;"><span class="qr-dock-title" style="font-size:34px;">Contratos verificados</span><img src="assets/qr-contratos.png" alt="QR a explorer11.probit.com.ar/verified-contracts" style="width:330px; height:330px; border-radius:14px;" /><a class="mono" href="https://explorer11.probit.com.ar/verified-contracts" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:24px; color:var(--primary); font-weight:700; text-decoration:underline;">VOTAR Explorer</a></div>
       </section>
 
       <!-- SLIDE 21: ECOSISTEMA DE 6 CONTRATOS (ANIME.JS #7 + HEROICONS SOLID) -->
@@ -3089,106 +3129,7 @@
 
           <h2 class="slide-title reveal d1">Ecosistema modular de 6 contratos</h2>
 
-          <div style="display:grid; grid-template-columns:560px 1fr; gap:32px; align-items:center; flex:1; margin-top:12px;">
-            <div class="motion-box piel-frame reveal d2" style="height:740px;" data-anime="contractsMesh">
-              <svg class="motion-svg" viewBox="0 0 620 690" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="cm-halo" style="transform-box:fill-box; transform-origin:center;" cx="310" cy="345" r="205" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="10 8" stroke-opacity="0.45"/>
-                <path class="cm-link" d="M310 345 L310 135 M310 345 L492 240 M310 345 L492 450 M310 345 L310 555 M310 345 L128 450 M310 345 L128 240" stroke="#38bdf8" stroke-width="3"/>
-                <g class="cm-hub" style="transform-box:fill-box; transform-origin:center;">
-                  <circle cx="310" cy="345" r="68" fill="#faf2e8" stroke="#38bdf8" stroke-width="4"/>
-                  <text x="310" y="340" fill="#08324f" font-family="Manrope" font-size="18" font-weight="800" text-anchor="middle">BALLOT</text>
-                  <text x="310" y="362" fill="#2f6f9f" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle">CORE</text>
-                </g>
-                <g class="cm-node" style="transform-box:fill-box; transform-origin:center;"><circle cx="310" cy="135" r="44" fill="#1e547d" stroke="#ffffff" stroke-width="2.5"/><text x="310" y="141" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">ACCESS</text></g>
-                <g class="cm-node" style="transform-box:fill-box; transform-origin:center;"><circle cx="492" cy="240" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="492" y="246" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">FACTORY</text></g>
-                <g class="cm-node" style="transform-box:fill-box; transform-origin:center;"><circle cx="492" cy="450" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><text x="492" y="456" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">REGISTRY</text></g>
-                <g class="cm-node" style="transform-box:fill-box; transform-origin:center;"><circle cx="310" cy="555" r="44" fill="#1e547d" stroke="#ffffff" stroke-width="2.5"/><text x="310" y="561" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">AUDIT</text></g>
-                <g class="cm-node" style="transform-box:fill-box; transform-origin:center;"><circle cx="128" cy="450" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="128" y="456" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">MERKLE</text></g>
-                <g class="cm-node" style="transform-box:fill-box; transform-origin:center;"><circle cx="128" cy="240" r="44" fill="#2f6f9f" stroke="#faf2e8" stroke-width="2.5"/><text x="128" y="246" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle">TALLY</text></g>
-                <circle class="cm-orb" cx="310" cy="345" r="9" fill="#faf2e8" opacity="0"/>
-                <circle class="cm-orb" cx="310" cy="345" r="9" fill="#faf2e8" opacity="0"/>
-                <circle class="cm-orb" cx="310" cy="345" r="9" fill="#faf2e8" opacity="0"/>
-                <circle class="cm-orb" cx="310" cy="345" r="9" fill="#faf2e8" opacity="0"/>
-                <circle class="cm-orb" cx="310" cy="345" r="9" fill="#faf2e8" opacity="0"/>
-                <circle class="cm-orb" cx="310" cy="345" r="9" fill="#faf2e8" opacity="0"/>
-              </svg>
-              <div class="motion-badge">6 CONTRATOS INTERACTIVOS</div>
-            </div>
-
-            <div class="reveal d3" style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:20px; height:740px;">
-              <!-- 1. VotarAccessControl - shield-check -->
-              <div class="card piel" style="padding:24px 26px; display:flex; gap:22px; align-items:center;">
-                <div class="icon-circle" style="width:96px; height:96px; flex:none;">
-                  <svg class="hero-icon" style="width:48px; height:48px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:22px; color:var(--primary); font-weight:700;">01 - BASE RBAC</div>
-                  <h3 style="font-size:35px; line-height:1.12; margin-top:4px;">VotarAccessControl</h3>
-                  <p style="font-size:28px; line-height:1.22; color:var(--ink-soft); margin:8px 0 0;">Controla los roles y la pausa de emergencia.</p>
-                </div>
-              </div>
-
-              <!-- 2. ElectionFactory - cog-6-tooth -->
-              <div class="card" style="padding:24px 26px; display:flex; gap:22px; align-items:center;">
-                <div class="icon-circle" style="width:96px; height:96px; flex:none; background:var(--primary-dark);">
-                  <svg class="hero-icon" style="width:48px; height:48px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.078 2.25c-.917 0-1.699.663-1.85 1.567L9.05 4.889c-.02.12-.115.26-.297.348a7.493 7.493 0 0 0-.986.57c-.166.115-.334.126-.45.083L6.3 5.508a1.875 1.875 0 0 0-2.282.819l-.922 1.597a1.875 1.875 0 0 0 .432 2.385l.84.692c.095.078.17.229.154.43a7.598 7.598 0 0 0 0 1.139c.015.2-.059.352-.153.43l-.841.692a1.875 1.875 0 0 0-.432 2.385l.922 1.597a1.875 1.875 0 0 0 2.282.818l1.019-.382c.115-.043.283-.031.45.082.312.214.641.405.985.57.182.088.277.228.297.35l.178 1.071c.151.904.933 1.567 1.85 1.567h1.844c.916 0 1.699-.663 1.85-1.567l.178-1.072c.02-.12.114-.26.297-.349.344-.165.673-.356.985-.57.167-.114.335-.125.45-.082l1.02.382a1.875 1.875 0 0 0 2.28-.819l.923-1.597a1.875 1.875 0 0 0-.432-2.385l-.84-.692c-.095-.078-.17-.229-.154-.43a7.614 7.614 0 0 0 0-1.139c-.016-.2.059-.352.153-.43l.84-.692c.708-.582.891-1.59.433-2.385l-.922-1.597a1.875 1.875 0 0 0-2.282-.818l-1.02.382c-.114.043-.282.031-.449-.083a7.49 7.49 0 0 0-.985-.57c-.183-.087-.277-.227-.297-.348l-.179-1.072a1.875 1.875 0 0 0-1.85-1.567h-1.843ZM12 15.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Z" clip-rule="evenodd"/></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:22px; color:var(--primary); font-weight:700;">02 - FÁBRICA</div>
-                  <h3 style="font-size:35px; line-height:1.12; margin-top:4px;">ElectionFactory</h3>
-                  <p style="font-size:28px; line-height:1.22; color:var(--muted); margin:8px 0 0;">Crea los contratos de cada elección.</p>
-                </div>
-              </div>
-
-              <!-- 3. MerkleRootStore - circle-stack -->
-              <div class="card" style="padding:24px 26px; display:flex; gap:22px; align-items:center;">
-                <div class="icon-circle" style="width:96px; height:96px; flex:none;">
-                  <svg class="hero-icon" style="width:48px; height:48px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 6.375c0 2.692-4.03 4.875-9 4.875S3 9.067 3 6.375 7.03 1.5 12 1.5s9 2.183 9 4.875Z"/><path d="M12 12.75c2.685 0 5.19-.586 7.078-1.609a8.238 8.238 0 0 0 1.897-1.384c.016.121.025.244.025.368C21 12.817 16.97 15 12 15s-9-2.183-9-4.875c0-.124.009-.247.025-.368a8.237 8.237 0 0 0 1.897 1.384C6.809 12.164 9.315 12.75 12 12.75Z"/><path d="M12 16.5c2.685 0 5.19-.586 7.078-1.609a8.238 8.238 0 0 0 1.897-1.384c.016.121.025.244.025.368 0 2.692-4.03 4.875-9 4.875s-9-2.183-9-4.875c0-.124.009-.247.025-.368a8.237 8.237 0 0 0 1.897 1.384C6.809 15.914 9.315 16.5 12 16.5Z"/><path d="M12 20.25c2.685 0 5.19-.586 7.078-1.609a8.238 8.238 0 0 0 1.897-1.384c.016.121.025.244.025.368 0 2.692-4.03 4.875-9 4.875s-9-2.183-9-4.875c0-.124.009-.247.025-.368a8.237 8.237 0 0 0 1.897 1.384C6.809 19.664 9.315 20.25 12 20.25Z"/></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:22px; color:var(--primary); font-weight:700;">03 - PADRÓN</div>
-                  <h3 style="font-size:35px; line-height:1.12; margin-top:4px;">MerkleRootStore</h3>
-                  <p style="font-size:28px; line-height:1.22; color:var(--muted); margin:8px 0 0;">Guarda la raíz del padrón.</p>
-                </div>
-              </div>
-
-              <!-- 4. BallotContract - document-check -->
-              <div class="card blue" style="padding:24px 26px; display:flex; gap:22px; align-items:center;">
-                <div class="icon-circle white" style="width:96px; height:96px; flex:none;">
-                  <svg class="hero-icon" style="width:48px; height:48px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 1.5H5.625c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5Zm6.61 10.936a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 14.47a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z"/></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:22px; color:#cde6fa; font-weight:700;">04 - VERIFICADOR</div>
-                  <h3 style="font-size:35px; line-height:1.12; margin-top:4px;">BallotContract</h3>
-                  <p style="font-size:28px; line-height:1.22; opacity:0.92; margin:8px 0 0;">Recibe y valida cada voto.</p>
-                </div>
-              </div>
-
-              <!-- 5. VoteRegistry - archive-box -->
-              <div class="card piel" style="padding:24px 26px; display:flex; gap:22px; align-items:center;">
-                <div class="icon-circle" style="width:96px; height:96px; flex:none; background:var(--amber);">
-                  <svg class="hero-icon" style="width:48px; height:48px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.375 3C2.339 3 1.5 3.84 1.5 4.875v.75c0 1.036.84 1.875 1.875 1.875h17.25c1.035 0 1.875-.84 1.875-1.875v-.75C22.5 3.839 21.66 3 20.625 3H3.375Z"/><path fill-rule="evenodd" d="m3.087 9 .54 9.176A3 3 0 0 0 6.62 21h10.757a3 3 0 0 0 2.995-2.824L20.913 9H3.087Zm6.163 3.75A.75.75 0 0 1 10 12h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:22px; color:var(--amber); font-weight:700;">05 - URNA</div>
-                  <h3 style="font-size:35px; line-height:1.12; margin-top:4px;">VoteRegistry</h3>
-                  <p style="font-size:28px; line-height:1.22; color:var(--ink-soft); margin:8px 0 0;">Registra los votos y el re-voto.</p>
-                </div>
-              </div>
-
-              <!-- 6. AuditViewContract - eye -->
-              <div class="card" style="padding:24px 26px; display:flex; gap:22px; align-items:center;">
-                <div class="icon-circle" style="width:96px; height:96px; flex:none; background:var(--teal);">
-                  <svg class="hero-icon" style="width:48px; height:48px;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path fill-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 0 1 0-1.113ZM17.25 12a5.25 5.25 0 1 1-10.5 0 5.25 5.25 0 0 1 10.5 0Z" clip-rule="evenodd"/></svg>
-                </div>
-                <div>
-                  <div class="mono" style="font-size:22px; color:var(--teal); font-weight:700;">06 - LECTURA</div>
-                  <h3 style="font-size:35px; line-height:1.12; margin-top:4px;">AuditViewContract</h3>
-                  <p style="font-size:28px; line-height:1.22; color:var(--muted); margin:8px 0 0;">Consultas públicas para auditar.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div style="display:grid; grid-template-columns:1fr 520px; gap:32px; align-items:stretch; height:740px; margin-top:6px;"><div class="reveal d2" style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 1fr); gap:20px;"><div class="card piel" style="display:flex; flex-direction:column; justify-content:center; padding:24px 36px;"><div class="mono" style="font-size:34px; font-weight:800; color:var(--primary);">01</div><h3 style="font-size:42px; line-height:1.12; margin:6px 0 0;">VotarAccessControl</h3></div><div class="card " style="display:flex; flex-direction:column; justify-content:center; padding:24px 36px;"><div class="mono" style="font-size:34px; font-weight:800; color:var(--primary);">02</div><h3 style="font-size:42px; line-height:1.12; margin:6px 0 0;">ElectionFactory</h3></div><div class="card " style="display:flex; flex-direction:column; justify-content:center; padding:24px 36px;"><div class="mono" style="font-size:34px; font-weight:800; color:var(--primary);">03</div><h3 style="font-size:42px; line-height:1.12; margin:6px 0 0;">MerkleRootStore</h3></div><div class="card blue" style="display:flex; flex-direction:column; justify-content:center; padding:24px 36px;"><div class="mono" style="font-size:34px; font-weight:800; color:#cde6fa;">04</div><h3 style="font-size:42px; line-height:1.12; margin:6px 0 0;">BallotContract</h3></div><div class="card piel" style="display:flex; flex-direction:column; justify-content:center; padding:24px 36px;"><div class="mono" style="font-size:34px; font-weight:800; color:var(--primary);">05</div><h3 style="font-size:42px; line-height:1.12; margin:6px 0 0;">VoteRegistry</h3></div><div class="card " style="display:flex; flex-direction:column; justify-content:center; padding:24px 36px;"><div class="mono" style="font-size:34px; font-weight:800; color:var(--primary);">06</div><h3 style="font-size:42px; line-height:1.12; margin:6px 0 0;">AuditViewContract</h3></div></div><div class="card soft reveal d3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:30px;"><div style="font-size:44px; font-weight:800; color:var(--primary-dark); line-height:1.1; text-align:center;">Contratos verificados</div><img src="assets/qr-contratos.png" alt="QR a explorer11.probit.com.ar/verified-contracts" style="width:380px; height:380px; border-radius:16px;" /><a href="https://explorer11.probit.com.ar/verified-contracts" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:40px; font-weight:800; color:var(--primary); text-decoration:underline;">VOTAR Explorer</a></div></div>
         </div>
       </section>
 
@@ -3288,10 +3229,7 @@
             </div>
           </div>
 
-          <div class="card soft reveal d3" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:23px; font-weight:700; color:var(--primary-dark);">Sepolia v2.0.0 - ElectionFactory</span>
-            <span class="mono" style="font-size:22px; color:var(--primary);">0x12e061F229Fa34b444D6548E4f3ee4340249e7e2</span>
-          </div>
+          <div class="card soft reveal d3" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:0px;"><span style="font-size:24px; font-weight:700; color:var(--primary-dark);">Contrato verificado en VOTAR Explorer - ElectionFactory</span><a class="mono" href="https://explorer11.probit.com.ar/address/0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9?tab=contract" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:24px; color:var(--primary); font-weight:700; text-decoration:underline;">0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9</a></div>
         </div>
       </section>
 
@@ -3310,22 +3248,7 @@
 
           <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--teal); margin-right:18px;">03</span><span class="mono" style="color:var(--primary);">MerkleRootStore.sol</span> - Padrón y ventana</h2>
 
-          <div class="reveal d2" style="display:flex; align-items:center; justify-content:center; gap:26px; margin:auto 0 24px;">
-            <div class="card piel" style="padding:26px 46px; text-align:center; border:3px solid var(--muted);">
-              <div class="mono" style="font-size:22px; color:var(--muted);">CREATED</div>
-              <div style="font-size:44px; font-weight:800; margin-top:4px;">Creada</div>
-            </div>
-            <div style="font-size:57px; font-weight:800; color:var(--primary);">→</div>
-            <div class="card blue" style="padding:26px 54px; text-align:center;">
-              <div class="mono" style="font-size:22px; color:#cde6fa;">OPEN</div>
-              <div style="font-size:44px; font-weight:800; margin-top:4px;">Abierta</div>
-            </div>
-            <div style="font-size:57px; font-weight:800; color:var(--primary);">→</div>
-            <div class="card navy" style="padding:26px 46px; text-align:center;">
-              <div class="mono" style="font-size:22px; color:#7cc0ef;">CLOSED</div>
-              <div style="font-size:44px; font-weight:800; margin-top:4px;">Cerrada</div>
-            </div>
-          </div>
+          <div class="reveal d2" style="display:flex; align-items:center; justify-content:center; gap:18px; margin:auto 0 24px;"><div class="card piel" style="padding:22px 26px; text-align:center; min-width:250px;"><div class="mono" style="font-size:21px; color:var(--muted); font-weight:800;">DRAFT</div><div style="font-size:42px; font-weight:800; margin-top:4px;">Borrador</div></div><div style="font-size:50px; font-weight:800; color:var(--primary);">→</div><div class="card piel" style="padding:22px 26px; text-align:center; min-width:250px; opacity:0.62;"><div class="mono" style="font-size:21px; color:var(--muted); font-weight:500;">CONFIGURED</div><div style="font-size:42px; font-weight:500; margin-top:4px;">Configurada</div></div><div style="font-size:50px; font-weight:800; color:var(--primary);">→</div><div class="card blue" style="padding:22px 26px; text-align:center; min-width:250px;"><div class="mono" style="font-size:21px; color:#cde6fa; font-weight:800;">OPEN</div><div style="font-size:42px; font-weight:800; margin-top:4px;">Abierta</div></div><div style="font-size:50px; font-weight:800; color:var(--primary);">→</div><div class="card navy" style="padding:22px 26px; text-align:center; min-width:250px;"><div class="mono" style="font-size:21px; color:#cde6fa; font-weight:800;">CLOSED</div><div style="font-size:42px; font-weight:800; margin-top:4px;">Cerrada</div></div><div style="font-size:50px; font-weight:800; color:var(--primary);">→</div><div class="card soft" style="padding:22px 26px; text-align:center; min-width:250px; opacity:0.62;"><div class="mono" style="font-size:21px; color:var(--muted); font-weight:500;">TALLIED</div><div style="font-size:42px; font-weight:500; margin-top:4px;">Escrutada</div></div></div>
 
           <div class="reveal d3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-top:8px; margin-bottom:auto; align-items:stretch;">
             <div class="card" style="padding:30px;">
@@ -3341,14 +3264,11 @@
             <div class="card" style="padding:30px;">
               <div class="mono" style="font-size:25px; color:var(--primary); font-weight:700;">lockConfig()</div>
               <h3 style="font-size:44px; margin-top:10px;">Sellado</h3>
-              <p style="font-size:31px; color:var(--muted); margin:10px 0 0;">Una vez abierta, ya no se puede cambiar.</p>
+              <p style="font-size:31px; color:var(--muted); margin:10px 0 0;">Sella el horario: ya no se puede cambiar.</p>
             </div>
           </div>
 
-          <div class="card soft reveal d4" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:27px; font-weight:700; color:var(--primary-dark);">Sepolia v2.0.0 - MerkleRootStore</span>
-            <span class="mono" style="font-size:26px; color:var(--primary);">0xfd9125096DA61C2E88645036EB6C61Af45D4bd02</span>
-          </div>
+          <div class="card soft reveal d4" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:0px;"><span style="font-size:27px; font-weight:700; color:var(--primary-dark);">Contrato verificado en VOTAR Explorer - MerkleRootStore</span><a class="mono" href="https://explorer11.probit.com.ar/address/0x5FbDB2315678afecb367f032d93F642f64180aa3?tab=contract" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:27px; color:var(--primary); font-weight:700; text-decoration:underline;">0x5FbDB2315678afecb367f032d93F642f64180aa3</a></div>
         </div>
       </section>
 
@@ -3367,55 +3287,7 @@
 
           <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--teal); margin-right:18px;">04</span><span class="mono" style="color:var(--primary);">BallotContract.sol</span> - <span class="mono">castSignedVote()</span></h2>
 
-          <div class="motion-box piel-frame reveal d2" style="height:330px; margin-top:8px;" data-anime="ballotGates">
-            <svg class="motion-svg" viewBox="0 20 1744 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M130 140 L1530 140" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="10 10" stroke-opacity="0.45"/>
-                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="330" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="330" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">1</text></g>
-                <g class="bc-ok" opacity="0"><circle cx="330" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M314 140 L326 152 L348 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-                <text x="330" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Abierta</text>
-                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="630" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="630" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">2</text></g>
-                <g class="bc-ok" opacity="0"><circle cx="630" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M614 140 L626 152 L648 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-                <text x="630" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Padrón</text>
-                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="930" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="930" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">3</text></g>
-                <g class="bc-ok" opacity="0"><circle cx="930" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M914 140 L926 152 L948 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-                <text x="930" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Firma votante</text>
-                <g class="bc-gate" style="transform-box:fill-box; transform-origin:center;"><circle cx="1230" cy="140" r="44" fill="#1e547d" stroke="#7dd3fc" stroke-width="2.5"/><text x="1230" y="150" fill="#ffffff" font-family="Manrope" font-size="28" font-weight="800" text-anchor="middle">4</text></g>
-                <g class="bc-ok" opacity="0"><circle cx="1230" cy="140" r="44" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="2.5"/><path d="M1214 140 L1226 152 L1248 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-                <text x="1230" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Firma institución</text>
-                <g class="bc-urn" style="transform-box:fill-box; transform-origin:center;"><rect x="1470" y="100" width="120" height="90" rx="14" fill="#0f766e" stroke="#34d399" stroke-width="2.5"/><rect x="1500" y="92" width="60" height="10" rx="4" fill="#08324f" stroke="#34d399" stroke-width="2"/></g>
-                <g class="bc-urn-ok" opacity="0"><circle cx="1590" cy="100" r="20" fill="#34d399"/><path d="M1580 100 L1588 108 L1601 93" stroke="#08324f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
-                <text x="1530" y="222" fill="#cde6fa" font-family="Manrope" font-size="21" font-weight="700" text-anchor="middle">Urna</text>
-                <g class="bc-env"><rect x="100" y="118" width="60" height="44" rx="6" fill="#faf2e8" stroke="#2f6f9f" stroke-width="2"/><path d="M102 121 L130 143 L158 121" stroke="#2f6f9f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-            </svg>
-            </div>
-
-          <div class="reveal d3 bc-cards" style="display:grid; grid-template-columns:repeat(6, 1fr); gap:22px; align-items:stretch; margin-top:26px;">
-            <div class="card piel ew-step" data-ew-step="1" style="grid-column:span 2; padding:22px 26px 24px; position:relative;">
-              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:var(--primary);">01</span>
-              <h3 style="font-size:38px; color:var(--primary-dark); margin:0; padding-right:70px; line-height:1.15;">Votación abierta</h3>
-              <p style="font-size:30px; line-height:1.25; color:var(--ink-soft); margin:12px 0 0;">Verifica que la elección esté abierta y en horario.</p>
-            </div>
-            <div class="card piel ew-step" data-ew-step="2" style="grid-column:span 2; padding:22px 26px 24px; position:relative;">
-              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:var(--teal);">02</span>
-              <h3 style="font-size:38px; color:var(--primary-dark); margin:0; padding-right:70px; line-height:1.15;">Está en el padrón</h3>
-              <p style="font-size:30px; line-height:1.25; color:var(--ink-soft); margin:12px 0 0;">Comprueba la prueba de pertenencia al padrón.</p>
-            </div>
-            <div class="card piel ew-step" data-ew-step="3" style="grid-column:span 2; padding:22px 26px 24px; position:relative;">
-              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:var(--primary-dark);">03</span>
-              <h3 style="font-size:38px; color:var(--primary-dark); margin:0; padding-right:70px; line-height:1.15;">Firma del votante</h3>
-              <p style="font-size:30px; line-height:1.25; color:var(--ink-soft); margin:12px 0 0;">Verifica la firma de la wallet temporal.</p>
-            </div>
-            <div class="card piel ew-step" data-ew-step="4" style="grid-column:span 3; padding:22px 26px 24px; position:relative;">
-              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:var(--amber);">04</span>
-              <h3 style="font-size:38px; color:var(--primary-dark); margin:0; padding-right:70px; line-height:1.15;">Firma de la institución</h3>
-              <p style="font-size:30px; line-height:1.25; color:var(--ink-soft); margin:12px 0 0;">Exige que la institución también firme.</p>
-            </div>
-            <div class="card piel ew-step" data-ew-step="5" style="grid-column:span 3; padding:22px 26px 24px; position:relative;">
-              <span style="position:absolute; top:16px; right:20px; font-family:'Manrope',sans-serif; font-size:48px; font-weight:800; line-height:1; color:var(--coral);">05</span>
-              <h3 style="font-size:38px; color:var(--primary-dark); margin:0; padding-right:70px; line-height:1.15;">Registro del voto</h3>
-              <p style="font-size:30px; line-height:1.25; color:var(--ink-soft); margin:12px 0 0;">Controla el re-voto y guarda el voto en la urna.</p>
-            </div>
-          </div>
+          <div class="s3-loop" data-n="8" data-ms="1700" style="display:flex; flex-direction:column; flex:1; margin-top:6px;"><div class="motion-box piel-frame reveal d2" style="height:310px; flex-shrink:0;"><svg class="motion-svg" viewBox="0 0 1744 310" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s36a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7dd3fc"/></marker></defs><path d="M150 150 L260 150 M400 150 L1220 150" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/><path d="M1360 150 L1430 150" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" marker-end="url(#s36a)"/><g transform="translate(90,120)"><rect width="84" height="60" rx="8" fill="#faf2e8" stroke="#2f6f9f" stroke-width="3"/><path d="M4 6 L42 36 L80 6" stroke="#2f6f9f" stroke-width="3" fill="none" stroke-linejoin="round"/></g><text x="132" y="218" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Voto firmado</text><circle cx="330" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="330" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">1</text><g class="s36-ok s36-ok1"><circle cx="330" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M310 150 L324 165 L352 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="330" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Sistema</text><text x="330" y="254" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">activo</text><circle cx="490" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="490" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">2</text><g class="s36-ok s36-ok2"><circle cx="490" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M470 150 L484 165 L512 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="490" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Elección</text><text x="490" y="254" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">abierta</text><circle cx="650" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="650" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">3</text><g class="s36-ok s36-ok3"><circle cx="650" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M630 150 L644 165 L672 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="650" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Firma</text><text x="650" y="254" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">institucional</text><circle cx="810" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="810" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">4</text><g class="s36-ok s36-ok4"><circle cx="810" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M790 150 L804 165 L832 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="810" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Merkle</text><text x="810" y="254" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">proof</text><circle cx="970" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="970" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">5</text><g class="s36-ok s36-ok5"><circle cx="970" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M950 150 L964 165 L992 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="970" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Nullifier</text><circle cx="1130" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="1130" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">6</text><g class="s36-ok s36-ok6"><circle cx="1130" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M1110 150 L1124 165 L1152 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1130" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Política</text><text x="1130" y="254" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">de re-voto</text><circle cx="1290" cy="150" r="48" fill="#1e547d" stroke="#7dd3fc" stroke-width="3"/><text x="1290" y="163" fill="#ffffff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">7</text><g class="s36-ok s36-ok7"><circle cx="1290" cy="150" r="48" fill="#1a9e8f" stroke="#a7f3d0" stroke-width="3"/><path d="M1270 150 L1284 165 L1312 134" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1290" y="226" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Firma</text><text x="1290" y="254" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">billetera</text><g class="s36-urn"><rect x="1450" y="108" width="150" height="100" rx="16" fill="#0f766e" stroke="#34d399" stroke-width="3"/><rect x="1488" y="98" width="74" height="12" rx="5" fill="#08324f" stroke="#34d399" stroke-width="2"/><g class="s36-urnok"><circle cx="1600" cy="110" r="24" fill="#34d399"/><path d="M1589 110 L1597 119 L1612 101" stroke="#08324f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><text x="1525" y="246" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">Urna</text><text x="1525" y="274" fill="#cde6fa" font-family="Manrope" font-size="23" font-weight="700" text-anchor="middle">(VoteRegistry)</text></svg><div class="motion-badge" style="left:24px; bottom:14px; padding:8px 20px; font-size:22px;"><span class="s3-hud-t" data-p="1">CONTROL 1/7</span><span class="s3-hud-t" data-p="2">CONTROL 2/7</span><span class="s3-hud-t" data-p="3">CONTROL 3/7</span><span class="s3-hud-t" data-p="4">CONTROL 4/7</span><span class="s3-hud-t" data-p="5">CONTROL 5/7</span><span class="s3-hud-t" data-p="6">CONTROL 6/7</span><span class="s3-hud-t" data-p="7">CONTROL 7/7</span><span class="s3-hud-t" data-p="8">VOTO REGISTRADO</span></div></div><div class="reveal d3" style="display:grid; grid-template-columns:repeat(12, 1fr); gap:20px; margin-top:22px;"><div class="card piel s3-card" data-c="1" style="--ring:#2f6f9f; grid-column:span 3; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--primary);">01</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Sistema activo</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">Ningún contrato en pausa de emergencia.</p></div><div class="card piel s3-card" data-c="2" style="--ring:#1a9e8f; grid-column:span 3; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--teal);">02</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Elección abierta</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">Y todavía no llegó la hora de cierre.</p></div><div class="card piel s3-card" data-c="3" style="--ring:#08324f; grid-column:span 3; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--primary-dark);">03</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Firma institucional</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">Debe existir y ser válida.</p></div><div class="card piel s3-card" data-c="4" style="--ring:#d97706; grid-column:span 3; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--amber);">04</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Merkle proof</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">La hoja pertenece a la raíz publicada.</p></div><div class="card piel s3-card" data-c="5" style="--ring:#e11d48; grid-column:span 4; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--coral);">05</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Nullifier</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">La hoja no fue usada por otro nullifier (error AlreadyVoted).</p></div><div class="card piel s3-card" data-c="6" style="--ring:#2f6f9f; grid-column:span 4; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--primary);">06</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Política de re-voto</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">Se respeta si se permite re-votar, el tiempo mínimo y el máximo de intentos.</p></div><div class="card piel s3-card" data-c="7" style="--ring:#1a9e8f; grid-column:span 4; padding:20px 24px 22px; position:relative;"><span style="position:absolute; top:14px; right:18px; font-family:'Manrope',sans-serif; font-size:44px; font-weight:800; line-height:1; color:var(--teal);">07</span><h3 style="font-size:34px; color:var(--primary-dark); margin:0; padding-right:64px; line-height:1.15;">Firma de la billetera efímera</h3><p style="font-size:27px; line-height:1.22; color:var(--ink-soft); margin:10px 0 0;">La dirección declarada es la que firmó el voto.</p></div></div><div class="card soft reveal d4" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:22px;"><span style="font-size:24px; font-weight:700; color:var(--primary-dark);">Contrato verificado en VOTAR Explorer - BallotContract</span><a class="mono" href="https://explorer11.probit.com.ar/address/0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0?tab=contract" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:24px; color:var(--primary); font-weight:700; text-decoration:underline;">0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0</a></div></div>
         </div>
       </section>
 
@@ -3434,33 +3306,8 @@
 
           <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--teal); margin-right:18px;">05</span><span class="mono" style="color:var(--primary);">VoteRegistry.sol</span> - Urna y conteo</h2>
 
-          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(6, 1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:8px; flex:1; margin-bottom:60px;">
-            <div class="card blue" style="grid-column:span 2; padding:36px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:23px; color:#cde6fa; font-weight:700;">registerCandidates()</div>
-              <h3 style="font-size:44px; margin-top:12px;">Candidatos sellados</h3>
-              <p style="font-size:30px; opacity:0.92; margin:10px 0 0;">Fija la lista de candidatos, el voto en blanco y el voto nulo.</p>
-            </div>
-            <div class="card piel" style="grid-column:span 2; padding:36px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:23px; color:var(--primary); font-weight:700;">LAST_VOTE_WINS</div>
-              <h3 style="font-size:44px; margin-top:12px;">Cuenta el último voto</h3>
-              <p style="font-size:30px; color:var(--ink-soft); margin:10px 0 0;">Si el votante vuelve a votar, se descuenta el voto anterior y se suma el nuevo.</p>
-            </div>
-            <div class="card" style="grid-column:span 2; padding:36px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:23px; color:var(--amber); font-weight:700;">RetryTooSoon</div>
-              <h3 style="font-size:44px; margin-top:12px;">Límite de re-votos</h3>
-              <p style="font-size:30px; color:var(--muted); margin:10px 0 0;">Exige un tiempo mínimo entre votos y un máximo de intentos.</p>
-            </div>
-            <div class="card" style="grid-column:span 3; padding:36px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:23px; color:var(--teal); font-weight:700;">MAX_CANDIDATES_PER_BALLOT</div>
-              <h3 style="font-size:44px; margin-top:12px;">Varias categorías</h3>
-              <p style="font-size:30px; color:var(--muted); margin:10px 0 0;">Una misma boleta puede incluir opciones de varias categorías.</p>
-            </div>
-            <div class="card navy" style="grid-column:span 3; padding:36px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:23px; color:#7cc0ef; font-weight:700;">VoteCast - VoteUpdated</div>
-              <h3 style="font-size:44px; margin-top:12px;">Eventos auditables</h3>
-              <p style="font-size:30px; opacity:0.9; margin:10px 0 0;">Deja un registro público de cada voto, sin datos personales.</p>
-            </div>
-          </div>
+          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(6, 1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:8px; flex:1;"><div class="card blue" style="grid-column:span 2; padding:36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:23px; color:#cde6fa; font-weight:700;">registerCandidates()</div><h3 style="font-size:44px; margin-top:12px;">Candidatos sellados</h3><p style="font-size:30px; opacity:0.92; margin:10px 0 0;">Fija la lista de candidatos, el voto en blanco y el voto nulo.</p></div><div class="card piel" style="grid-column:span 2; padding:36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:23px; color:var(--primary); font-weight:700;">LAST_VOTE_WINS</div><h3 style="font-size:44px; margin-top:12px;">Cuenta el último voto</h3><p style="font-size:30px; color:var(--ink-soft); margin:10px 0 0;">Si el votante vuelve a votar, se descuenta el voto anterior y se suma el nuevo.</p></div><div class="card" style="grid-column:span 2; grid-row:span 2; padding:36px; display:flex; flex-direction:column; justify-content:center; gap:22px; border:2px solid var(--primary-dark);"><div><div class="mono" style="font-size:25px; color:var(--amber); font-weight:700;">recordVote()</div><h3 style="font-size:46px; margin-top:12px;">Registra el voto</h3><p style="font-size:30px; color:var(--muted); margin:10px 0 0;">Lo guarda con el nullifier del votante, no con su identidad.</p></div><div class="card soft" style="padding:24px 26px;"><div class="mono" style="font-size:21px; color:var(--teal); font-weight:700; word-break:break-all;">MAX_CANDIDATES_PER_BALLOT</div><h3 style="font-size:36px; margin-top:8px;">Varias categorías</h3><p style="font-size:27px; color:var(--muted); margin:8px 0 0;">Una boleta puede tener varias opciones, hasta 32.</p></div></div><div class="card navy" style="grid-column:span 4; padding:36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:23px; color:#7cc0ef; font-weight:700;">VoteCast - VoteUpdated</div><h3 style="font-size:44px; margin-top:12px;">Eventos auditables</h3><p style="font-size:30px; opacity:0.9; margin:10px 0 0;">Deja un registro público de cada voto, sin datos personales.</p></div></div>
+          <div class="card soft reveal d4" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:22px;"><span style="font-size:26px; font-weight:700; color:var(--primary-dark);">Contrato verificado en VOTAR Explorer - VoteRegistry</span><a class="mono" href="https://explorer11.probit.com.ar/address/0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512?tab=contract" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:26px; color:var(--primary); font-weight:700; text-decoration:underline;">0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512</a></div>
         </div>
       </section>
 
@@ -3481,28 +3328,8 @@
 
           <h2 class="slide-title reveal d1"><span class="mono" style="color:var(--teal); margin-right:18px;">06</span><span class="mono" style="color:var(--primary);">AuditViewContract.sol</span> - Auditoría sin gas</h2>
 
-          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(2, 1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:8px; flex:1; margin-bottom:60px;">
-            <div class="card piel" style="padding:40px 44px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:34px; color:var(--primary); font-weight:700;">getParticipationStats()</div>
-              <h3 style="font-size:56px; margin-top:14px;">Participación</h3>
-              <p style="font-size:40px; line-height:1.25; color:var(--ink-soft); margin:10px 0 0;">Cuántas personas votaron en el comicio.</p>
-            </div>
-            <div class="card" style="padding:40px 44px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:34px; color:var(--primary); font-weight:700;">getVotesByCandidate()</div>
-              <h3 style="font-size:56px; margin-top:14px;">Resultados</h3>
-              <p style="font-size:40px; line-height:1.25; color:var(--muted); margin:10px 0 0;">Votos de cada candidato, en blanco y nulos, en tiempo real.</p>
-            </div>
-            <div class="card" style="padding:40px 44px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:34px; color:var(--teal); font-weight:700;">verifyReceipt(hash)</div>
-              <h3 style="font-size:56px; margin-top:14px;">Verificar recibo</h3>
-              <p style="font-size:40px; line-height:1.25; color:var(--muted); margin:10px 0 0;">Confirma que el voto de un recibo quedó registrado.</p>
-            </div>
-            <div class="card piel" style="padding:40px 44px; display:flex; flex-direction:column; justify-content:center;">
-              <div class="mono" style="font-size:34px; color:var(--primary-dark); font-weight:700;">getRevoteStats()</div>
-              <h3 style="font-size:56px; margin-top:14px;">Re-votos</h3>
-              <p style="font-size:40px; line-height:1.25; color:var(--ink-soft); margin:10px 0 0;">Muestra cuántos votos se actualizaron.</p>
-            </div>
-          </div>
+          <div class="reveal d2" style="display:grid; grid-template-columns:repeat(6, 1fr); grid-template-rows:1fr 1fr; gap:24px; margin-top:8px; flex:1;"><div class="card piel" style="grid-column:span 2; padding:30px 36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:28px; color:var(--primary); font-weight:700;">getParticipationStats()</div><h3 style="font-size:46px; margin-top:12px;">Participación</h3><p style="font-size:32px; line-height:1.25; color:var(--ink-soft); margin:10px 0 0;">Cuántos votos hay: en total, en blanco y nulos.</p></div><div class="card " style="grid-column:span 2; padding:30px 36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:28px; color:var(--primary); font-weight:700;">getVotesByCandidate()</div><h3 style="font-size:46px; margin-top:12px;">Resultados</h3><p style="font-size:32px; line-height:1.25; color:var(--muted); margin:10px 0 0;">Votos de cada candidato, en tiempo real.</p></div><div class="card " style="grid-column:span 2; padding:30px 36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:28px; color:var(--teal); font-weight:700;">verifyReceipt(hash)</div><h3 style="font-size:46px; margin-top:12px;">Verificar recibo</h3><p style="font-size:32px; line-height:1.25; color:var(--muted); margin:10px 0 0;">Confirma que el voto de un recibo quedó registrado.</p></div><div class="card piel" style="grid-column:span 3; padding:30px 36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:28px; color:var(--primary-dark); font-weight:700;">getRevoteStats()</div><h3 style="font-size:46px; margin-top:12px;">Re-votos</h3><p style="font-size:32px; line-height:1.25; color:var(--ink-soft); margin:10px 0 0;">Muestra cuántos votos se actualizaron.</p></div><div class="card blue" style="grid-column:span 3; padding:30px 36px; display:flex; flex-direction:column; justify-content:center;"><div class="mono" style="font-size:28px; color:#cde6fa; font-weight:700;">getElectionState()</div><h3 style="font-size:46px; margin-top:12px;">Estado de la elección</h3><p style="font-size:32px; line-height:1.25; color:rgba(255,255,255,.92); margin:10px 0 0;">Indica en qué estado está la elección.</p></div></div>
+          <div class="card soft reveal d4" style="padding:18px 30px; display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:22px;"><span style="font-size:26px; font-weight:700; color:var(--primary-dark);">Contrato verificado en VOTAR Explorer - AuditViewContract</span><a class="mono" href="https://explorer11.probit.com.ar/address/0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9?tab=contract" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="font-size:26px; color:var(--primary); font-weight:700; text-decoration:underline;">0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9</a></div>
         </div>
       </section>
 
@@ -3536,10 +3363,12 @@
                 <div style="font-family:'Manrope',sans-serif; font-size:78px; font-weight:800; line-height:1;">240</div>
                 <div style="font-size:27px; font-weight:700; margin-top:10px;">Casos de Prueba Automatizados</div>
               </div>
-              <div class="card navy reveal d4" style="padding:28px 32px; display:flex; flex-direction:column; justify-content:center;">
-                <div class="mono" style="font-size:18px; color:#7cc0ef;">SLITHER</div>
-                <h3 style="font-size:35px; margin-top:8px;">Revisión automática de seguridad</h3>
-                <p style="font-size:24px; opacity:0.88; margin:10px 0 0;">Cada cambio se analiza y se frena si aparece un riesgo medio o mayor.</p>
+              <div class="card navy reveal d4" style="padding:26px 34px; display:flex; flex-direction:row; align-items:center; gap:34px;">
+                <div style="flex:none; background:#ffffff; border-radius:24px; padding:16px 22px; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 28px rgba(0,0,0,.25);"><img src="assets/logos/tech-15-slither.png" alt="Slither" style="height:150px; width:auto; display:block;" /></div>
+                <div>
+                  <h3 style="font-size:36px; margin:0;">Revisión automática de seguridad</h3>
+                  <p style="font-size:26px; opacity:0.9; margin:10px 0 0;">Cada cambio se analiza y se frena si aparece un riesgo medio o mayor.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -3564,7 +3393,7 @@
           <div class="reveal d3 card piel" style="padding:8px 0 0; margin-top:6px; overflow:hidden;">
             <svg viewBox="0 0 1752 520" style="width:100%; height:500px; display:block;" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa del pipeline de despliegue">
               <path class="tm-path" d="M60,300 C180,300 180,205 300,205 C500,205 500,345 700,345 C895,345 895,205 1090,205 C1255,205 1255,345 1420,345 C1555,345 1555,215 1690,215" fill="none" stroke="#2f6f9f" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 24"/>
-              <circle cx="60" cy="300" r="14" fill="#08324f"/><g class="tm-stop"><circle cx="300" cy="205" r="40" fill="#2f6f9f" stroke="#faf2e8" stroke-width="6"/><text x="300" y="218" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">1</text><text x="300" y="107" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Compilación</text><text x="300" y="143" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">Se compilan los contratos.</text></g><g class="tm-stop"><circle cx="700" cy="345" r="40" fill="#1a9e8f" stroke="#faf2e8" stroke-width="6"/><text x="700" y="358" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">2</text><text x="700" y="431" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Despliegue</text><text x="700" y="469" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">Se publican los contratos</text><text x="700" y="501" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">en Sepolia.</text></g><g class="tm-stop"><circle cx="1090" cy="205" r="40" fill="#08324f" stroke="#faf2e8" stroke-width="6"/><text x="1090" y="218" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">3</text><text x="1090" y="75" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Verificación</text><text x="1090" y="111" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">El código queda público y</text><text x="1090" y="143" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">verificado en Etherscan.</text></g><g class="tm-stop"><circle cx="1420" cy="345" r="40" fill="#2f6f9f" stroke="#faf2e8" stroke-width="6"/><text x="1420" y="358" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">4</text><text x="1420" y="431" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Sincronización</text><text x="1420" y="469" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">El backend y el frontend reciben</text><text x="1420" y="501" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">los contratos actualizados.</text></g><g class="tm-x"><circle cx="1690" cy="215" r="46" fill="#1a9e8f" stroke="#faf2e8" stroke-width="6"/><path d="M1666,217 L1683,234 L1716,197" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+              <circle cx="60" cy="300" r="14" fill="#08324f"/><g class="tm-stop"><circle cx="300" cy="205" r="40" fill="#2f6f9f" stroke="#faf2e8" stroke-width="6"/><text x="300" y="218" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">1</text><text x="300" y="107" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Compilación</text><text x="300" y="143" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">Se compilan los contratos.</text></g><g class="tm-stop"><circle cx="700" cy="345" r="40" fill="#1a9e8f" stroke="#faf2e8" stroke-width="6"/><text x="700" y="358" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">2</text><text x="700" y="431" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Despliegue</text><text x="700" y="469" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">Se publican los contratos</text><text x="700" y="501" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">en Sepolia.</text></g><g class="tm-stop"><circle cx="1090" cy="205" r="40" fill="#08324f" stroke="#faf2e8" stroke-width="6"/><text x="1090" y="218" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">3</text><text x="1090" y="75" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Verificación</text><text x="1090" y="111" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">El código queda público y</text><a href="https://explorer11.probit.com.ar/verified-contracts" target="_blank" onclick="event.stopPropagation()" style="cursor:pointer;"><text x="1090" y="143" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle" text-decoration="underline" fill="#1e547d">verificado en VOTAR Explorer.</text></a></g><g class="tm-stop"><circle cx="1420" cy="345" r="40" fill="#2f6f9f" stroke="#faf2e8" stroke-width="6"/><text x="1420" y="358" fill="#fff" font-family="Manrope" font-size="38" font-weight="800" text-anchor="middle">4</text><text x="1420" y="431" fill="#08324f" font-family="Manrope" font-size="40" font-weight="800" text-anchor="middle">Sincronización</text><text x="1420" y="469" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">El backend y el frontend reciben</text><text x="1420" y="501" fill="#3d5a73" font-family="Manrope" font-size="28" font-weight="600" text-anchor="middle">los contratos actualizados.</text></g><g class="tm-x"><circle cx="1690" cy="215" r="46" fill="#1a9e8f" stroke="#faf2e8" stroke-width="6"/><path d="M1666,217 L1683,234 L1716,197" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
             </svg>
           </div>
 
@@ -4157,7 +3986,7 @@
               </div>
               <div class="card soft reveal d5" style="padding:28px 34px;">
                 <h3 style="font-size:39px; color:var(--primary-dark);">Verificación de Bytecode</h3>
-                <p style="font-size:28px; color:var(--muted); margin:8px 0 0;">Verificación abierta en Blockscout propio (<span class="mono" style="font-size:24px;">explorer11.probit.com.ar</span>) y Sepolia Etherscan.</p>
+                <p style="font-size:28px; color:var(--muted); margin:8px 0 0;">Verificación abierta en <a href="https://explorer11.probit.com.ar/verified-contracts" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--primary); font-weight:800; text-decoration:underline;">VOTAR Explorer</a> (<span class="mono" style="font-size:24px;">explorer11.probit.com.ar</span>).</p>
               </div>
             </div>
           </div>
