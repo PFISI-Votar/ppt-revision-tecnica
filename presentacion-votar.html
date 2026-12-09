@@ -1098,6 +1098,14 @@
         -webkit-user-drag: none;
     }
     .lightbox-img.active { display: block; }
+    .lb-legend { position:absolute; top:16px; left:16px; z-index:5; display:flex; flex-direction:column; align-items:flex-start; gap:10px; cursor:default; max-height:calc(100% - 32px); }
+    .lb-legend[hidden], .lb-legend-panel[hidden] { display:none; }
+    .lb-legend-btn { background:#08324f; color:#fff; border:none; border-radius:12px; padding:11px 20px; font:700 19px 'Plus Jakarta Sans', sans-serif; cursor:pointer; box-shadow:0 8px 22px rgba(8,50,79,0.28); display:inline-flex; align-items:center; gap:10px; }
+    .lb-legend-btn:hover { background:#2f6f9f; }
+    .lb-caret { display:inline-block; transition:transform .2s; }
+    .lb-legend-btn[aria-expanded="true"] .lb-caret { transform:rotate(180deg); }
+    .lb-legend-panel { width:470px; max-height:calc(84vh - 96px); overflow:auto; background:#fff; border:1.5px solid var(--border); border-radius:16px; box-shadow:0 18px 44px rgba(8,50,79,0.28); }
+    .lb-legend-panel .tm-legend { height:auto; gap:14px; box-shadow:none; border:none; border-radius:16px; transform:none; }
     .lightbox-bar {
         display: flex;
         align-items: center;
@@ -3440,7 +3448,7 @@
             <span class="divider-pill">Threagile</span>
             <span class="divider-pill">Ley 25.326</span>
             <span class="divider-pill">Boleta Única Digital</span>
-            <span class="divider-pill">VOTAR Explorer</span>
+            <a class="divider-pill" href="https://explorer11.probit.com.ar/" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="text-decoration:underline;">VOTAR Explorer</a>
           </div>
         </div>
       </section>
@@ -3460,12 +3468,12 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-shrink:0;">
             <h2 class="slide-title reveal d1" style="font-size:52px;">Threat Modeling <span style="color:var(--primary);">(Threagile)</span></h2>
-            <button type="button" class="ctrl-btn accent reveal d2" data-zoom-src="assets/diagrams/threat-model-threagile.svg" data-zoom-caption="Diagrama de Flujo de Datos - Threat Modeling (Threagile)" style="padding:10px 22px; font-size:19px; flex-shrink:0;">Ampliar diagrama</button>
+            
           </div>
 
           <div class="reveal d2" style="display:grid; grid-template-columns:1fr 464px; gap:22px; flex:1; min-height:0; align-items:stretch;">
             <div class="card" style="padding:14px; display:flex; align-items:center; justify-content:center; min-height:0; overflow:hidden;">
-              <img src="assets/diagrams/threat-model-threagile.svg" class="zoomable" alt="Diagrama de Flujo de Datos - Threat Modeling (Threagile)" style="width:100%; height:100%; object-fit:contain; display:block;" />
+              <img src="assets/diagrams/threat-model-threagile.svg" class="zoomable" data-zoom-legend="tm" alt="Diagrama de Flujo de Datos - Threat Modeling (Threagile)" style="width:100%; height:100%; object-fit:contain; display:block;" />
             </div>
 
             <div class="card soft tm-legend">
@@ -3579,7 +3587,7 @@
                   <path d="M152 203 V197 A6 6 0 0 1 164 197 V203" stroke="#08324f" stroke-width="3" fill="none"/>
 
                   <text x="208" y="132" fill="#ffffff" font-family="Manrope, sans-serif" font-size="34" font-weight="800">Vault</text>
-                  <text x="208" y="172" fill="#cbd5e1" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="600">Secretos cifrados en disco</text>
+                  <text x="208" y="172" fill="#cbd5e1" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="600">Secretos cifrados</text>
                   <rect x="208" y="198" width="196" height="36" rx="10" fill="rgba(217,130,24,0.22)" stroke="#fbbf24" stroke-width="1.5"/>
                   <text x="306" y="222" fill="#fde68a" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">Sin texto plano</text>
                 </g>
@@ -3756,15 +3764,15 @@
               <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
 
               <div style="display:flex; flex-direction:column; gap:6px;">
-                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">2. Zero PII On-Chain</h4>
-                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Solo hashes y firmas en cadena, verificado por tests.</p>
+                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">2. Billetera efímera + Relayer</h4>
+                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Clave temporal en el navegador y envío sin sesión.</p>
               </div>
 
               <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
 
               <div style="display:flex; flex-direction:column; gap:6px;">
-                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">3. Billetera efímera + Relayer</h4>
-                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Clave temporal en el navegador y envío sin sesión.</p>
+                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">3. Zero PII On-Chain</h4>
+                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Solo hashes y firmas en cadena, verificado por tests.</p>
               </div>
             </div>
           </div>
@@ -4001,7 +4009,7 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
             <div>
-              <h2 class="slide-title reveal d1">Explorador de bloques VOTAR (Blockscout)</h2>
+              <h2 class="slide-title reveal d1"><a href="https://explorer11.probit.com.ar/" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:inherit; text-decoration:underline;">Explorador de bloques VOTAR (Blockscout)</a></h2>
             </div>
             <span class="tag-pill solid reveal d2">Blockscout - Testnet Propia</span>
           </div>
@@ -4044,7 +4052,7 @@
                 <div style="border-radius:12px; overflow:hidden; border:1px solid var(--piel-border); flex:1; min-height:0;">
                   <img src="assets/blockscout/tx.png" class="zoomable" alt="Detalle de transacción real setElectionState en Bloque #173 (Nov 19 2026) en Blockscout" style="width:100%; height:100%; object-fit:cover; object-position:top left;" />
                 </div>
-                <div style="font-size:21px; font-weight:700; color:var(--primary-dark);">Transacción real - <span class="mono" style="font-size:19px;">setElectionState</span> (Success - Bloque #173 - 19/11/2026)</div>
+                <div style="font-size:21px; font-weight:700; color:var(--primary-dark);">Transacción real - <span class="mono" style="font-size:19px;">setElectionState</span> (Success - <a href="https://explorer11.probit.com.ar/block/173" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--primary); text-decoration:underline;">Bloque #173</a> - 19/11/2026)</div>
               </div>
 
               <div class="card blue" style="padding:16px 22px;">
@@ -4600,6 +4608,10 @@
     <div class="lightbox-stage" id="lightboxStage">
       <div class="lightbox-svg-host" id="lightboxSvgHost"></div>
       <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lb-legend" id="lbLegend" hidden>
+        <button type="button" class="lb-legend-btn" id="lbLegendBtn" aria-expanded="false">Referencias <span class="lb-caret">▾</span></button>
+        <div class="lb-legend-panel" id="lbLegendPanel" hidden></div>
+      </div>
     </div>
     <div class="lightbox-bar">
       <div class="lightbox-caption" id="lightboxCaption"></div>
@@ -4973,6 +4985,18 @@
         this.drag = null;
         this.suppressNextClick = false;
 
+        this.legend = document.getElementById('lbLegend');
+        this.legendBtn = document.getElementById('lbLegendBtn');
+        this.legendPanel = document.getElementById('lbLegendPanel');
+        this.legendBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = this.legendPanel.hidden;
+          this.legendPanel.hidden = !open;
+          this.legendBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        ['wheel', 'mousedown', 'dblclick', 'click', 'touchstart'].forEach((ev) => {
+          this.legend.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+        });
         this.closeBtn.addEventListener('click', () => this.close());
         this.zoomInBtn.addEventListener('click', () => this.zoomByFactor(1.5));
         this.zoomOutBtn.addEventListener('click', () => this.zoomByFactor(1 / 1.5));
@@ -5237,15 +5261,37 @@
         return this.modal.classList.contains('open');
       }
 
+      hideLegend() {
+        if (!this.legend) return;
+        this.legend.hidden = true;
+        this.legendPanel.hidden = true;
+        this.legendPanel.innerHTML = '';
+        this.legendBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      setLegend(target) {
+        if (!target || !target.dataset || !target.dataset.zoomLegend) return;
+        const slide = target.closest('.slide');
+        const src = slide && slide.querySelector('.tm-legend');
+        if (!src) return;
+        this.legendPanel.innerHTML = '';
+        this.legendPanel.appendChild(src.cloneNode(true));
+        this.legendPanel.hidden = true;
+        this.legendBtn.setAttribute('aria-expanded', 'false');
+        this.legend.hidden = false;
+      }
+
       openFrom(target) {
         const src = target.dataset.zoomSrc || target.getAttribute('src');
         if (!src) return;
         const cap = target.dataset.zoomCaption || target.getAttribute('alt') || '';
         this.open(src, cap);
+        this.setLegend(target);
       }
 
       async open(src, captionText) {
         const token = ++this.openToken;
+        this.hideLegend();
         this.mode = null;
         this.svgState = null;
         this.imgState = null;
@@ -5316,6 +5362,7 @@
 
       close() {
         this.openToken++;
+        this.hideLegend();
         this.modal.classList.remove('open');
         this.drag = null;
         this.mode = null;
