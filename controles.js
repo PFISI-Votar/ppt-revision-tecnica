@@ -16,6 +16,7 @@
 
    IMPORTANTE: este archivo tiene que estar en la misma carpeta que
    presentacion-votar.html (se carga con <script src="controles.js">).
+   Las notas del expositor (tecla N) viven en notas.js, en la misma carpeta.
 
    ---------------------------------------------------------------------
    CÓMO SE ESCRIBEN LOS CONTROLES
@@ -89,8 +90,13 @@ window.CONTROLES = {
       teclas: ['g', 'G']
     },
 
+    notas: {
+      descripcion: 'Abre o cierra las notas del expositor de la diapositiva actual (el guión). Es un panel que ocupa el 50% de la pantalla y se arrastra con el mouse desde su barra superior. El texto está en notas.js.',
+      teclas: ['n', 'N']
+    },
+
     escape: {
-      descripcion: 'Cierra lo que esté abierto, en este orden: imagen ampliada, mapa de diapositivas; si no hay nada abierto, sale de pantalla completa.',
+      descripcion: 'Cierra lo que esté abierto, en este orden: imagen ampliada, mapa de diapositivas, notas; si no hay nada abierto, sale de pantalla completa.',
       teclas: ['Escape'],
       mouse: ['adelante']         /* Mouse 5 */
     }

@@ -1098,6 +1098,37 @@
         -webkit-user-drag: none;
     }
     .lightbox-img.active { display: block; }
+    .lb-legend { position:absolute; top:16px; left:16px; z-index:5; display:flex; flex-direction:column; align-items:flex-start; gap:10px; cursor:default; max-height:calc(100% - 32px); }
+    .lb-legend[hidden], .lb-legend-panel[hidden] { display:none; }
+    .lb-legend-btn { background:#08324f; color:#fff; border:none; border-radius:12px; padding:11px 20px; font:700 19px 'Plus Jakarta Sans', sans-serif; cursor:pointer; box-shadow:0 8px 22px rgba(8,50,79,0.28); display:inline-flex; align-items:center; gap:10px; }
+    .lb-legend-btn:hover { background:#2f6f9f; }
+    .lb-caret { display:inline-block; transition:transform .2s; }
+    .lb-legend-btn[aria-expanded="true"] .lb-caret { transform:rotate(180deg); }
+    .lb-legend-panel { width:470px; max-height:calc(84vh - 96px); overflow:auto; background:#fff; border:1.5px solid var(--border); border-radius:16px; box-shadow:0 18px 44px rgba(8,50,79,0.28); }
+    .lb-legend-panel .tm-legend { height:auto; gap:14px; box-shadow:none; border:none; border-radius:16px; transform:none; }
+    /* ===== NOTAS DEL EXPOSITOR (tecla N) ===== */
+    .notas-panel {
+      position: fixed; z-index: 7000; display: none; flex-direction: column;
+      width: 50vw; height: 50vh; min-width: 320px; min-height: 200px;
+      background: #ffffff; border: 1.5px solid #2f6f9f; border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(8, 24, 38, 0.45); overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif; color: #1f2a37;
+    }
+    .notas-panel.open { display: flex; }
+    .notas-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: #08324f; color: #ffffff; cursor: grab;
+      user-select: none; -webkit-user-select: none; touch-action: none; flex: none;
+    }
+    .notas-panel.dragging .notas-head { cursor: grabbing; }
+    .notas-head-title { font-weight: 800; font-size: max(15px, 1vw); }
+    .notas-head-hint { font-size: max(12px, 0.7vw); color: #9ed4ff; font-weight: 600; }
+    .notas-close { background: transparent; border: none; color: #ffffff; font-size: max(20px, 1.4vw); line-height: 1; cursor: pointer; padding: 2px 8px; border-radius: 8px; }
+    .notas-close:hover { background: rgba(255,255,255,0.18); }
+    .notas-body { flex: 1; overflow-y: auto; padding: 14px 20px 20px; }
+    .notas-slide-title { font-weight: 800; color: #08324f; font-size: max(16px, 1.05vw); margin: 0 0 10px; }
+    .notas-text { white-space: pre-wrap; font-size: max(15px, 1.05vw); line-height: 1.5; margin: 0; }
+    .notas-empty { color: #64748b; font-style: italic; }
     .lightbox-bar {
         display: flex;
         align-items: center;
@@ -3440,7 +3471,7 @@
             <span class="divider-pill">Threagile</span>
             <span class="divider-pill">Ley 25.326</span>
             <span class="divider-pill">Boleta Única Digital</span>
-            <span class="divider-pill">VOTAR Explorer</span>
+            <a class="divider-pill" href="https://explorer11.probit.com.ar/" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="text-decoration:underline;">VOTAR Explorer</a>
           </div>
         </div>
       </section>
@@ -3460,12 +3491,12 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-shrink:0;">
             <h2 class="slide-title reveal d1" style="font-size:52px;">Threat Modeling <span style="color:var(--primary);">(Threagile)</span></h2>
-            <button type="button" class="ctrl-btn accent reveal d2" data-zoom-src="assets/diagrams/threat-model-threagile.svg" data-zoom-caption="Diagrama de Flujo de Datos - Threat Modeling (Threagile)" style="padding:10px 22px; font-size:19px; flex-shrink:0;">Ampliar diagrama</button>
+            
           </div>
 
           <div class="reveal d2" style="display:grid; grid-template-columns:1fr 464px; gap:22px; flex:1; min-height:0; align-items:stretch;">
             <div class="card" style="padding:14px; display:flex; align-items:center; justify-content:center; min-height:0; overflow:hidden;">
-              <img src="assets/diagrams/threat-model-threagile.svg" class="zoomable" alt="Diagrama de Flujo de Datos - Threat Modeling (Threagile)" style="width:100%; height:100%; object-fit:contain; display:block;" />
+              <img src="assets/diagrams/threat-model-threagile.svg" class="zoomable" data-zoom-legend="tm" alt="Diagrama de Flujo de Datos - Threat Modeling (Threagile)" style="width:100%; height:100%; object-fit:contain; display:block;" />
             </div>
 
             <div class="card soft tm-legend">
@@ -3579,7 +3610,7 @@
                   <path d="M152 203 V197 A6 6 0 0 1 164 197 V203" stroke="#08324f" stroke-width="3" fill="none"/>
 
                   <text x="208" y="132" fill="#ffffff" font-family="Manrope, sans-serif" font-size="34" font-weight="800">Vault</text>
-                  <text x="208" y="172" fill="#cbd5e1" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="600">Secretos cifrados en disco</text>
+                  <text x="208" y="172" fill="#cbd5e1" font-family="'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="600">Secretos cifrados</text>
                   <rect x="208" y="198" width="196" height="36" rx="10" fill="rgba(217,130,24,0.22)" stroke="#fbbf24" stroke-width="1.5"/>
                   <text x="306" y="222" fill="#fde68a" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" text-anchor="middle">Sin texto plano</text>
                 </g>
@@ -3756,15 +3787,15 @@
               <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
 
               <div style="display:flex; flex-direction:column; gap:6px;">
-                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">2. Zero PII On-Chain</h4>
-                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Solo hashes y firmas en cadena, verificado por tests.</p>
+                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">2. Billetera efímera + Relayer</h4>
+                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Clave temporal en el navegador y envío sin sesión.</p>
               </div>
 
               <div style="height:1px; background:rgba(255,255,255,0.12);"></div>
 
               <div style="display:flex; flex-direction:column; gap:6px;">
-                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">3. Billetera efímera + Relayer</h4>
-                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Clave temporal en el navegador y envío sin sesión.</p>
+                <h4 style="margin:0; font-size:31px; color:#7dd3fc; font-family:'Manrope',sans-serif;">3. Zero PII On-Chain</h4>
+                <p style="margin:0; font-size:25px; line-height:1.32; color:#e2eef8;">Solo hashes y firmas en cadena, verificado por tests.</p>
               </div>
             </div>
           </div>
@@ -4001,7 +4032,7 @@
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
             <div>
-              <h2 class="slide-title reveal d1">Explorador de bloques VOTAR (Blockscout)</h2>
+              <h2 class="slide-title reveal d1"><a href="https://explorer11.probit.com.ar/" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:inherit; text-decoration:underline;">Explorador de bloques VOTAR (Blockscout)</a></h2>
             </div>
             <span class="tag-pill solid reveal d2">Blockscout - Testnet Propia</span>
           </div>
@@ -4044,7 +4075,7 @@
                 <div style="border-radius:12px; overflow:hidden; border:1px solid var(--piel-border); flex:1; min-height:0;">
                   <img src="assets/blockscout/tx.png" class="zoomable" alt="Detalle de transacción real setElectionState en Bloque #173 (Nov 19 2026) en Blockscout" style="width:100%; height:100%; object-fit:cover; object-position:top left;" />
                 </div>
-                <div style="font-size:21px; font-weight:700; color:var(--primary-dark);">Transacción real - <span class="mono" style="font-size:19px;">setElectionState</span> (Success - Bloque #173 - 19/11/2026)</div>
+                <div style="font-size:21px; font-weight:700; color:var(--primary-dark);">Transacción real - <span class="mono" style="font-size:19px;">setElectionState</span> (Success - <a href="https://explorer11.probit.com.ar/block/173" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--primary); text-decoration:underline;">Bloque #173</a> - 19/11/2026)</div>
               </div>
 
               <div class="card blue" style="padding:16px 22px;">
@@ -4084,13 +4115,7 @@
             <p class="divider-sub reveal d2">Síntesis del Tomo I: enfoque híbrido PMBOK + Scrum, evolución y métricas oficiales</p>
           </div>
 
-          <div class="divider-pills reveal d3">
-            <span class="divider-pill">PMBOK + Scrum</span>
-            <span class="divider-pill">3 Releases</span>
-            <span class="divider-pill">Velocity &amp; Risk Burndown</span>
-            <span class="divider-pill">Exposición de Póster</span>
-            <span class="divider-pill">Piloto CEUTI</span>
-          </div>
+          <div class="divider-pills reveal d3"><span class="divider-pill">PMBOK + Scrum</span><span class="divider-pill">3 Releases</span><span class="divider-pill">Métricas</span><span class="divider-pill">Demos realizadas</span></div>
         </div>
       </section>
 
@@ -4109,44 +4134,7 @@
 
           <h2 class="slide-title reveal d1">Ciclo de vida híbrido: PMBOK + Scrum</h2>
 
-          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; align-items:stretch; margin-top:8px; flex:1;">
-            <div class="card piel" style="padding:40px 36px; display:flex; flex-direction:column; justify-content:flex-start; gap:30px;">
-              <div style="width:128px; height:128px; border-radius:26px; background:#ffffff; border:1.5px solid var(--piel-border); display:flex; align-items:center; justify-content:center; padding:12px; box-shadow:0 12px 24px rgba(8,50,79,0.08); flex:none;">
-                <img src="assets/pmbok-componente.png" alt="Componente predictivo PMBOK" style="width:100%; height:100%; object-fit:contain;" />
-              </div>
-              <div>
-                <h3 style="font-size:52px; line-height:1.1; color:var(--primary-dark);">Componente predictivo</h3>
-                <p style="font-size:38px; line-height:1.3; color:var(--ink-soft); margin:12px 0 0;">Project Charter, Alcance, Cronograma, Riesgos, Interesados y Matriz RASCI.</p>
-              </div>
-              <span class="tag-pill solid" style="width:fit-content; margin-top:auto; font-size:26px; padding:12px 24px;">Gobernanza PMBOK</span>
-            </div>
-
-            <div class="card blue" style="padding:40px 36px; display:flex; flex-direction:column; justify-content:flex-start; gap:30px;">
-              <div style="width:224px; height:128px; border-radius:26px; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:14px 18px; box-shadow:0 12px 26px rgba(8,50,79,0.20); flex:none;">
-                <img src="assets/scrum-loop.png" alt="Ciclo Scrum en 9 Sprints" style="width:100%; height:100%; object-fit:contain;" />
-              </div>
-              <div>
-                <h3 style="font-size:52px; line-height:1.1;">Scrum en 9 Sprints</h3>
-                <p style="font-size:38px; line-height:1.3; opacity:0.92; margin:12px 0 0;">Planning, Daily, Sprint Review, Retrospective y Definition of Done estricta.</p>
-              </div>
-              <span class="tag-pill piel" style="width:fit-content; margin-top:auto; font-size:26px; padding:12px 24px;">Abril - Noviembre 2026</span>
-            </div>
-
-            <div class="card" style="padding:40px 36px; display:flex; flex-direction:column; justify-content:flex-start; gap:30px;">
-              <div style="width:128px; height:128px; border-radius:26px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 24px rgba(38,132,255,0.24); flex:none;">
-                <img src="assets/jira-logo.png" alt="Jira" style="width:100%; height:100%; object-fit:contain;" />
-              </div>
-              <div>
-                <h3 style="font-size:52px; line-height:1.1; color:var(--primary-dark);">Trazabilidad en Jira</h3>
-                <p style="font-size:38px; line-height:1.3; color:var(--muted); margin:12px 0 0;">Historias con Story Points, flujo hacia Testnet, rama por feature y PR revisado.</p>
-              </div>
-              <span class="tag-pill" style="width:fit-content; margin-top:auto; font-size:26px; padding:12px 24px;">Workflow Automatizado</span>
-            </div>
-          </div>
-          <div class="card soft reveal d4" style="padding:26px 36px; display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:50px;">
-            <span class="tag-pill solid" style="font-size:26px; padding:12px 24px; white-space:nowrap; flex:none;">Complementarios</span>
-            <span style="font-size:38px; font-weight:700; color:var(--primary-dark);">EDT - Gantt - Comunicación - Velocity - Burndown</span>
-          </div>
+          <div class="reveal d3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; align-items:stretch; margin-top:8px; flex:1; margin-bottom:70px;"><div class="card piel" style="padding:40px 36px; display:flex; flex-direction:column; gap:10px;"><div style="width:128px; height:128px; border-radius:26px; background:#ffffff; border:1.5px solid var(--piel-border); display:flex; align-items:center; justify-content:center; padding:12px; box-shadow:0 12px 24px rgba(8,50,79,0.08); flex:none;"><img src="assets/pmbok-componente.png" alt="Componente predictivo PMBOK" style="width:100%; height:100%; object-fit:contain;" /></div><h3 style="font-size:52px; line-height:1.1; color:var(--primary-dark); margin-top:20px; min-height:114px;">Componente predictivo</h3><ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:24px;"><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:var(--primary); flex:none;"></span>PMBOK</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:var(--primary); flex:none;"></span>Project Charter</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:var(--primary); flex:none;"></span>Cronograma</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:var(--primary); flex:none;"></span>Gestión de interesados</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:var(--primary); flex:none;"></span>Gestión de riesgos</li></ul></div><div class="card blue" style="padding:40px 36px; display:flex; flex-direction:column; gap:10px;"><div style="width:224px; height:128px; border-radius:26px; background:#ffffff; display:flex; align-items:center; justify-content:center; padding:14px 18px; box-shadow:0 12px 26px rgba(8,50,79,0.20); flex:none;"><img src="assets/scrum-loop.png" alt="Ciclo Scrum en 9 Sprints" style="width:100%; height:100%; object-fit:contain;" /></div><h3 style="font-size:52px; line-height:1.1; margin-top:20px; min-height:114px;">Scrum en 9 Sprints</h3><ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:24px;"><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:#ffffff;"><span style="width:16px; height:16px; border-radius:50%; background:#faf2e8; flex:none;"></span>Sprint planning</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:#ffffff;"><span style="width:16px; height:16px; border-radius:50%; background:#faf2e8; flex:none;"></span>Dailys</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:#ffffff;"><span style="width:16px; height:16px; border-radius:50%; background:#faf2e8; flex:none;"></span>Sprint reviews</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:#ffffff;"><span style="width:16px; height:16px; border-radius:50%; background:#faf2e8; flex:none;"></span>Sprint retrospectives</li></ul></div><div class="card" style="padding:40px 36px; display:flex; flex-direction:column; gap:10px;"><div style="display:flex; gap:20px; flex:none;"><div style="width:128px; height:128px; border-radius:26px; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 24px rgba(38,132,255,0.24);"><img src="assets/jira-logo.png" alt="Jira" style="width:100%; height:100%; object-fit:contain;" /></div><div style="width:128px; height:128px; border-radius:26px; background:#fff; border:2px solid #f05032; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 24px rgba(240,80,50,0.20);"><svg viewBox="0 0 24 24" style="width:78px; height:78px;" fill="none" stroke="#f05032" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="8" r="2.4"/><path d="M6 7.4 V16.6 M18 10.4 C18 14 13 13 7.8 17.4"/></svg></div></div><h3 style="font-size:52px; line-height:1.1; color:var(--primary-dark); margin-top:20px; min-height:114px;">Jira + Git-flow</h3><ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:24px;"><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:#2684ff; flex:none;"></span>Historias de Usuario</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:#2684ff; flex:none;"></span>Métricas</li></ul><ul style="list-style:none; margin:20px 0 0; padding:0; display:flex; flex-direction:column; gap:24px;"><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:#f05032; flex:none;"></span>Ramas</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:#f05032; flex:none;"></span>PRs</li><li style="display:flex; align-items:center; gap:18px; font-size:38px; line-height:1.2; font-weight:600; color:var(--ink-soft);"><span style="width:16px; height:16px; border-radius:50%; background:#f05032; flex:none;"></span>Reviewers</li></ul></div></div>
         </div>
       </section>
 
@@ -4553,9 +4541,9 @@
               <h2 class="divider-title reveal d1">Demo en vivo<br/>del sistema</h2>
               <p class="divider-sub reveal d2">Recorrido extremo a extremo desde el acceso del elector hasta la auditoría on-chain</p>
               <div class="divider-pills reveal d3" style="margin-top:34px;">
-                <span class="divider-pill">demo.votar.net.ar</span>
+                <a class="divider-pill" href="https://votar.net.ar" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="text-decoration:underline;">votar.net.ar</a>
                 <span class="divider-pill">Boleta Única Digital</span>
-                <span class="divider-pill">Verificador E2E</span>
+                <a class="divider-pill" href="https://explorer11.probit.com.ar/" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="text-decoration:underline;">Verificador E2E</a>
               </div>
             </div>
 
@@ -4643,6 +4631,10 @@
     <div class="lightbox-stage" id="lightboxStage">
       <div class="lightbox-svg-host" id="lightboxSvgHost"></div>
       <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lb-legend" id="lbLegend" hidden>
+        <button type="button" class="lb-legend-btn" id="lbLegendBtn" aria-expanded="false">Referencias <span class="lb-caret">▾</span></button>
+        <div class="lb-legend-panel" id="lbLegendPanel" hidden></div>
+      </div>
     </div>
     <div class="lightbox-bar">
       <div class="lightbox-caption" id="lightboxCaption"></div>
@@ -4656,8 +4648,19 @@
     </div>
   </div>
 
+  <!-- Notas del expositor: se abren con la tecla N (ver controles.js). Contenido en notas.js -->
+  <div class="notas-panel" id="notasPanelEl" role="dialog" aria-label="Notas del expositor">
+    <div class="notas-head" id="notasHead">
+      <span class="notas-head-title" id="notasHeadTitle">Notas</span>
+      <span class="notas-head-hint">arrastrar para mover</span>
+      <button type="button" class="notas-close" id="notasClose" title="Cerrar notas">×</button>
+    </div>
+    <div class="notas-body" id="notasBody"></div>
+  </div>
+
   <!-- Controles de la presentación (teclas, mouse, rueda, swipe): editar controles.js -->
   <script src="controles.js"></script>
+  <script src="notas.js"></script>
   <script>
     /* =========================================================
        0. HELPERS DE CONTROLES (la configuración vive en controles.js)
@@ -4673,7 +4676,7 @@
     const botonCanonico = (b) => ALIAS_BOTON[String(b).toLowerCase()] || null;
     const nombreBoton = (code) => BOTONES_MOUSE[code] || null;
     const incluyeBoton = (lista, nombre) => (lista || []).some((b) => botonCanonico(b) === nombre);
-    const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .grid-modal, .lightbox-modal';
+    const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .grid-modal, .lightbox-modal, .notas-panel';
     if (!window.CONTROLES) {
       console.error('[VOTAR] No se encontró controles.js: debe estar en la misma carpeta que presentacion-votar.html. La presentación quedará sin controles.');
       window.CONTROLES = { acciones: {} };
@@ -4790,9 +4793,13 @@
         if (this.debug) console.log('[VOTAR controles] acción:', name, '| origen:', source);
 
         switch (name) {
+          case 'notas':
+            if (window.notasPanel) window.notasPanel.toggle();
+            return;
           case 'escape':
             if (lightbox) window.diagramLightbox.close();
             else if (grid) this.toggleGrid(false);
+            else if (window.notasPanel && window.notasPanel.isOpen()) window.notasPanel.close();
             else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
             return;
           case 'pantallaCompleta':
@@ -4858,6 +4865,7 @@
         /* ---- Rueda del mouse (fuera de modales; dentro del lightbox la usa el zoom) ---- */
         window.addEventListener('wheel', (e) => {
           if (this.isGridOpen() || this.isLightboxOpen() || this.wheelLock) return;
+          if (e.target.closest && e.target.closest('.notas-panel')) return;
           if (Math.abs(e.deltaY) < (ruedaCfg.umbral ?? 25)) return;
           const direccion = e.deltaY > 0 ? 'abajo' : 'arriba';
           const name = this.findAction((acc) => acc.rueda === direccion);
@@ -4990,6 +4998,7 @@
         if (window.animeManager) {
           window.animeManager.setActiveSlide(this.slides[this.currentSlide]);
         }
+        if (window.notasPanel && window.notasPanel.isOpen()) window.notasPanel.render(this.currentSlide);
       }
     }
 
@@ -5016,6 +5025,18 @@
         this.drag = null;
         this.suppressNextClick = false;
 
+        this.legend = document.getElementById('lbLegend');
+        this.legendBtn = document.getElementById('lbLegendBtn');
+        this.legendPanel = document.getElementById('lbLegendPanel');
+        this.legendBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = this.legendPanel.hidden;
+          this.legendPanel.hidden = !open;
+          this.legendBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        ['wheel', 'mousedown', 'dblclick', 'click', 'touchstart'].forEach((ev) => {
+          this.legend.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
+        });
         this.closeBtn.addEventListener('click', () => this.close());
         this.zoomInBtn.addEventListener('click', () => this.zoomByFactor(1.5));
         this.zoomOutBtn.addEventListener('click', () => this.zoomByFactor(1 / 1.5));
@@ -5280,15 +5301,37 @@
         return this.modal.classList.contains('open');
       }
 
+      hideLegend() {
+        if (!this.legend) return;
+        this.legend.hidden = true;
+        this.legendPanel.hidden = true;
+        this.legendPanel.innerHTML = '';
+        this.legendBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      setLegend(target) {
+        if (!target || !target.dataset || !target.dataset.zoomLegend) return;
+        const slide = target.closest('.slide');
+        const src = slide && slide.querySelector('.tm-legend');
+        if (!src) return;
+        this.legendPanel.innerHTML = '';
+        this.legendPanel.appendChild(src.cloneNode(true));
+        this.legendPanel.hidden = true;
+        this.legendBtn.setAttribute('aria-expanded', 'false');
+        this.legend.hidden = false;
+      }
+
       openFrom(target) {
         const src = target.dataset.zoomSrc || target.getAttribute('src');
         if (!src) return;
         const cap = target.dataset.zoomCaption || target.getAttribute('alt') || '';
         this.open(src, cap);
+        this.setLegend(target);
       }
 
       async open(src, captionText) {
         const token = ++this.openToken;
+        this.hideLegend();
         this.mode = null;
         this.svgState = null;
         this.imgState = null;
@@ -5359,6 +5402,7 @@
 
       close() {
         this.openToken++;
+        this.hideLegend();
         this.modal.classList.remove('open');
         this.drag = null;
         this.mode = null;
@@ -5869,9 +5913,125 @@
     /* =========================================================
        4. BOOTSTRAP APPLICATION
        ========================================================= */
+    /* =========================================================
+       NOTAS DEL EXPOSITOR (tecla N, panel arrastrable)
+       ========================================================= */
+    class NotasPanel {
+      constructor() {
+        this.panel = document.getElementById('notasPanelEl');
+        this.head = document.getElementById('notasHead');
+        this.title = document.getElementById('notasHeadTitle');
+        this.body = document.getElementById('notasBody');
+        this.closeBtn = document.getElementById('notasClose');
+        this.drag = null;
+        this.pos = null;
+        try { this.pos = JSON.parse(localStorage.getItem('votarNotasPos') || 'null'); } catch (_) {}
+        this.closeBtn.addEventListener('click', (e) => { e.stopPropagation(); this.close(); });
+        this.head.addEventListener('pointerdown', (e) => this.startDrag(e));
+        this.head.addEventListener('pointermove', (e) => this.moveDrag(e));
+        this.head.addEventListener('pointerup', (e) => this.endDrag(e));
+        this.head.addEventListener('pointercancel', (e) => this.endDrag(e));
+        window.addEventListener('resize', () => { if (this.isOpen()) this.place(); });
+        /* Rueda sobre el panel: solo desplaza las notas, no cambia de diapositiva. */
+        this.panel.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      }
+
+      isOpen() { return this.panel.classList.contains('open'); }
+
+      clamp(x, y) {
+        const w = this.panel.offsetWidth, h = this.panel.offsetHeight;
+        return {
+          x: Math.min(Math.max(0, x), Math.max(0, window.innerWidth - w)),
+          y: Math.min(Math.max(0, y), Math.max(0, window.innerHeight - h))
+        };
+      }
+
+      place() {
+        let p = this.pos;
+        if (!p) {
+          /* Posición inicial: mitad derecha de la pantalla, centrada en vertical. */
+          p = { x: window.innerWidth - this.panel.offsetWidth - 16, y: (window.innerHeight - this.panel.offsetHeight) / 2 };
+        }
+        p = this.clamp(p.x, p.y);
+        this.panel.style.left = p.x + 'px';
+        this.panel.style.top = p.y + 'px';
+      }
+
+      startDrag(e) {
+        if (e.button !== 0 || e.target.closest('.notas-close')) return;
+        const r = this.panel.getBoundingClientRect();
+        this.drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false };
+        this.panel.classList.add('dragging');
+        try { this.head.setPointerCapture(e.pointerId); } catch (_) {}
+        e.preventDefault();
+      }
+
+      moveDrag(e) {
+        if (!this.drag) return;
+        this.drag.moved = true;
+        const p = this.clamp(e.clientX - this.drag.dx, e.clientY - this.drag.dy);
+        this.pos = p;
+        this.panel.style.left = p.x + 'px';
+        this.panel.style.top = p.y + 'px';
+      }
+
+      endDrag(e) {
+        if (!this.drag) return;
+        const moved = this.drag.moved;
+        this.drag = null;
+        this.panel.classList.remove('dragging');
+        try { this.head.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (moved) {
+          try { localStorage.setItem('votarNotasPos', JSON.stringify(this.pos)); } catch (_) {}
+          /* Evita que el "click" que sigue a un arrastre cambie de diapositiva. */
+          const swallow = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+          window.addEventListener('click', swallow, true);
+          setTimeout(() => window.removeEventListener('click', swallow, true), 0);
+        }
+      }
+
+      render(index) {
+        const n = index + 1;
+        const total = window.presentation ? window.presentation.slides.length : '';
+        this.title.textContent = `Notas - Diapositiva ${n}${total ? ' / ' + total : ''}`;
+        this.body.innerHTML = '';
+        const notas = window.NOTAS;
+        if (!notas) {
+          const p = document.createElement('p');
+          p.className = 'notas-text notas-empty';
+          p.textContent = 'No se encontró notas.js (tiene que estar junto a presentacion-votar.html).';
+          this.body.appendChild(p);
+          return;
+        }
+        const nota = notas[n];
+        if (nota && nota.titulo) {
+          const t = document.createElement('h3');
+          t.className = 'notas-slide-title';
+          t.textContent = nota.titulo;
+          this.body.appendChild(t);
+        }
+        const p = document.createElement('p');
+        p.className = 'notas-text' + (nota && nota.texto ? '' : ' notas-empty');
+        p.textContent = nota && nota.texto ? nota.texto : 'Sin notas para esta diapositiva.';
+        this.body.appendChild(p);
+        this.body.scrollTop = 0;
+      }
+
+      open() {
+        this.panel.classList.add('open');
+        this.render(window.presentation ? window.presentation.currentSlide : 0);
+        this.place();
+      }
+
+      close() { this.panel.classList.remove('open'); this.drag = null; }
+
+      toggle() { if (this.isOpen()) this.close(); else this.open(); }
+    }
+
     window.diagramLightbox = new DiagramLightbox();
     window.animeManager = new AnimeSceneManager();
     window.presentation = new SlidePresentation();
+    window.notasPanel = new NotasPanel();
     window.liveReload = new LiveReloadWatcher();
   </script>
   <script>
