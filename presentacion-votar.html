@@ -1106,6 +1106,29 @@
     .lb-legend-btn[aria-expanded="true"] .lb-caret { transform:rotate(180deg); }
     .lb-legend-panel { width:470px; max-height:calc(84vh - 96px); overflow:auto; background:#fff; border:1.5px solid var(--border); border-radius:16px; box-shadow:0 18px 44px rgba(8,50,79,0.28); }
     .lb-legend-panel .tm-legend { height:auto; gap:14px; box-shadow:none; border:none; border-radius:16px; transform:none; }
+    /* ===== NOTAS DEL EXPOSITOR (tecla N) ===== */
+    .notas-panel {
+      position: fixed; z-index: 7000; display: none; flex-direction: column;
+      width: 50vw; height: 50vh; min-width: 320px; min-height: 200px;
+      background: #ffffff; border: 1.5px solid #2f6f9f; border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(8, 24, 38, 0.45); overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif; color: #1f2a37;
+    }
+    .notas-panel.open { display: flex; }
+    .notas-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: #08324f; color: #ffffff; cursor: grab;
+      user-select: none; -webkit-user-select: none; touch-action: none; flex: none;
+    }
+    .notas-panel.dragging .notas-head { cursor: grabbing; }
+    .notas-head-title { font-weight: 800; font-size: max(15px, 1vw); }
+    .notas-head-hint { font-size: max(12px, 0.7vw); color: #9ed4ff; font-weight: 600; }
+    .notas-close { background: transparent; border: none; color: #ffffff; font-size: max(20px, 1.4vw); line-height: 1; cursor: pointer; padding: 2px 8px; border-radius: 8px; }
+    .notas-close:hover { background: rgba(255,255,255,0.18); }
+    .notas-body { flex: 1; overflow-y: auto; padding: 14px 20px 20px; }
+    .notas-slide-title { font-weight: 800; color: #08324f; font-size: max(16px, 1.05vw); margin: 0 0 10px; }
+    .notas-text { white-space: pre-wrap; font-size: max(15px, 1.05vw); line-height: 1.5; margin: 0; }
+    .notas-empty { color: #64748b; font-style: italic; }
     .lightbox-bar {
         display: flex;
         align-items: center;
@@ -4625,8 +4648,19 @@
     </div>
   </div>
 
+  <!-- Notas del expositor: se abren con la tecla N (ver controles.js). Contenido en notas.js -->
+  <div class="notas-panel" id="notasPanelEl" role="dialog" aria-label="Notas del expositor">
+    <div class="notas-head" id="notasHead">
+      <span class="notas-head-title" id="notasHeadTitle">Notas</span>
+      <span class="notas-head-hint">arrastrar para mover</span>
+      <button type="button" class="notas-close" id="notasClose" title="Cerrar notas">×</button>
+    </div>
+    <div class="notas-body" id="notasBody"></div>
+  </div>
+
   <!-- Controles de la presentación (teclas, mouse, rueda, swipe): editar controles.js -->
   <script src="controles.js"></script>
+  <script src="notas.js"></script>
   <script>
     /* =========================================================
        0. HELPERS DE CONTROLES (la configuración vive en controles.js)
@@ -4642,7 +4676,7 @@
     const botonCanonico = (b) => ALIAS_BOTON[String(b).toLowerCase()] || null;
     const nombreBoton = (code) => BOTONES_MOUSE[code] || null;
     const incluyeBoton = (lista, nombre) => (lista || []).some((b) => botonCanonico(b) === nombre);
-    const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .grid-modal, .lightbox-modal';
+    const NO_NAV_SELECTOR = 'button, a, input, textarea, select, label, .zoomable, [data-zoom-src], .grid-modal, .lightbox-modal, .notas-panel';
     if (!window.CONTROLES) {
       console.error('[VOTAR] No se encontró controles.js: debe estar en la misma carpeta que presentacion-votar.html. La presentación quedará sin controles.');
       window.CONTROLES = { acciones: {} };
@@ -4759,9 +4793,13 @@
         if (this.debug) console.log('[VOTAR controles] acción:', name, '| origen:', source);
 
         switch (name) {
+          case 'notas':
+            if (window.notasPanel) window.notasPanel.toggle();
+            return;
           case 'escape':
             if (lightbox) window.diagramLightbox.close();
             else if (grid) this.toggleGrid(false);
+            else if (window.notasPanel && window.notasPanel.isOpen()) window.notasPanel.close();
             else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
             return;
           case 'pantallaCompleta':
@@ -4827,6 +4865,7 @@
         /* ---- Rueda del mouse (fuera de modales; dentro del lightbox la usa el zoom) ---- */
         window.addEventListener('wheel', (e) => {
           if (this.isGridOpen() || this.isLightboxOpen() || this.wheelLock) return;
+          if (e.target.closest && e.target.closest('.notas-panel')) return;
           if (Math.abs(e.deltaY) < (ruedaCfg.umbral ?? 25)) return;
           const direccion = e.deltaY > 0 ? 'abajo' : 'arriba';
           const name = this.findAction((acc) => acc.rueda === direccion);
@@ -4959,6 +4998,7 @@
         if (window.animeManager) {
           window.animeManager.setActiveSlide(this.slides[this.currentSlide]);
         }
+        if (window.notasPanel && window.notasPanel.isOpen()) window.notasPanel.render(this.currentSlide);
       }
     }
 
@@ -5873,9 +5913,125 @@
     /* =========================================================
        4. BOOTSTRAP APPLICATION
        ========================================================= */
+    /* =========================================================
+       NOTAS DEL EXPOSITOR (tecla N, panel arrastrable)
+       ========================================================= */
+    class NotasPanel {
+      constructor() {
+        this.panel = document.getElementById('notasPanelEl');
+        this.head = document.getElementById('notasHead');
+        this.title = document.getElementById('notasHeadTitle');
+        this.body = document.getElementById('notasBody');
+        this.closeBtn = document.getElementById('notasClose');
+        this.drag = null;
+        this.pos = null;
+        try { this.pos = JSON.parse(localStorage.getItem('votarNotasPos') || 'null'); } catch (_) {}
+        this.closeBtn.addEventListener('click', (e) => { e.stopPropagation(); this.close(); });
+        this.head.addEventListener('pointerdown', (e) => this.startDrag(e));
+        this.head.addEventListener('pointermove', (e) => this.moveDrag(e));
+        this.head.addEventListener('pointerup', (e) => this.endDrag(e));
+        this.head.addEventListener('pointercancel', (e) => this.endDrag(e));
+        window.addEventListener('resize', () => { if (this.isOpen()) this.place(); });
+        /* Rueda sobre el panel: solo desplaza las notas, no cambia de diapositiva. */
+        this.panel.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      }
+
+      isOpen() { return this.panel.classList.contains('open'); }
+
+      clamp(x, y) {
+        const w = this.panel.offsetWidth, h = this.panel.offsetHeight;
+        return {
+          x: Math.min(Math.max(0, x), Math.max(0, window.innerWidth - w)),
+          y: Math.min(Math.max(0, y), Math.max(0, window.innerHeight - h))
+        };
+      }
+
+      place() {
+        let p = this.pos;
+        if (!p) {
+          /* Posición inicial: mitad derecha de la pantalla, centrada en vertical. */
+          p = { x: window.innerWidth - this.panel.offsetWidth - 16, y: (window.innerHeight - this.panel.offsetHeight) / 2 };
+        }
+        p = this.clamp(p.x, p.y);
+        this.panel.style.left = p.x + 'px';
+        this.panel.style.top = p.y + 'px';
+      }
+
+      startDrag(e) {
+        if (e.button !== 0 || e.target.closest('.notas-close')) return;
+        const r = this.panel.getBoundingClientRect();
+        this.drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false };
+        this.panel.classList.add('dragging');
+        try { this.head.setPointerCapture(e.pointerId); } catch (_) {}
+        e.preventDefault();
+      }
+
+      moveDrag(e) {
+        if (!this.drag) return;
+        this.drag.moved = true;
+        const p = this.clamp(e.clientX - this.drag.dx, e.clientY - this.drag.dy);
+        this.pos = p;
+        this.panel.style.left = p.x + 'px';
+        this.panel.style.top = p.y + 'px';
+      }
+
+      endDrag(e) {
+        if (!this.drag) return;
+        const moved = this.drag.moved;
+        this.drag = null;
+        this.panel.classList.remove('dragging');
+        try { this.head.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (moved) {
+          try { localStorage.setItem('votarNotasPos', JSON.stringify(this.pos)); } catch (_) {}
+          /* Evita que el "click" que sigue a un arrastre cambie de diapositiva. */
+          const swallow = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+          window.addEventListener('click', swallow, true);
+          setTimeout(() => window.removeEventListener('click', swallow, true), 0);
+        }
+      }
+
+      render(index) {
+        const n = index + 1;
+        const total = window.presentation ? window.presentation.slides.length : '';
+        this.title.textContent = `Notas - Diapositiva ${n}${total ? ' / ' + total : ''}`;
+        this.body.innerHTML = '';
+        const notas = window.NOTAS;
+        if (!notas) {
+          const p = document.createElement('p');
+          p.className = 'notas-text notas-empty';
+          p.textContent = 'No se encontró notas.js (tiene que estar junto a presentacion-votar.html).';
+          this.body.appendChild(p);
+          return;
+        }
+        const nota = notas[n];
+        if (nota && nota.titulo) {
+          const t = document.createElement('h3');
+          t.className = 'notas-slide-title';
+          t.textContent = nota.titulo;
+          this.body.appendChild(t);
+        }
+        const p = document.createElement('p');
+        p.className = 'notas-text' + (nota && nota.texto ? '' : ' notas-empty');
+        p.textContent = nota && nota.texto ? nota.texto : 'Sin notas para esta diapositiva.';
+        this.body.appendChild(p);
+        this.body.scrollTop = 0;
+      }
+
+      open() {
+        this.panel.classList.add('open');
+        this.render(window.presentation ? window.presentation.currentSlide : 0);
+        this.place();
+      }
+
+      close() { this.panel.classList.remove('open'); this.drag = null; }
+
+      toggle() { if (this.isOpen()) this.close(); else this.open(); }
+    }
+
     window.diagramLightbox = new DiagramLightbox();
     window.animeManager = new AnimeSceneManager();
     window.presentation = new SlidePresentation();
+    window.notasPanel = new NotasPanel();
     window.liveReload = new LiveReloadWatcher();
   </script>
   <script>
