@@ -2730,7 +2730,7 @@
       </section>
 
       <!-- SLIDE 13: HERRAMIENTAS Y TECNOLOGÍAS (LOGOS DEL POSTER JPG + QR DOCK) -->
-      <section class="slide" data-block="02 - Arquitectura y Diagramas" data-title="Herramientas y tecnologías">
+      <section class="slide" data-block="02 - Arquitectura y Diagramas" data-title="Herramientas y tecnologías" data-steps="4">
         <div class="slide-pad" style="padding-bottom:320px;">
           <div class="slide-header">
             <div class="header-left">
@@ -4652,7 +4652,6 @@
   <div class="notas-panel" id="notasPanelEl" role="dialog" aria-label="Notas del expositor">
     <div class="notas-head" id="notasHead">
       <span class="notas-head-title" id="notasHeadTitle">Notas</span>
-      <span class="notas-head-hint">arrastrar para mover</span>
       <button type="button" class="notas-close" id="notasClose" title="Cerrar notas">×</button>
     </div>
     <div class="notas-body" id="notasBody"></div>
@@ -6035,32 +6034,27 @@
     window.liveReload = new LiveReloadWatcher();
   </script>
   <script>
-  /* Herramientas y tecnologías: resalta en loop Frontend -> Backend -> Blockchain -> Gestión & QA */
+  /* Herramientas y tecnologías: el resaltado avanza con cada "siguiente" (clic): Frontend -> Backend -> Blockchain -> Gestión & QA.
+     Usa el sistema de pasos de las diapositivas (data-steps="4"): el último clic pasa a la diapositiva siguiente. */
   (function () {
-    var TC_STEP_MS = 3500;
     var ORDER = ['front', 'back', 'chain', 'gest'];
     var slide = document.querySelector('.slide[data-title="Herramientas y tecnologías"]');
     if (!slide) return;
     var els = slide.querySelectorAll('[data-tc], [data-tc-card]');
-    var idx = 0, last = 0, running = false;
     function apply(key) {
+      slide.classList.add('tc-running');
       els.forEach(function (el) {
         var k = el.getAttribute('data-tc') || el.getAttribute('data-tc-card');
         el.classList.toggle('tc-on', k === key);
         el.classList.toggle('tc-dim', k !== key);
       });
     }
-    function stop() {
-      slide.classList.remove('tc-running');
-      els.forEach(function (el) { el.classList.remove('tc-on', 'tc-dim'); });
-      running = false;
+    function sync() {
+      var n = parseInt(slide.dataset.step || '1', 10) || 1;
+      apply(ORDER[Math.max(0, Math.min(n, ORDER.length)) - 1]);
     }
-    setInterval(function () {
-      if (!slide.classList.contains('active')) { if (running) stop(); return; }
-      var now = Date.now();
-      if (!running) { running = true; idx = 0; last = now; slide.classList.add('tc-running'); apply(ORDER[0]); return; }
-      if (now - last >= TC_STEP_MS) { idx = (idx + 1) % ORDER.length; last = now; apply(ORDER[idx]); }
-    }, 300);
+    new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['data-step'] });
+    sync();
   })();
   </script>
   <script>
